@@ -8,4 +8,4 @@ services:
     # DI classes and Resources are excluded.
     WSC\SuluOrestbidaCookieConsentBundle\:
         resource: '../../*'
-        exclude: '../../{DependencyInjection,Entity,Migrations,Resources,WSCSuluOrestbidaCookieConsentBundle.php}'
+        exclude: '../../{DependencyInjection,Entity,Exception,Migrations,Resources,WSCSuluOrestbidaCookieConsentBundle.php}'

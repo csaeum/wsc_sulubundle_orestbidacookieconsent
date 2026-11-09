@@ -1,4 +1,5 @@
 {
     "wsc.cookie_consent": "Consentement aux cookies",
-    "wsc.cookie_consent_overview_text": "La gestion des cookies suivra prochainement."
+    "wsc.cookie_consent_overview_text": "La gestion des cookies suivra prochainement.",
+    "wsc.cookie_consent_category_in_use": "La catégorie « {key} » ne peut pas être supprimée, car elle est encore utilisée par {count} cookie(s). Veuillez d’abord attribuer ces cookies à une autre catégorie."
 }

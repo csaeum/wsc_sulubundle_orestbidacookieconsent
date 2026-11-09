@@ -23,7 +23,8 @@ use Sulu\Bundle\CategoryBundle\Entity\CategoryInterface;
  * (CookieDefinition/CookieEntity), übersetzbar wo nötig.
  *
  * Die Kategorie ist eine Sulu-eigene Kategorie mit festem Key
- * (necessary, comfort, analytics, marketing, socialmedia).
+ * (necessary, comfort, analytics, marketing, socialmedia). Solange ihr Cookies zugeordnet
+ * sind, lässt sie sich nicht löschen (CategoryDeleteGuard, ON DELETE RESTRICT).
  */
 class Cookie
 {

@@ -30,6 +30,8 @@ use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItemTranslation;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieRepository;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieTranslation;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieWebspace;
+use WSC\SuluOrestbidaCookieConsentBundle\EventListener\CategoryDeleteGuard;
+use WSC\SuluOrestbidaCookieConsentBundle\Exception\CategoryInUseException;
 use WSC\SuluOrestbidaCookieConsentBundle\Tests\Fixtures\TestCategory;
 use WSC\SuluOrestbidaCookieConsentBundle\Tests\Fixtures\TestCategoryTranslation;
 
@@ -83,6 +85,7 @@ final class CookieTest extends TestCase
             Events::loadClassMetadata,
             $resolveListener
         );
+        $this->entityManager->getEventManager()->addEventListener(Events::preRemove, new CategoryDeleteGuard());
 
         $schemaTool = new SchemaTool($this->entityManager);
         $schemaTool->createSchema([
@@ -336,6 +339,46 @@ final class CookieTest extends TestCase
 
         $this->expectException(\Doctrine\DBAL\Exception\UniqueConstraintViolationException::class);
         $this->entityManager->flush();
+    }
+
+    public function testCategoryWithCookiesCannotBeDeleted(): void
+    {
+        $category = $this->createCategory('analytics');
+        $this->entityManager->persist(new Cookie($category, 'analytics-one'));
+        $this->entityManager->persist(new Cookie($category, 'analytics-two'));
+        $this->entityManager->flush();
+
+        // The guard throws from the Doctrine event, which PHPStan cannot see through remove()
+        $exception = null;
+        try {
+            $this->entityManager->remove($category);
+        } catch (\Throwable $caught) {
+            $exception = $caught;
+        }
+
+        self::assertInstanceOf(CategoryInUseException::class, $exception);
+        self::assertSame('analytics', $exception->getCategoryKey());
+        self::assertSame(2, $exception->getCookieCount());
+
+        $this->entityManager->clear();
+        self::assertCount(1, $this->entityManager->getRepository(TestCategory::class)->findAll());
+        self::assertCount(2, $this->getRepository()->findAll());
+    }
+
+    public function testCategoryWithoutCookiesCanBeDeleted(): void
+    {
+        $used = $this->createCategory('analytics');
+        $unused = $this->createCategory('comfort', 10);
+        $this->entityManager->persist(new Cookie($used, 'analytics-one'));
+        $this->entityManager->flush();
+
+        $this->entityManager->remove($unused);
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+
+        $remaining = $this->entityManager->getRepository(TestCategory::class)->findAll();
+        self::assertCount(1, $remaining);
+        self::assertSame('analytics', $remaining[0]->getKey());
     }
 
     private function createCategory(string $key, int $lft = 0): TestCategory

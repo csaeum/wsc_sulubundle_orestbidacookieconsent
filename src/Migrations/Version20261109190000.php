@@ -21,7 +21,8 @@ use Doctrine\Migrations\AbstractMigration;
  * Webspace-Zuordnung an.
  *
  * Die Kategorie eines Cookies verweist direkt auf die Sulu-Kategorie (ca_categories).
- * Wird die Kategorie gelöscht, werden ihre Cookies mitgelöscht.
+ * ON DELETE RESTRICT: Eine Kategorie mit Cookies lässt sich nicht löschen; im Sulu-Admin
+ * fängt der CategoryDeleteGuard das vorher mit einer verständlichen Meldung ab.
  */
 final class Version20261109190000 extends AbstractMigration
 {
@@ -100,7 +101,7 @@ final class Version20261109190000 extends AbstractMigration
             ) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`
             SQL);
 
-        $this->addSql('ALTER TABLE wsc_consent_cookie ADD CONSTRAINT FK_A8BD7CC212469DE2 FOREIGN KEY (category_id) REFERENCES ca_categories (id) ON DELETE CASCADE');
+        $this->addSql('ALTER TABLE wsc_consent_cookie ADD CONSTRAINT FK_A8BD7CC212469DE2 FOREIGN KEY (category_id) REFERENCES ca_categories (id) ON DELETE RESTRICT');
         $this->addSql('ALTER TABLE wsc_consent_cookie_translation ADD CONSTRAINT FK_86075157943BD662 FOREIGN KEY (cookie_id) REFERENCES wsc_consent_cookie (id) ON DELETE CASCADE');
         $this->addSql('ALTER TABLE wsc_consent_cookie_item ADD CONSTRAINT FK_5B5AAA38943BD662 FOREIGN KEY (cookie_id) REFERENCES wsc_consent_cookie (id) ON DELETE CASCADE');
         $this->addSql('ALTER TABLE wsc_consent_cookie_item_translation ADD CONSTRAINT FK_B5129C8D126F525E FOREIGN KEY (item_id) REFERENCES wsc_consent_cookie_item (id) ON DELETE CASCADE');

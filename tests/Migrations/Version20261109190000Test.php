@@ -48,11 +48,11 @@ final class Version20261109190000Test extends TestCase
         }
     }
 
-    public function testCookieReferencesSuluCategoryWithCascade(): void
+    public function testCookieReferencesSuluCategoryWithRestrict(): void
     {
         self::assertTrue($this->containsSql(
             $this->getPlannedSql('up'),
-            '/ALTER TABLE wsc_consent_cookie ADD CONSTRAINT \w+ FOREIGN KEY \(category_id\) REFERENCES ca_categories \(id\) ON DELETE CASCADE/',
+            '/ALTER TABLE wsc_consent_cookie ADD CONSTRAINT \w+ FOREIGN KEY \(category_id\) REFERENCES ca_categories \(id\) ON DELETE RESTRICT/',
         ));
     }
 
