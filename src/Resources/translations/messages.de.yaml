@@ -1,0 +1,57 @@
+# This file is part of WSC Sulu Orestbida Cookie Consent Bundle.
+#
+# (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+#
+# This source file is subject to the GNU Affero General Public License v3
+# that is bundled with this source code in the file LICENSE.
+
+# Banner texts, used by ConsentConfigBuilder::TRANSLATION_KEYS. Override single keys in the
+# project: translations/messages.<locale>.yaml (see docs/frontend.md).
+
+wsc:
+    consent:
+        consentModal:
+            title: "Wir verwenden Cookies"
+            description: "Wir nutzen Cookies und ähnliche Technologien, um unsere Website optimal für Sie zu gestalten."
+            acceptAll: "Alle akzeptieren"
+            acceptNecessary: "Nur notwendige"
+            showPreferences: "Einstellungen"
+        preferencesModal:
+            title: "Cookie-Einstellungen"
+            acceptAll: "Alle akzeptieren"
+            acceptNecessary: "Alle ablehnen"
+            savePreferences: "Auswahl speichern"
+            close: "Schließen"
+            sectionWelcome:
+                title: "Ihre Datenschutzeinstellungen"
+                description: "Hier können Sie festlegen, welche Cookies wir verwenden dürfen."
+            sectionMore:
+                title: "Weitere Informationen"
+                description: "Bei Fragen wenden Sie sich bitte an uns."
+        footer:
+            privacy: "Datenschutz"
+            imprint: "Impressum"
+        preferencesButton:
+            ariaLabel: "Cookie-Einstellungen"
+        service:
+            provider: "Anbieter"
+            dataCollected: "Erhobene Daten"
+            dataPurpose: "Verwendungszweck"
+            legalBasis: "Rechtsgrundlage"
+            processingLocation: "Verarbeitungsort"
+            privacyPolicy: "Datenschutz"
+            moreInfo: "Mehr erfahren"
+            cookieTable: "Gesetzte Cookies"
+            tableName: "Name"
+            tableLifetime: "Laufzeit"
+            tableDescription: "Beschreibung"
+        legalBasis:
+            consent: "Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)"
+            legitimate_interest: "Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)"
+            contract: "Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO)"
+            legal_obligation: "Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO)"
+        location:
+            eu: "Europäische Union"
+            usa: "USA"
+            worldwide: "Weltweit"
+            germany: "Deutschland"
