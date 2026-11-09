@@ -7,8 +7,5 @@
  * that is bundled with this source code in the file LICENSE.
  */
 
-import {viewRegistry} from 'sulu-admin-bundle/containers';
-import CookieConsentOverview from './views/CookieConsentOverview/CookieConsentOverview';
-
-// View names must match the constants in WSCSuluOrestbidaCookieConsentAdmin
-viewRegistry.add('wsc.cookie_consent_overview', CookieConsentOverview);
+// Entry point of the admin UI. The cookie list and form use the generic Sulu views;
+// custom fields and views (webspace selection, import/export) are registered here.

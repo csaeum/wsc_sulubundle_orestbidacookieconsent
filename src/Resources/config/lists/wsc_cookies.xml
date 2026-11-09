@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>wsc_cookies</key>
+
+    <joins name="translation">
+        <join>
+            <entity-name>WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieTranslation</entity-name>
+            <field-name>WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie.translations</field-name>
+            <condition>WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieTranslation.locale = :locale</condition>
+        </join>
+    </joins>
+
+    <joins name="category">
+        <join>
+            <entity-name>%sulu.model.category.class%</entity-name>
+            <field-name>WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie.category</field-name>
+        </join>
+    </joins>
+
+    <properties>
+        <property name="id" translation="sulu_admin.id" visibility="no" searchability="yes">
+            <field-name>id</field-name>
+            <entity-name>WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie</entity-name>
+        </property>
+
+        <property name="technicalName" translation="wsc.consent_technical_name" visibility="always" searchability="yes">
+            <field-name>technicalName</field-name>
+            <entity-name>WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie</entity-name>
+        </property>
+
+        <property name="title" translation="wsc.consent_title" visibility="yes" searchability="yes">
+            <field-name>title</field-name>
+            <entity-name>WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieTranslation</entity-name>
+            <joins ref="translation"/>
+        </property>
+
+        <property name="category" translation="wsc.consent_category" visibility="yes" searchability="yes">
+            <field-name>key</field-name>
+            <entity-name>%sulu.model.category.class%</entity-name>
+            <joins ref="category"/>
+        </property>
+
+        <property name="active" translation="wsc.consent_active" visibility="yes" type="bool">
+            <field-name>active</field-name>
+            <entity-name>WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie</entity-name>
+        </property>
+
+        <property name="position" translation="wsc.consent_position" visibility="no">
+            <field-name>position</field-name>
+            <entity-name>WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie</entity-name>
+        </property>
+    </properties>
+</list>

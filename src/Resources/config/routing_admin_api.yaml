@@ -1,0 +1,37 @@
+# Admin API of the WSC Sulu Orestbida Cookie Consent Bundle.
+# Import in the project under the Sulu admin API prefix, see docs/setup.md:
+#   resource: '@WSCSuluOrestbidaCookieConsentBundle/Resources/config/routing_admin_api.yaml'
+#   prefix: /admin/api/wsc
+
+wsc_sulu_orestbida_cookie_consent.get_cookies:
+    path: /cookies.{_format}
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\CookieController::cgetAction
+    methods: GET
+    defaults: { _format: json }
+
+wsc_sulu_orestbida_cookie_consent.get_cookie:
+    path: /cookies/{id}.{_format}
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\CookieController::getAction
+    methods: GET
+    defaults: { _format: json }
+    requirements: { id: '\d+' }
+
+wsc_sulu_orestbida_cookie_consent.post_cookie:
+    path: /cookies.{_format}
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\CookieController::postAction
+    methods: POST
+    defaults: { _format: json }
+
+wsc_sulu_orestbida_cookie_consent.put_cookie:
+    path: /cookies/{id}.{_format}
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\CookieController::putAction
+    methods: PUT
+    defaults: { _format: json }
+    requirements: { id: '\d+' }
+
+wsc_sulu_orestbida_cookie_consent.delete_cookie:
+    path: /cookies/{id}.{_format}
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\CookieController::deleteAction
+    methods: DELETE
+    defaults: { _format: json }
+    requirements: { id: '\d+' }

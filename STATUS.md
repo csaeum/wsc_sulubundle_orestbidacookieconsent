@@ -5,14 +5,11 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #10 — Entities Cookie, CookieItem und Webspace-Zuordnung mit Migration
-**Erledigt diese Sitzung:** Phase 1 vollständig (Skeleton, Doku, Code-Qualität, Forgejo-CI,
-DDEV, Admin-JS, GitHub-Mirror mit Release-Prüfung). Die fünf Consent-Kategorien liegen per
-Migration in der Sulu-Kategorieverwaltung (#9), im DDEV ausgeführt.
-**Nächster Schritt:** Branch `feature/cookie-entities` von `main`; `Cookie`, `CookieItem`,
-`CookieWebspace` (+ Translations) aus `wsc_sulubundle_consentanalytics/src/Entity/`
-übernehmen, ohne `EventConfig`/`EventField`. Dazu **eine** neue Migration für alle
-`wsc_consent_`-Tabellen und die Test-Fixtures `TestCategory`/`TestCategoryTranslation`.
+**Aktives Issue:** #12 — Consent-Einstellungen pro Webspace
+**Erledigt diese Sitzung:** Cookie-Datenmodell mit Löschsperre für Kategorien (#10) und
+Admin-Modul mit Cookie-Liste, Formular und REST-API (#11), beides im DDEV geprüft.
+**Nächster Schritt:** Issue #12 lesen, Branch von `main`; dabei auch das Formularfeld für
+die Webspace-Zuordnung der Cookies ergänzen (die API nimmt `webspaces` schon an).
 **Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
@@ -20,6 +17,10 @@ Migration in der Sulu-Kategorieverwaltung (#9), im DDEV ausgeführt.
   setzt den Header).
 - Die Migrationen im Quell-Bundle **nicht** kopieren: Sie bauen auf eigenen
   Kategorie-Tabellen auf. Der Fremdschlüssel der Cookies zeigt direkt auf `ca_categories`.
+- Im Admin angelegte Cookies erscheinen bis zum Webspace-Feld (#12) in **keinem**
+  Webspace (Default-Deny im Repository).
+- Im Test-ORM muss der `ResolveTargetEntityListener` auch auf `onClassMetadataNotFound`
+  hören, sonst scheitert `getRepository(CategoryInterface::class)`.
 - Bundle-Migrationen werden per `prepend()` der Extension bei `doctrine_migrations`
   angemeldet — ohne das meldet `migrations:status` „New: 0".
 - `doctrine:migrations:execute --up` auf eine bereits ausgeführte Version scheitert am

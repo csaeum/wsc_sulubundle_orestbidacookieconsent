@@ -9,3 +9,10 @@ services:
     WSC\SuluOrestbidaCookieConsentBundle\:
         resource: '../../*'
         exclude: '../../{DependencyInjection,Entity,Exception,Migrations,Resources,WSCSuluOrestbidaCookieConsentBundle.php}'
+
+    # Controllers are referenced by class name in the routing and get their action
+    # arguments resolved by Symfony.
+    WSC\SuluOrestbidaCookieConsentBundle\Controller\:
+        resource: '../../Controller'
+        public: true
+        tags: ['controller.service_arguments']
