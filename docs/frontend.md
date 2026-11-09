@@ -76,6 +76,40 @@ Ist weder das eine noch das andere gepflegt, erscheint kein Link. Der Resolver
 (`Service/LegalUrlResolver`) wirft nie: ein Fehler beim Auflösen führt zum Fallback, nicht zu
 einem kaputten Banner.
 
+## Scripts und Iframes blockieren (#21)
+
+Nichts von einem Drittanbieter darf vor der Einwilligung laden. Drei Wege:
+
+1. **Script-URL am Cookie** (Feld `scriptUrl` im Cookie-Formular): Das Script wird erst geladen,
+   wenn der Dienst akzeptiert ist, einmalig je Seitenaufruf. Wiederkehrende Besucher bekommen es
+   direkt beim Start. Erlaubt sind absolute `http(s)`-URLs und absolute Pfade, alles andere
+   wird nicht geladen. Das gilt nur für nicht notwendige Kategorien.
+2. **`wsc_consent_script(category, src, content, service)`** für eigene Scripts im Theme: rendert
+   `type="text/plain"` mit `data-category`. Die Library führt es erst nach Zustimmung aus; vorher
+   ist es inaktiv, auch unter strenger CSP.
+
+```twig
+{{ wsc_consent_script('analytics', '/theme/tracking.js') }}
+{{ wsc_consent_script('analytics', null, 'window.x = 1;', 'matomoselfhosted') }}
+```
+
+   `content` (Inline-Code) wird bewusst nicht escaped, es ist Theme-Code; unter einer CSP ohne
+   `unsafe-inline` immer `src` nehmen. Kategorie und Dienst müssen im Banner existieren.
+3. **`wsc_consent_iframe(src, category, title, height)`** für Einbettungen (Video, Karte):
+   rendert einen Platzhalter mit Text und Button. Der Button erteilt die Zustimmung zur
+   Kategorie und schließt den Banner; danach (und bei bereits erteilter Zustimmung) ersetzt das
+   Script den Platzhalter durch den echten Iframe. Ohne JavaScript oder ohne Zustimmung wird nie
+   etwas von der Fremdseite geladen. Texte: `wsc.consent.iframePlaceholder.*` (de/en/fr).
+
+```twig
+{{ wsc_consent_iframe('https://domain.xx/embed/1', 'comfort', 'Video', 360) }}
+```
+
+**Stolperfalle:** Eine Kategorie, die im Webspace keinen zugeordneten Cookie hat, gibt es im
+Banner nicht — dann kann sie auch nicht akzeptiert werden, der Iframe bleibt Platzhalter. Beim
+Testen außerdem daran denken, dass Sulu öffentliche Cache-Header sendet: der Browser zeigt nach
+Template-Änderungen per Link-Klick oder `navigate` noch die alte Seite, ein Reload lädt neu.
+
 ## Banner-Texte (#18)
 
 Alle Texte sind Symfony-Übersetzungen unter `wsc.consent.*` (Domain `messages`, de/en/fr) in

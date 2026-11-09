@@ -92,6 +92,13 @@
                         return {name: item.name};
                     });
                 }
+                if (!category.readOnly && isLoadableUrl(cookie.scriptUrl)) {
+                    // The script of a service is loaded only after consent, also for returning
+                    // visitors (the library calls onAccept on every page view then)
+                    service.onAccept = function () {
+                        loadScript(cookie.scriptUrl);
+                    };
+                }
                 services[cookie.technicalName] = service;
             });
 
@@ -141,6 +148,7 @@
 
         var buttons = {flipButtons: !!config.flipButtons, equalWeightButtons: config.equalWeightButtons !== false};
 
+        // run() is asynchronous: the consent state is available only once it has finished
         window.CookieConsent.run({
             mode: 'opt-in',
             autoShow: true,
@@ -159,6 +167,69 @@
             },
             categories: categories,
             language: {default: lang, translations: translations},
+            onConsent: updateIframes,
+            onChange: updateIframes,
+        }).then(initIframes);
+    }
+
+    // Only absolute http(s) URLs and absolute paths may be loaded as script or iframe
+    function isLoadableUrl(value) {
+        return /^(https?:\/\/|\/(?!\/))/i.test(String(value || '').trim());
+    }
+
+    var loadedScripts = {};
+
+    function loadScript(url) {
+        if (loadedScripts[url]) {
+            return;
+        }
+
+        loadedScripts[url] = true;
+        var script = document.createElement('script');
+        script.src = url;
+        script.async = true;
+        document.head.appendChild(script);
+    }
+
+    // Placeholders of wsc_consent_iframe(): the button grants consent for the category of the
+    // iframe, accepted categories get the real iframe (on first start and after every change)
+    function initIframes() {
+        document.querySelectorAll('[data-wsc-iframe-category]').forEach(function (node) {
+            var button = node.querySelector('.wsc-consent-iframe__button');
+            if (button) {
+                button.addEventListener('click', function () {
+                    window.CookieConsent.acceptCategory(node.getAttribute('data-wsc-iframe-category'));
+                    // The decision is made, the banner has nothing left to ask
+                    window.CookieConsent.hide();
+                    window.CookieConsent.hidePreferences();
+                    updateIframes();
+                });
+            }
+        });
+
+        updateIframes();
+    }
+
+    function updateIframes() {
+        document.querySelectorAll('[data-wsc-iframe-category]').forEach(function (node) {
+            var src = node.getAttribute('data-wsc-iframe-src');
+            if (node.querySelector('iframe') || !isLoadableUrl(src)
+                || !window.CookieConsent.acceptedCategory(node.getAttribute('data-wsc-iframe-category'))) {
+                return;
+            }
+
+            var iframe = document.createElement('iframe');
+            iframe.src = src;
+            iframe.title = node.getAttribute('data-wsc-iframe-title') || '';
+            iframe.height = node.getAttribute('data-wsc-iframe-height') || '315';
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.setAttribute('loading', 'lazy');
+
+            var placeholder = node.querySelector('.wsc-consent-iframe__placeholder');
+            if (placeholder) {
+                placeholder.hidden = true;
+            }
+            node.appendChild(iframe);
         });
     }
 

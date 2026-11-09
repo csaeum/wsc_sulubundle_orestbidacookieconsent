@@ -42,8 +42,10 @@ final class BannerTranslationsTest extends TestCase
     {
         $messages = $this->load($locale);
         $expected = \array_map(static fn (string $key): string => 'wsc.consent.' . $key, ConsentConfigBuilder::TRANSLATION_KEYS);
-        // Used on the server only (Twig link), not part of the endpoint texts
+        // Used on the server only (Twig link and iframe placeholder), not part of the endpoint texts
         $expected[] = CookieConsentExtension::LINK_LABEL_KEY;
+        $expected[] = CookieConsentExtension::IFRAME_TITLE_KEY;
+        $expected[] = CookieConsentExtension::IFRAME_BUTTON_KEY;
 
         $keys = \array_keys($messages);
         \sort($keys);

@@ -34,6 +34,9 @@ wsc:
         preferencesButton:
             ariaLabel: "Paramètres des cookies"
             label: "Paramètres des cookies"
+        iframePlaceholder:
+            title: "Ce contenu n’est chargé qu’après votre consentement."
+            button: "Charger le contenu"
         service:
             provider: "Fournisseur"
             dataCollected: "Données collectées"

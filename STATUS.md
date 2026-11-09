@@ -5,14 +5,14 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #21 — automatische Script-Blockierung und Twig-Helfer für Scripts und Iframes
-**Erledigt diese Sitzung:** #16, #19, #46 gemergt; #20 Rechtstext-Links (PR offen). DDEV-Projekt
-komplett aktualisiert (Sulu 3.0.11) und Schema synchronisiert.
-**Nächster Schritt:** #21 — Scripts mit hinterlegter Cookie-URL (`scriptUrl`) blockieren und
-nach Zustimmung nachladen; Twig-Helfer für eigene Theme-Scripts und Iframes
-(`type="text/plain"`, Kategorie-Attribut); Platzhalter-Texte `iframePlaceholder.title/button`
-in die Übersetzungen aufnehmen.
-**Blocker / Offene Fragen:** keine. Offene Issues: #41 (Datensatz en/fr), #44 (Cache-Busting).
+**Aktives Issue:** #21 abgeschlossen (PR offen), danach Phase 4 (Sulu-Analytics und Consent Mode v2)
+**Erledigt diese Sitzung:** Phase 3 bis auf #21-Merge komplett (#16, #17, #18, #19, #20, #46 gemergt).
+DDEV-Projekt komplett aktualisiert (Sulu 3.0.11), Schema synchronisiert.
+**Nächster Schritt:** Milestone Phase 4 öffnen (`list_repo_milestones`, offene Issues lesen) und
+das erste Issue angehen: consent-aware Überschreibung der Sulu-Analytics-Templates
+(`google`, `google_tag_manager`, `matomo`, `custom`) aus dem Quell-Bundle.
+**Blocker / Offene Fragen:** keine. Offene Issues außerhalb der Phasen: #41 (Datensatz en/fr),
+#44 (Cache-Busting der Assets).
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
   `WSC\SuluConsentAnalyticsBundle` — beim Übernehmen beides umstellen (`composer cs-fix`
@@ -26,6 +26,9 @@ in die Übersetzungen aufnehmen.
 - `composer update` im DDEV-Projekt bricht am Ende mit "Could not authenticate against github.com"
   ab (Flex-Rezepte ohne GitHub-Token). Pakete sind dann trotzdem installiert; danach
   `composer run-script auto-scripts` ausführen.
+- Beim Testen von Template-Änderungen im Browser: Sulu sendet öffentliche Cache-Header, `navigate`
+  zeigt die alte HTML-Seite, erst `location.reload()` lädt neu (Debugging #21 hat dafür viel
+  Zeit gekostet).
 - Nach Änderungen am Frontend-JS lädt der Browser im DDEV oft die alte Fassung (keine
   Asset-Version, #44) — mit `fetch(url, {cache: 'reload'})` oder harter Aktualisierung prüfen.
 - `/de` liefert im DDEV 404 (keine deutsche Startseite angelegt) — Banner-Tests auf `/`.

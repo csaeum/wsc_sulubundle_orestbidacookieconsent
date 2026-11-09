@@ -79,6 +79,44 @@ final class CookieConsentExtensionTest extends TestCase
         );
     }
 
+    public function testScriptHelperRendersAnInertScriptForExternalSources(): void
+    {
+        self::assertSame(
+            '<script type="text/plain" data-category="analytics" data-service="matomo" src="https://domain.xx/a.js?x=1&amp;y=&quot;2&quot;"></script>',
+            $this->createExtension('')->renderConsentScript('analytics', 'https://domain.xx/a.js?x=1&y="2"', null, 'matomo'),
+        );
+    }
+
+    public function testScriptHelperEscapesAttributesButKeepsInlineContent(): void
+    {
+        self::assertSame(
+            '<script type="text/plain" data-category="a&quot; onload=&quot;x">window.x = 1;</script>',
+            $this->createExtension('')->renderConsentScript('a" onload="x', null, 'window.x = 1;'),
+        );
+    }
+
+    public function testIframeHelperRendersAPlaceholderWithoutAnIframe(): void
+    {
+        $html = $this->createExtension('')->renderConsentIframe('https://domain.xx/embed?a=1&b=2', 'marketing', 'Video "A"', 400);
+
+        self::assertStringContainsString('data-wsc-iframe-src="https://domain.xx/embed?a=1&amp;b=2"', $html);
+        self::assertStringContainsString('data-wsc-iframe-category="marketing"', $html);
+        self::assertStringContainsString('data-wsc-iframe-height="400"', $html);
+        self::assertStringContainsString('data-wsc-iframe-title="Video &quot;A&quot;"', $html);
+        self::assertStringContainsString('de:wsc.consent.iframePlaceholder.title', $html);
+        self::assertStringContainsString('de:wsc.consent.iframePlaceholder.button', $html);
+        self::assertStringNotContainsString('<iframe', $html);
+        self::assertStringNotContainsString('style=', $html);
+    }
+
+    public function testIframeHelperFallsBackToTheUrlAsTitle(): void
+    {
+        self::assertStringContainsString(
+            'data-wsc-iframe-title="https://domain.xx/embed"',
+            $this->createExtension('')->renderConsentIframe('https://domain.xx/embed', 'marketing'),
+        );
+    }
+
     private function createExtension(string $prefix): CookieConsentExtension
     {
         $loader = new FilesystemLoader();
