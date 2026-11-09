@@ -108,7 +108,7 @@ wsc_orestbida_cookie_consent_admin_api:
     prefix: /admin/api/wsc
 ```
 
-Kontrolle: `bin/console debug:router | grep orestbida` zeigt sieben Routen.
+Kontrolle: `bin/console debug:router | grep orestbida` zeigt neun Routen.
 
 **Webspace-Tab „Cookie Consent" (#12):** Unter Webspaces → Webspace → „Cookie Consent"
 werden Darstellung, Button-Texte, Rechtstext-Links und die Cookie-Auswahl des Webspace
@@ -150,6 +150,25 @@ ddev exec bin/console wsc:cookie-consent:import-defaults
 - `sulu:build` enthält den Schritt `wsc_cookie_consent_defaults`. Weil `sulu:build` das Schema
   ohne Migrationen anlegt, fehlen dort die Kategorien; der Schritt wird dann mit Hinweis
   übersprungen. In dem Fall nach den Migrationen den Befehl oben ausführen.
+
+## Import und Export der Konfiguration (#14)
+
+Cookies (mit Webspace-Zuordnung) und die Einstellungen pro Webspace lassen sich zwischen
+Installationen übertragen — im Admin unter „Cookie Consent → Import/Export" oder per Konsole:
+
+```bash
+ddev exec bin/console wsc:cookie-consent:export var/cookie-consent.json
+ddev exec bin/console wsc:cookie-consent:import var/cookie-consent.json
+```
+
+- Der Import läuft **nur in eine leere Installation** (keine Cookies, keine
+  Webspace-Einstellungen), sonst wird er abgelehnt (HTTP 409). Gepflegte Daten werden nie
+  überschrieben.
+- Die Datei wird vollständig geprüft, bevor geschrieben wird; ungültige Dateien werden mit
+  Hinweis auf die fehlerhafte Stelle abgelehnt (HTTP 400).
+- Kategorien stehen nur als Key in der Datei, sie müssen in der Zielinstallation per
+  Migration vorhanden sein.
+- Rechte: Export braucht „Ansehen", Import „Hinzufügen" im Kontext „Cookie Consent".
 
 ## Admin-Build nach Änderungen am Admin-JS
 

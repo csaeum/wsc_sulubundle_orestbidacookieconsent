@@ -20,28 +20,22 @@ use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 use Sulu\Component\Webspace\Manager\WebspaceManagerInterface;
 use Sulu\Page\Infrastructure\Sulu\Admin\PageAdmin;
-use Symfony\Component\Routing\Exception\ExceptionInterface as RoutingException;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * Registriert den Tab „Cookie Consent" in den Webspace-Einstellungen des Sulu-Admins.
  *
  * Der Tab rendert die eigene View WebspaceConsentForm (Resources/js). Die Rechte werden pro
- * Webspace vergeben, wie bei Sulus Analytics-Tab.
+ * Webspace vergeben, wie bei Sulus Analytics-Tab. Den Endpunkt liefert die Admin-Konfiguration
+ * von WSCSuluOrestbidaCookieConsentAdmin.
  */
 final class WebspaceConsentAdmin extends Admin
 {
     public const FORM_VIEW = 'wsc_sulu_orestbida_cookie_consent.webspace_consent';
 
-    public const CONFIG_KEY = 'wsc_sulu_orestbida_cookie_consent';
-
-    public const ROUTE_GET = 'wsc_sulu_orestbida_cookie_consent.get_webspace_consent';
-
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
         private readonly WebspaceManagerInterface $webspaceManager,
-        private readonly UrlGeneratorInterface $urlGenerator,
     ) {
     }
 
@@ -89,26 +83,6 @@ final class WebspaceConsentAdmin extends Admin
                 'Webspaces' => [self::getWebspaceSecurityContext('#webspace#') => self::getPermissions()],
             ],
         ];
-    }
-
-    public function getConfigKey(): string
-    {
-        return self::CONFIG_KEY;
-    }
-
-    /**
-     * @return array<string, array<string, string|null>>
-     */
-    public function getConfig(): array
-    {
-        try {
-            $endpoint = $this->urlGenerator->generate(self::ROUTE_GET);
-        } catch (RoutingException) {
-            // Routes not imported in the project yet, the tab shows an error instead of breaking the admin
-            $endpoint = null;
-        }
-
-        return ['endpoints' => ['webspaceConsent' => $endpoint]];
     }
 
     /**

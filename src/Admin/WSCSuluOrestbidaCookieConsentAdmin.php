@@ -22,6 +22,8 @@ use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
 use Sulu\Component\Localization\Manager\LocalizationManagerInterface;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
+use Symfony\Component\Routing\Exception\ExceptionInterface as RoutingException;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * Registriert Navigation, Views und Security-Kontext des Cookie-Consent-Moduls im Sulu-Admin.
@@ -45,10 +47,24 @@ final class WSCSuluOrestbidaCookieConsentAdmin extends Admin
 
     public const COOKIE_EDIT_FORM_VIEW = 'wsc_sulu_orestbida_cookie_consent.cookie_edit_form';
 
+    public const IMPORT_EXPORT_VIEW = 'wsc_sulu_orestbida_cookie_consent.import_export';
+
+    public const CONFIG_KEY = 'wsc_sulu_orestbida_cookie_consent';
+
+    /**
+     * Endpunkte, die das Admin-JS aus der Admin-Konfiguration liest.
+     */
+    private const ENDPOINT_ROUTES = [
+        'webspaceConsent' => 'wsc_sulu_orestbida_cookie_consent.get_webspace_consent',
+        'configurationExport' => 'wsc_sulu_orestbida_cookie_consent.export_configuration',
+        'configurationImport' => 'wsc_sulu_orestbida_cookie_consent.import_configuration',
+    ];
+
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
         private readonly LocalizationManagerInterface $localizationManager,
+        private readonly UrlGeneratorInterface $urlGenerator,
     ) {
     }
 
@@ -61,7 +77,16 @@ final class WSCSuluOrestbidaCookieConsentAdmin extends Admin
         $module = new NavigationItem('wsc.cookie_consent');
         $module->setPosition(40);
         $module->setIcon('su-lock');
-        $module->setView(self::COOKIE_LIST_VIEW);
+
+        $cookies = new NavigationItem('wsc.consent_cookies');
+        $cookies->setPosition(10);
+        $cookies->setView(self::COOKIE_LIST_VIEW);
+        $module->addChild($cookies);
+
+        $importExport = new NavigationItem('wsc.consent_import_export');
+        $importExport->setPosition(20);
+        $importExport->setView(self::IMPORT_EXPORT_VIEW);
+        $module->addChild($importExport);
 
         $navigationItemCollection->add($module);
     }
@@ -137,6 +162,35 @@ final class WSCSuluOrestbidaCookieConsentAdmin extends Admin
                 ->addToolbarActions($formToolbarActions)
                 ->setParent(self::COOKIE_EDIT_FORM_VIEW),
         );
+
+        $viewCollection->add(
+            $this->viewBuilderFactory
+                ->createViewBuilder(self::IMPORT_EXPORT_VIEW, '/cookie-consent-transfer', self::IMPORT_EXPORT_VIEW)
+                ->setOption('canImport', $this->securityChecker->hasPermission(self::SECURITY_CONTEXT, PermissionTypes::ADD)),
+        );
+    }
+
+    public function getConfigKey(): string
+    {
+        return self::CONFIG_KEY;
+    }
+
+    /**
+     * @return array<string, array<string, string|null>>
+     */
+    public function getConfig(): array
+    {
+        $endpoints = [];
+        foreach (self::ENDPOINT_ROUTES as $name => $route) {
+            try {
+                $endpoints[$name] = $this->urlGenerator->generate($route);
+            } catch (RoutingException) {
+                // Routes not imported in the project yet, the views show a hint instead of breaking the admin
+                $endpoints[$name] = null;
+            }
+        }
+
+        return ['endpoints' => $endpoints];
     }
 
     /**

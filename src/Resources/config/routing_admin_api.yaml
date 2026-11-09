@@ -47,3 +47,14 @@ wsc_sulu_orestbida_cookie_consent.put_webspace_consent:
     controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\WebspaceConsentController::putAction
     methods: PUT
     defaults: { _format: json }
+
+wsc_sulu_orestbida_cookie_consent.export_configuration:
+    path: /configuration/export
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\ConfigurationController::exportAction
+    methods: GET
+
+wsc_sulu_orestbida_cookie_consent.import_configuration:
+    path: /configuration/import.{_format}
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\ConfigurationController::importAction
+    methods: POST
+    defaults: { _format: json }

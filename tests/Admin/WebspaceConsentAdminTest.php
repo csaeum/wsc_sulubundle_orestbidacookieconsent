@@ -23,12 +23,10 @@ use Sulu\Component\Webspace\Manager\WebspaceCollection;
 use Sulu\Component\Webspace\Manager\WebspaceManagerInterface;
 use Sulu\Component\Webspace\Webspace;
 use Sulu\Page\Infrastructure\Sulu\Admin\PageAdmin;
-use Symfony\Component\Routing\Exception\RouteNotFoundException;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use WSC\SuluOrestbidaCookieConsentBundle\Admin\WebspaceConsentAdmin;
 
 /**
- * Prüft Tab-Registrierung, Rechte pro Webspace und die Admin-Konfiguration.
+ * Prüft Tab-Registrierung und Rechte pro Webspace.
  */
 final class WebspaceConsentAdminTest extends TestCase
 {
@@ -68,26 +66,10 @@ final class WebspaceConsentAdminTest extends TestCase
         );
     }
 
-    public function testConfigContainsEndpoint(): void
-    {
-        $admin = $this->createAdmin([]);
-
-        self::assertSame(WebspaceConsentAdmin::CONFIG_KEY, $admin->getConfigKey());
-        self::assertSame(['endpoints' => ['webspaceConsent' => '/admin/api/wsc/webspace-consent']], $admin->getConfig());
-    }
-
-    public function testConfigWithoutImportedRoutesHasNoEndpoint(): void
-    {
-        $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
-        $urlGenerator->method('generate')->willThrowException(new RouteNotFoundException());
-
-        self::assertSame(['endpoints' => ['webspaceConsent' => null]], $this->createAdmin([], $urlGenerator)->getConfig());
-    }
-
     /**
      * @param list<string> $permittedWebspaces
      */
-    private function createAdmin(array $permittedWebspaces, ?UrlGeneratorInterface $urlGenerator = null): WebspaceConsentAdmin
+    private function createAdmin(array $permittedWebspaces): WebspaceConsentAdmin
     {
         $webspaces = [];
         foreach (['domain-xx', 'kunde-xx'] as $key) {
@@ -112,11 +94,6 @@ final class WebspaceConsentAdminTest extends TestCase
             },
         );
 
-        if (null === $urlGenerator) {
-            $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
-            $urlGenerator->method('generate')->willReturn('/admin/api/wsc/webspace-consent');
-        }
-
-        return new WebspaceConsentAdmin(new ViewBuilderFactory(), $securityChecker, $webspaceManager, $urlGenerator);
+        return new WebspaceConsentAdmin(new ViewBuilderFactory(), $securityChecker, $webspaceManager);
     }
 }

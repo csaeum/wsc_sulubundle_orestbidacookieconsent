@@ -12,11 +12,16 @@
 import {viewRegistry} from 'sulu-admin-bundle/containers';
 import {initializer} from 'sulu-admin-bundle/services';
 import {adminConfig} from './adminConfig';
+import ImportExportView from './views/ImportExportView/ImportExportView';
 import WebspaceConsentForm from './views/WebspaceConsentForm/WebspaceConsentForm';
 
-// Name matches WebspaceConsentAdmin::FORM_VIEW, config key WebspaceConsentAdmin::CONFIG_KEY
+// Names match WebspaceConsentAdmin::FORM_VIEW and WSCSuluOrestbidaCookieConsentAdmin::IMPORT_EXPORT_VIEW,
+// the config key WSCSuluOrestbidaCookieConsentAdmin::CONFIG_KEY
 viewRegistry.add('wsc_sulu_orestbida_cookie_consent.webspace_consent', WebspaceConsentForm);
+viewRegistry.add('wsc_sulu_orestbida_cookie_consent.import_export', ImportExportView);
 
 initializer.addUpdateConfigHook('wsc_sulu_orestbida_cookie_consent', (config) => {
     adminConfig.webspaceConsentEndpoint = config.endpoints.webspaceConsent;
+    adminConfig.configurationExportEndpoint = config.endpoints.configurationExport;
+    adminConfig.configurationImportEndpoint = config.endpoints.configurationImport;
 });
