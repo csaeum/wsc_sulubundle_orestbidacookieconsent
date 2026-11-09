@@ -1,0 +1,10 @@
+{#
+    Banner integration: asset tags and the root element only, no inline JavaScript and
+    no inline styles (strict CSP without 'unsafe-inline' possible). The frontend script
+    loads the configuration from data-config-url.
+#}
+<link rel="stylesheet" href="{{ assets.libraryCss }}">
+<link rel="stylesheet" href="{{ assets.bundleCss }}">
+<div data-wsc-cookie-consent data-config-url="{{ configUrl }}" hidden></div>
+<script defer src="{{ assets.libraryJs }}"></script>
+<script defer src="{{ assets.bundleJs }}"></script>

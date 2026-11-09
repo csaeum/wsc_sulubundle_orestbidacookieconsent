@@ -1,0 +1,86 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of WSC Sulu Orestbida Cookie Consent Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Twig;
+
+use PHPUnit\Framework\TestCase;
+use Sulu\Component\Webspace\Analyzer\RequestAnalyzerInterface;
+use Sulu\Component\Webspace\PortalInformation;
+use Symfony\Component\Asset\Packages;
+use Symfony\Component\Asset\PathPackage;
+use Symfony\Component\Asset\VersionStrategy\EmptyVersionStrategy;
+use Symfony\Component\Routing\Route;
+use Symfony\Component\Routing\RouteCollection;
+use Symfony\Component\Routing\RouterInterface;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+use WSC\SuluOrestbidaCookieConsentBundle\Twig\CookieConsentExtension;
+
+/**
+ * Prüft die Ausgabe von wsc_cookie_consent().
+ */
+final class CookieConsentExtensionTest extends TestCase
+{
+    public function testRendersAssetsAndConfigUrlOfTheCurrentPortal(): void
+    {
+        $html = $this->createExtension('de/')->renderCookieConsent();
+
+        self::assertStringContainsString('data-config-url="/de/wsc/consent-config.json"', $html);
+        self::assertStringContainsString('href="/bundles/wscsuluorestbidacookieconsent/cookieconsent/cookieconsent.css"', $html);
+        self::assertStringContainsString('href="/bundles/wscsuluorestbidacookieconsent/cookieconsent/wsc-cookie-consent.css"', $html);
+        self::assertStringContainsString('<script defer src="/bundles/wscsuluorestbidacookieconsent/cookieconsent/cookieconsent.umd.js"></script>', $html);
+        self::assertStringContainsString('<script defer src="/bundles/wscsuluorestbidacookieconsent/cookieconsent/wsc-cookie-consent.js"></script>', $html);
+    }
+
+    public function testDefaultLanguageHasNoPrefix(): void
+    {
+        self::assertStringContainsString(
+            'data-config-url="/wsc/consent-config.json"',
+            $this->createExtension('')->renderCookieConsent(),
+        );
+    }
+
+    public function testFunctionIsRegistered(): void
+    {
+        $functions = $this->createExtension('')->getFunctions();
+
+        self::assertSame('wsc_cookie_consent', $functions[0]->getName());
+        self::assertSame(['html'], $functions[0]->getSafe(new \Twig\Node\Node()));
+    }
+
+    private function createExtension(string $prefix): CookieConsentExtension
+    {
+        $loader = new FilesystemLoader();
+        $loader->addPath(\dirname(__DIR__, 2) . '/src/Resources/views', 'WSCSuluOrestbidaCookieConsent');
+
+        $routes = new RouteCollection();
+        $routes->add(CookieConsentExtension::CONFIG_ROUTE, new Route('/{prefix}wsc/consent-config.json'));
+        $router = $this->createStub(RouterInterface::class);
+        $router->method('getRouteCollection')->willReturn($routes);
+        $router->method('generate')->willReturnCallback(
+            static fn (string $name, array $parameters = []): string => '/' . ($parameters['prefix'] ?? '') . 'wsc/consent-config.json',
+        );
+
+        $portalInformation = $this->createStub(PortalInformation::class);
+        $portalInformation->method('getPrefix')->willReturn($prefix);
+        $requestAnalyzer = $this->createStub(RequestAnalyzerInterface::class);
+        $requestAnalyzer->method('getPortalInformation')->willReturn($portalInformation);
+
+        return new CookieConsentExtension(
+            new Environment($loader, ['strict_variables' => true]),
+            $router,
+            $requestAnalyzer,
+            new Packages(new PathPackage('/', new EmptyVersionStrategy())),
+        );
+    }
+}
