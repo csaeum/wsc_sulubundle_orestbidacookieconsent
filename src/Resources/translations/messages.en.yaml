@@ -1,0 +1,57 @@
+# This file is part of WSC Sulu Orestbida Cookie Consent Bundle.
+#
+# (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+#
+# This source file is subject to the GNU Affero General Public License v3
+# that is bundled with this source code in the file LICENSE.
+
+# Banner texts, used by ConsentConfigBuilder::TRANSLATION_KEYS. Override single keys in the
+# project: translations/messages.<locale>.yaml (see docs/frontend.md).
+
+wsc:
+    consent:
+        consentModal:
+            title: "We use cookies"
+            description: "We use cookies and similar technologies to optimise our website for you."
+            acceptAll: "Accept all"
+            acceptNecessary: "Only necessary"
+            showPreferences: "Settings"
+        preferencesModal:
+            title: "Cookie settings"
+            acceptAll: "Accept all"
+            acceptNecessary: "Decline all"
+            savePreferences: "Save selection"
+            close: "Close"
+            sectionWelcome:
+                title: "Your privacy settings"
+                description: "Here you can specify which cookies we may use."
+            sectionMore:
+                title: "More information"
+                description: "If you have any questions, please contact us."
+        footer:
+            privacy: "Privacy"
+            imprint: "Imprint"
+        preferencesButton:
+            ariaLabel: "Cookie settings"
+        service:
+            provider: "Provider"
+            dataCollected: "Data collected"
+            dataPurpose: "Purpose"
+            legalBasis: "Legal basis"
+            processingLocation: "Processing location"
+            privacyPolicy: "Privacy"
+            moreInfo: "Learn more"
+            cookieTable: "Cookies set"
+            tableName: "Name"
+            tableLifetime: "Lifetime"
+            tableDescription: "Description"
+        legalBasis:
+            consent: "Consent (Art. 6(1)(a) GDPR)"
+            legitimate_interest: "Legitimate interest (Art. 6(1)(f) GDPR)"
+            contract: "Contract performance (Art. 6(1)(b) GDPR)"
+            legal_obligation: "Legal obligation (Art. 6(1)(c) GDPR)"
+        location:
+            eu: "European Union"
+            usa: "USA"
+            worldwide: "Worldwide"
+            germany: "Germany"

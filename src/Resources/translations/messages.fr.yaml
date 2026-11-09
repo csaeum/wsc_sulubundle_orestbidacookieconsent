@@ -1,0 +1,57 @@
+# This file is part of WSC Sulu Orestbida Cookie Consent Bundle.
+#
+# (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+#
+# This source file is subject to the GNU Affero General Public License v3
+# that is bundled with this source code in the file LICENSE.
+
+# Banner texts, used by ConsentConfigBuilder::TRANSLATION_KEYS. Override single keys in the
+# project: translations/messages.<locale>.yaml (see docs/frontend.md).
+
+wsc:
+    consent:
+        consentModal:
+            title: "Nous utilisons des cookies"
+            description: "Nous utilisons des cookies et des technologies similaires pour optimiser notre site web pour vous."
+            acceptAll: "Accepter tout"
+            acceptNecessary: "Seulement le nécessaire"
+            showPreferences: "Paramètres"
+        preferencesModal:
+            title: "Paramètres des cookies"
+            acceptAll: "Accepter tout"
+            acceptNecessary: "Tout refuser"
+            savePreferences: "Enregistrer la sélection"
+            close: "Fermer"
+            sectionWelcome:
+                title: "Vos préférences de confidentialité"
+                description: "Vous pouvez définir ici quels cookies nous sommes autorisés à utiliser."
+            sectionMore:
+                title: "Informations complémentaires"
+                description: "Pour toute question, veuillez nous contacter."
+        footer:
+            privacy: "Confidentialité"
+            imprint: "Mentions légales"
+        preferencesButton:
+            ariaLabel: "Paramètres des cookies"
+        service:
+            provider: "Fournisseur"
+            dataCollected: "Données collectées"
+            dataPurpose: "Finalité"
+            legalBasis: "Base juridique"
+            processingLocation: "Lieu de traitement"
+            privacyPolicy: "Confidentialité"
+            moreInfo: "En savoir plus"
+            cookieTable: "Cookies définis"
+            tableName: "Nom"
+            tableLifetime: "Durée"
+            tableDescription: "Description"
+        legalBasis:
+            consent: "Consentement (art. 6, §1, a RGPD)"
+            legitimate_interest: "Intérêt légitime (art. 6, §1, f RGPD)"
+            contract: "Exécution du contrat (art. 6, §1, b RGPD)"
+            legal_obligation: "Obligation légale (art. 6, §1, c RGPD)"
+        location:
+            eu: "Union européenne"
+            usa: "États-Unis"
+            worldwide: "Monde entier"
+            germany: "Allemagne"

@@ -20,6 +20,31 @@ Ausgegeben werden nur zwei Stylesheets, ein leeres Wurzel-Element mit der
 Konfigurations-URL und zwei Scripts mit `defer`. Der Banner wird erst im Browser aus der
 Antwort von `/wsc/consent-config.json` aufgebaut.
 
+## Banner-Texte (#18)
+
+Alle Texte sind Symfony-Übersetzungen unter `wsc.consent.*` (Domain `messages`, de/en/fr) in
+`src/Resources/translations/messages.<locale>.yaml`. Der Endpunkt liefert sie in der Sprache
+der URL aus; die Liste der Schlüssel steht in `ConsentConfigBuilder::TRANSLATION_KEYS`.
+
+**Überschreiben im Projekt** — nur die geänderten Schlüssel, der Rest kommt weiter aus dem
+Bundle (Projekt-Übersetzungen haben Vorrang, updatesicher):
+
+```yaml
+# translations/messages.de.yaml
+wsc:
+    consent:
+        consentModal:
+            title: "Cookies auf kunde.xx"
+```
+
+Danach `bin/console cache:clear`. Wegen des HTTP-Cache des Endpunkts ist die Änderung nach
+spätestens 60 Sekunden sichtbar.
+
+- Weitere Sprachen: eigene `messages.<locale>.yaml` im Projekt mit allen Schlüsseln anlegen.
+- Kontrolle: `bin/websiteconsole debug:translation de --domain=messages | grep wsc.consent`
+  (Status „missing" darf nicht vorkommen).
+- Eigene Button-Texte aus dem Webspace-Tab haben Vorrang vor den Übersetzungen.
+
 ## CSP ohne `unsafe-inline`
 
 Der Banner funktioniert mit einer strengen Content Security Policy, z. B.

@@ -5,14 +5,11 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #18 — Banner-Übersetzungen unter wsc.consent.* (de/en/fr)
-**Erledigt diese Sitzung:** #17 Endpunkt, #15 Banner CSP-konform (Library 3.1.0, eigenes
-Script ohne Inline-Styles). Im DDEV-Theme (`templates/base.html.twig`) steht
-`{{ wsc_cookie_consent() }}`; der Banner zeigt noch Übersetzungsschlüssel.
-**Nächster Schritt:** Branch `feature/banner-translations`; `messages.{de,en,fr}.yaml` mit
-allen Schlüsseln aus `ConsentConfigBuilder::TRANSLATION_KEYS` (Präfix `wsc.consent.`) aus
-dem Quell-Bundle übernehmen, DataLayer-Schlüssel weglassen; Test, der jeden Schlüssel in
-jeder Sprache verlangt.
+**Aktives Issue:** #18 — Banner-Übersetzungen (PR offen, CI/Merge ausstehend)
+**Erledigt diese Sitzung:** #17 Endpunkt, #15 Banner CSP-konform, #18 Übersetzungen
+(de/en/fr, 36 Schlüssel, Override im Projekt geprüft).
+**Nächster Schritt:** CI des PR für `feature/banner-translations` prüfen, mergen; danach
+#16 (Banner-Darstellung/Theme-CSS) auf eigenem Branch.
 **Blocker / Offene Fragen:** keine. Offenes Daten-Issue: #41.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
