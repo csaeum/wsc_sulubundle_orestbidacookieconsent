@@ -1,0 +1,10 @@
+{
+    "name": "sulu-wsc-orestbida-cookie-consent-bundle",
+    "description": "Sulu admin UI of the WSC Sulu Orestbida Cookie Consent Bundle",
+    "license": "AGPL-3.0-or-later",
+    "main": "index.js",
+    "peerDependencies": {
+        "react": "^17.0.0",
+        "sulu-admin-bundle": "*"
+    }
+}
