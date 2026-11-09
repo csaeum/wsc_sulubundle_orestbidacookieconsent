@@ -19,6 +19,7 @@ use WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItemTranslation;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieRepository;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieTranslation;
+use WSC\SuluOrestbidaCookieConsentBundle\Service\LegalUrlResolver;
 use WSC\SuluOrestbidaCookieConsentBundle\Service\WebspaceConsentSettingsResolver;
 
 /**
@@ -109,6 +110,7 @@ class ConsentConfigBuilder
         private readonly EntityManagerInterface $entityManager,
         private readonly WebspaceConsentSettingsResolver $settingsResolver,
         private readonly TranslatorInterface $translator,
+        private readonly LegalUrlResolver $legalUrlResolver,
     ) {
     }
 
@@ -135,8 +137,8 @@ class ConsentConfigBuilder
             'cookies' => $this->buildCookies($groupedCookies, $locales),
             'translations' => $this->buildTranslations($locale, $settings),
             'legalUrls' => [
-                'privacy' => self::nonEmpty($settings['privacyUrl']),
-                'imprint' => self::nonEmpty($settings['imprintUrl']),
+                'privacy' => $this->legalUrl($settings['privacyPageUuid'], $settings['privacyUrl'], $locales, $webspaceKey),
+                'imprint' => $this->legalUrl($settings['imprintPageUuid'], $settings['imprintUrl'], $locales, $webspaceKey),
             ],
         ];
     }
@@ -278,6 +280,18 @@ class ConsentConfigBuilder
     private static function language(string $locale): string
     {
         return \explode('_', \str_replace('-', '_', $locale))[0];
+    }
+
+    /**
+     * The selected Sulu page wins, the manually entered URL is the fallback (page missing, deleted
+     * or without route in every language of the chain).
+     *
+     * @param list<string> $locales
+     */
+    private function legalUrl(mixed $pageUuid, mixed $manualUrl, array $locales, string $webspaceKey): ?string
+    {
+        return $this->legalUrlResolver->resolvePageUrl(self::nonEmpty($pageUuid), $locales, $webspaceKey)
+            ?? self::nonEmpty($manualUrl);
     }
 
     private static function nonEmpty(mixed $value): ?string

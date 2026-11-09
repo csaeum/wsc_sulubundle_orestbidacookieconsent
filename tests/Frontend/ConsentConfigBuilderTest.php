@@ -13,8 +13,12 @@ declare(strict_types=1);
 
 namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Frontend;
 
+use Sulu\Route\Application\Routing\Generator\RouteGeneratorInterface;
+use Sulu\Route\Domain\Model\Route;
+use Sulu\Route\Domain\Repository\RouteRepositoryInterface;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\WebspaceConsentSettings;
 use WSC\SuluOrestbidaCookieConsentBundle\Frontend\ConsentConfigBuilder;
+use WSC\SuluOrestbidaCookieConsentBundle\Service\LegalUrlResolver;
 use WSC\SuluOrestbidaCookieConsentBundle\Tests\Support\ConsentConfigTrait;
 use WSC\SuluOrestbidaCookieConsentBundle\Tests\Support\OrmTestCase;
 
@@ -102,6 +106,35 @@ final class ConsentConfigBuilderTest extends OrmTestCase
         self::assertSame('Alles klar', $config['translations']['consentModal.acceptAll']);
         self::assertSame('Alles klar', $config['translations']['preferencesModal.acceptAll']);
         self::assertSame(['privacy' => 'https://domain.xx/datenschutz', 'imprint' => null], $config['legalUrls']);
+    }
+
+    public function testSelectedPageWinsOverTheManualUrlAndFallsBackToIt(): void
+    {
+        $this->entityManager->persist(new WebspaceConsentSettings('domain-xx', [
+            'privacyPageUuid' => 'uuid-privacy',
+            'privacyUrl' => 'https://domain.xx/manuell',
+            'imprintPageUuid' => 'uuid-gone',
+            'imprintUrl' => 'https://domain.xx/impressum',
+        ]));
+        $this->entityManager->flush();
+
+        $repository = $this->createStub(RouteRepositoryInterface::class);
+        $repository->method('findOneBy')->willReturnCallback(
+            static fn (array $filters): ?Route => 'uuid-privacy' === $filters['resourceId'] && 'de' === $filters['locale']
+                ? new Route('pages', 'uuid-privacy', 'de', '/datenschutz', 'domain-xx')
+                : null,
+        );
+        $generator = $this->createStub(RouteGeneratorInterface::class);
+        $generator->method('generate')->willReturnCallback(
+            static fn (string $slug, ?string $locale = null): string => '/' . $locale . $slug,
+        );
+
+        $config = $this->createBuilder([], new LegalUrlResolver($repository, $generator))->build('domain-xx', 'de', 'de');
+
+        self::assertSame(
+            ['privacy' => '/de/datenschutz', 'imprint' => 'https://domain.xx/impressum'],
+            $config['legalUrls'],
+        );
     }
 
     public function testDisabledBundleDeliversOnlyTheFlag(): void

@@ -5,12 +5,13 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #20 — Rechtstext-Links automatisch aus der Navigation
-**Erledigt diese Sitzung:** #16 Theme, #19 Button/Link (gemergt), #46 Orestbida 3.3.0 (PR offen).
-DDEV-Projekt komplett aktualisiert (Sulu 3.0.11, alle Patch/Minor-Pakete), Schema per
-`doctrine:schema:update` synchronisiert, Admin-JS neu gebaut.
-**Nächster Schritt:** #20 (`LegalUrlResolver` aus dem Quell-Bundle, Auflösung pro Webspace und
-Sprache aus der Sulu-Navigation, Fallback auf manuelle URLs); danach #21 (Script-Blockierung).
+**Aktives Issue:** #21 — automatische Script-Blockierung und Twig-Helfer für Scripts und Iframes
+**Erledigt diese Sitzung:** #16, #19, #46 gemergt; #20 Rechtstext-Links (PR offen). DDEV-Projekt
+komplett aktualisiert (Sulu 3.0.11) und Schema synchronisiert.
+**Nächster Schritt:** #21 — Scripts mit hinterlegter Cookie-URL (`scriptUrl`) blockieren und
+nach Zustimmung nachladen; Twig-Helfer für eigene Theme-Scripts und Iframes
+(`type="text/plain"`, Kategorie-Attribut); Platzhalter-Texte `iframePlaceholder.title/button`
+in die Übersetzungen aufnehmen.
 **Blocker / Offene Fragen:** keine. Offene Issues: #41 (Datensatz en/fr), #44 (Cache-Busting).
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace

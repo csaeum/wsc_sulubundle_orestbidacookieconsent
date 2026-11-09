@@ -59,6 +59,23 @@ Besucher können ihre Entscheidung jederzeit ändern:
 - Änderungen im Webspace-Tab erscheinen wegen des Konfigurations-Caches (60 s) mit
   Verzögerung — beim Testen den Cache mit `fetch(url, {cache: 'reload'})` umgehen.
 
+## Rechtstext-Links (#20)
+
+Datenschutz und Impressum erscheinen im Fußbereich des Einstellungsdialogs. Pro Webspace
+(Tab „Cookie Consent", Bereich Rechtstext-Seiten) gibt es zwei Wege:
+
+1. **Sulu-Seite** (`privacyPageUuid`, `imprintPageUuid`): Die URL wird je Sprache aus der
+   Routentabelle von Sulu 3 erzeugt, so folgt der Link der Seite, wenn sie umgezogen oder
+   umbenannt wird. Fehlt die Route in der angefragten Sprache, gilt die Kette angefragte
+   Sprache → Webspace-Standardsprache.
+2. **Manuelle URL** (`privacyUrl`, `imprintUrl`): Fallback, wenn keine Seite gewählt ist, die
+   Seite gelöscht wurde oder in keiner Sprache der Kette eine aktuelle Route hat. Historien-
+   Routen (alte Slugs) zählen nicht als gültiges Ziel.
+
+Ist weder das eine noch das andere gepflegt, erscheint kein Link. Der Resolver
+(`Service/LegalUrlResolver`) wirft nie: ein Fehler beim Auflösen führt zum Fallback, nicht zu
+einem kaputten Banner.
+
 ## Banner-Texte (#18)
 
 Alle Texte sind Symfony-Übersetzungen unter `wsc.consent.*` (Domain `messages`, de/en/fr) in

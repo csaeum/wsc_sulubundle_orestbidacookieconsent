@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Support;
 
+use Sulu\Route\Application\Routing\Generator\RouteGeneratorInterface;
+use Sulu\Route\Domain\Repository\RouteRepositoryInterface;
 use Symfony\Component\Config\Definition\Processor;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\Configuration;
@@ -21,6 +23,7 @@ use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItem;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItemTranslation;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieTranslation;
 use WSC\SuluOrestbidaCookieConsentBundle\Frontend\ConsentConfigBuilder;
+use WSC\SuluOrestbidaCookieConsentBundle\Service\LegalUrlResolver;
 use WSC\SuluOrestbidaCookieConsentBundle\Service\WebspaceConsentSettingsResolver;
 use WSC\SuluOrestbidaCookieConsentBundle\Tests\Fixtures\TestCategory;
 use WSC\SuluOrestbidaCookieConsentBundle\Tests\Fixtures\TestCategoryTranslation;
@@ -33,7 +36,7 @@ trait ConsentConfigTrait
     /**
      * @param array<string, mixed> $bundleConfig
      */
-    private function createBuilder(array $bundleConfig = []): ConsentConfigBuilder
+    private function createBuilder(array $bundleConfig = [], ?LegalUrlResolver $legalUrlResolver = null): ConsentConfigBuilder
     {
         /** @var array<string, mixed> $config */
         $config = (new Processor())->processConfiguration(new Configuration(), [$bundleConfig]);
@@ -48,6 +51,10 @@ trait ConsentConfigTrait
             $this->entityManager,
             new WebspaceConsentSettingsResolver($this->entityManager, $config),
             $translator,
+            $legalUrlResolver ?? new LegalUrlResolver(
+                $this->createStub(RouteRepositoryInterface::class),
+                $this->createStub(RouteGeneratorInterface::class),
+            ),
         );
     }
 
