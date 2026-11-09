@@ -16,14 +16,32 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
+use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
 /**
- * Lädt die Bundle-Konfiguration und die Service-Definitionen.
+ * Lädt die Bundle-Konfiguration und die Service-Definitionen und meldet die
+ * Bundle-Migrationen bei Doctrine an.
  */
-final class WSCSuluOrestbidaCookieConsentExtension extends Extension
+final class WSCSuluOrestbidaCookieConsentExtension extends Extension implements PrependExtensionInterface
 {
     public const ALIAS = 'wsc_sulu_orestbida_cookie_consent';
+
+    public const MIGRATIONS_NAMESPACE = 'WSC\\SuluOrestbidaCookieConsentBundle\\Migrations';
+
+    public function prepend(ContainerBuilder $container): void
+    {
+        // Same pattern as the Sulu core bundles: bundle migrations run with doctrine:migrations:migrate
+        if (!$container->hasExtension('doctrine_migrations')) {
+            return;
+        }
+
+        $container->prependExtensionConfig('doctrine_migrations', [
+            'migrations_paths' => [
+                self::MIGRATIONS_NAMESPACE => \dirname(__DIR__) . '/Migrations',
+            ],
+        ]);
+    }
 
     /**
      * @param array<array<mixed>> $configs
