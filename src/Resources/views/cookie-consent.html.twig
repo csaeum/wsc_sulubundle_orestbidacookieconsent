@@ -5,6 +5,8 @@
 #}
 <link rel="stylesheet" href="{{ assets.libraryCss }}">
 <link rel="stylesheet" href="{{ assets.bundleCss }}">
+{# Theme of the webspace as its own file, loaded last so it wins over the library defaults #}
+<link rel="stylesheet" href="{{ themeCssUrl }}">
 <div data-wsc-cookie-consent data-config-url="{{ configUrl }}" hidden></div>
 <script defer src="{{ assets.libraryJs }}"></script>
 <script defer src="{{ assets.bundleJs }}"></script>

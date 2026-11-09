@@ -190,7 +190,8 @@ wsc_orestbida_cookie_consent_website:
 - Cache: `public, max-age=60, s-maxage=60` plus ETag (304 bei unverändertem Inhalt). Kein
   `Vary` auf Cookie oder Sprache — der Inhalt hängt nur an der URL. Änderungen im Admin sind
   nach spätestens 60 Sekunden sichtbar.
-- Kontrolle: `bin/websiteconsole debug:router | grep website_config`
+- Kontrolle: `bin/websiteconsole debug:router | grep -E 'website_(config|theme)'` (zwei Routen,
+  `/wsc/consent-theme.css` liefert das Theme-CSS aus #16)
 
 ## Admin-Build nach Änderungen am Admin-JS
 

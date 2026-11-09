@@ -36,6 +36,9 @@ final class CookieConsentExtensionTest extends TestCase
         $html = $this->createExtension('de/')->renderCookieConsent();
 
         self::assertStringContainsString('data-config-url="/de/wsc/consent-config.json"', $html);
+        self::assertStringContainsString('<link rel="stylesheet" href="/de/wsc/consent-theme.css">', $html);
+        // The theme comes after the library stylesheet
+        self::assertGreaterThan(\strpos($html, 'cookieconsent.css'), \strpos($html, 'consent-theme.css'));
         self::assertStringContainsString('href="/bundles/wscsuluorestbidacookieconsent/cookieconsent/cookieconsent.css"', $html);
         self::assertStringContainsString('href="/bundles/wscsuluorestbidacookieconsent/cookieconsent/wsc-cookie-consent.css"', $html);
         self::assertStringContainsString('<script defer src="/bundles/wscsuluorestbidacookieconsent/cookieconsent/cookieconsent.umd.js"></script>', $html);
@@ -65,10 +68,12 @@ final class CookieConsentExtensionTest extends TestCase
 
         $routes = new RouteCollection();
         $routes->add(CookieConsentExtension::CONFIG_ROUTE, new Route('/{prefix}wsc/consent-config.json'));
+        $routes->add(CookieConsentExtension::THEME_ROUTE, new Route('/{prefix}wsc/consent-theme.css'));
         $router = $this->createStub(RouterInterface::class);
         $router->method('getRouteCollection')->willReturn($routes);
         $router->method('generate')->willReturnCallback(
-            static fn (string $name, array $parameters = []): string => '/' . ($parameters['prefix'] ?? '') . 'wsc/consent-config.json',
+            static fn (string $name, array $parameters = []): string => '/' . ($parameters['prefix'] ?? '')
+                . (CookieConsentExtension::THEME_ROUTE === $name ? 'wsc/consent-theme.css' : 'wsc/consent-config.json'),
         );
 
         $portalInformation = $this->createStub(PortalInformation::class);

@@ -6,3 +6,8 @@ wsc_sulu_orestbida_cookie_consent.website_config:
     path: /wsc/consent-config.json
     controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Website\ConsentConfigController::configAction
     methods: GET
+
+wsc_sulu_orestbida_cookie_consent.website_theme:
+    path: /wsc/consent-theme.css
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Website\ConsentThemeController::cssAction
+    methods: GET

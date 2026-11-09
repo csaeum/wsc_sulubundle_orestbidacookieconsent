@@ -20,6 +20,23 @@ Ausgegeben werden nur zwei Stylesheets, ein leeres Wurzel-Element mit der
 Konfigurations-URL und zwei Scripts mit `defer`. Der Banner wird erst im Browser aus der
 Antwort von `/wsc/consent-config.json` aufgebaut.
 
+## Darstellung pro Webspace (#16)
+
+Position, Layout, Theme, Eckenradius und eigene Farben stellt der Webspace-Tab „Cookie
+Consent" ein.
+
+- **Position und Layout** wertet das Frontend-Script aus der Konfiguration aus.
+- **Theme, Radius und Farben** kommen als eigene Datei `/wsc/consent-theme.css`
+  (Portal-Route, gleiche Cache-Regeln wie die Konfiguration: 60 Sekunden, danach ETag/304).
+  Kein `<style>`-Block, CSP-konform.
+- Die Variablen stehen auf `:root, #cc-main`: `#cc-main` setzt sich gegen den Dark-Mode der
+  Library (`.cc--darkmode`) durch, `:root` reicht die Farben an Elemente außerhalb des Banners
+  weiter.
+- Dunkle Themes (`dark_turquoise`, `elegant_black`) bauen auf den Dark-Mode-Werten der Library
+  auf, damit auch Kategorie-Blöcke, Trennlinien und Footer dunkel sind.
+- Es werden nur Farbwerte (Hex, `rgb()`/`rgba()`, `var(--…)`, `transparent`) und Pixelwerte
+  ausgegeben, alles andere wird zu `initial` — keine CSS-Injection über die Einstellungen.
+
 ## Banner-Texte (#18)
 
 Alle Texte sind Symfony-Übersetzungen unter `wsc.consent.*` (Domain `messages`, de/en/fr) in
