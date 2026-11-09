@@ -15,6 +15,7 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Admin;
 
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\AdminBundle\Admin\Admin;
+use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
 use Sulu\Bundle\AdminBundle\Admin\View\ToolbarAction;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactory;
@@ -22,6 +23,8 @@ use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
 use Sulu\Component\Localization\Manager\LocalizationManagerInterface;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
+use Symfony\Component\Routing\Exception\RouteNotFoundException;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use WSC\SuluOrestbidaCookieConsentBundle\Admin\WSCSuluOrestbidaCookieConsentAdmin;
 
 /**
@@ -29,16 +32,17 @@ use WSC\SuluOrestbidaCookieConsentBundle\Admin\WSCSuluOrestbidaCookieConsentAdmi
  */
 final class WSCSuluOrestbidaCookieConsentAdminTest extends TestCase
 {
-    public function testNavigationPointsToCookieList(): void
+    public function testNavigationHasCookiesAndImportExport(): void
     {
         $collection = new NavigationItemCollection();
 
         $this->createAdmin([PermissionTypes::VIEW])->configureNavigationItems($collection);
 
         self::assertTrue($collection->has('wsc.cookie_consent'));
+        $children = $collection->get('wsc.cookie_consent')->getChildren();
         self::assertSame(
-            WSCSuluOrestbidaCookieConsentAdmin::COOKIE_LIST_VIEW,
-            $collection->get('wsc.cookie_consent')->getView(),
+            [WSCSuluOrestbidaCookieConsentAdmin::COOKIE_LIST_VIEW, WSCSuluOrestbidaCookieConsentAdmin::IMPORT_EXPORT_VIEW],
+            \array_map(static fn (NavigationItem $item): ?string => $item->getView(), $children),
         );
     }
 
@@ -87,6 +91,42 @@ final class WSCSuluOrestbidaCookieConsentAdminTest extends TestCase
         );
     }
 
+    public function testImportIsOnlyOfferedWithAddPermission(): void
+    {
+        $view = WSCSuluOrestbidaCookieConsentAdmin::IMPORT_EXPORT_VIEW;
+
+        self::assertFalse($this->configureViews([PermissionTypes::VIEW])->get($view)->getView()->getOption('canImport'));
+        self::assertTrue($this->configureViews([PermissionTypes::VIEW, PermissionTypes::ADD])->get($view)->getView()->getOption('canImport'));
+    }
+
+    public function testConfigContainsEndpoints(): void
+    {
+        $admin = $this->createAdmin([]);
+
+        self::assertSame(WSCSuluOrestbidaCookieConsentAdmin::CONFIG_KEY, $admin->getConfigKey());
+        self::assertSame(
+            [
+                'endpoints' => [
+                    'webspaceConsent' => '/admin/api/wsc/webspace-consent',
+                    'configurationExport' => '/admin/api/wsc/configuration/export',
+                    'configurationImport' => '/admin/api/wsc/configuration/import',
+                ],
+            ],
+            $admin->getConfig(),
+        );
+    }
+
+    public function testConfigWithoutImportedRoutesHasNoEndpoints(): void
+    {
+        $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
+        $urlGenerator->method('generate')->willThrowException(new RouteNotFoundException());
+
+        self::assertSame(
+            ['endpoints' => ['webspaceConsent' => null, 'configurationExport' => null, 'configurationImport' => null]],
+            $this->createAdmin([], $urlGenerator)->getConfig(),
+        );
+    }
+
     public function testNoViewsWithoutViewPermission(): void
     {
         self::assertSame([], \iterator_to_array($this->configureViews([])->all()));
@@ -127,7 +167,7 @@ final class WSCSuluOrestbidaCookieConsentAdminTest extends TestCase
     /**
      * @param list<string> $permissions
      */
-    private function createAdmin(array $permissions): WSCSuluOrestbidaCookieConsentAdmin
+    private function createAdmin(array $permissions, ?UrlGeneratorInterface $urlGenerator = null): WSCSuluOrestbidaCookieConsentAdmin
     {
         $securityChecker = $this->createStub(SecurityCheckerInterface::class);
         $securityChecker->method('hasPermission')->willReturnCallback(
@@ -138,6 +178,15 @@ final class WSCSuluOrestbidaCookieConsentAdminTest extends TestCase
         $localizationManager = $this->createStub(LocalizationManagerInterface::class);
         $localizationManager->method('getLocales')->willReturn(['de', 'en', 'fr']);
 
-        return new WSCSuluOrestbidaCookieConsentAdmin(new ViewBuilderFactory(), $securityChecker, $localizationManager);
+        if (null === $urlGenerator) {
+            $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
+            $urlGenerator->method('generate')->willReturnMap([
+                ['wsc_sulu_orestbida_cookie_consent.get_webspace_consent', [], UrlGeneratorInterface::ABSOLUTE_PATH, '/admin/api/wsc/webspace-consent'],
+                ['wsc_sulu_orestbida_cookie_consent.export_configuration', [], UrlGeneratorInterface::ABSOLUTE_PATH, '/admin/api/wsc/configuration/export'],
+                ['wsc_sulu_orestbida_cookie_consent.import_configuration', [], UrlGeneratorInterface::ABSOLUTE_PATH, '/admin/api/wsc/configuration/import'],
+            ]);
+        }
+
+        return new WSCSuluOrestbidaCookieConsentAdmin(new ViewBuilderFactory(), $securityChecker, $localizationManager, $urlGenerator);
     }
 }

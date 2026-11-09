@@ -5,13 +5,14 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #14 — JSON-Import und -Export der Consent-Konfiguration
-**Erledigt diese Sitzung:** #10 bis #13 (Datenmodell, Admin-Modul, Webspace-Tab,
-Standard-Cookies), alles im DDEV geprüft. Im DDEV liegen die 10 Standard-Cookies.
-**Nächster Schritt:** Branch `feature/import-export` von `main`; `ConfigurationExporter`,
-`ConfigurationImporter`, `ConfigurationController`, `ImportExportView` und die beiden
-Befehle aus `wsc_sulubundle_consentanalytics` übernehmen, ohne DataLayer-/Event-Teile.
-Kategorien nur über den Key, Webspace-Einstellungen und -Zuordnung mit exportieren.
+**Aktives Issue:** #15 — CookieConsent v3 CSP-konform einbinden (Beginn Phase 3)
+**Erledigt diese Sitzung:** Phase 2 vollständig (#9 bis #14: Kategorien, Datenmodell,
+Admin-Modul, Webspace-Tab, Standard-Cookies, Import/Export), alles im DDEV geprüft. Im DDEV
+liegen die 10 Standard-Cookies, noch keinem Webspace zugeordnet.
+**Nächster Schritt:** Branch `feature/cookieconsent-frontend` von `main`; Library-Version
+unter `Resources/public/cookieconsent/` festlegen und dokumentieren, `wsc-cookie-consent.js`
+und `cookie-consent.html.twig` ohne Inline-Scripts aus `wsc_sulubundle_consentanalytics`
+übernehmen. Für den Banner-Test im DDEV vorher Cookies im Webspace-Tab anhaken.
 **Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
@@ -23,6 +24,9 @@ Kategorien nur über den Key, Webspace-Einstellungen und -Zuordnung mit exportie
   (Default-Deny). Das gilt auch für die Standard-Cookies (#13).
 - `sulu:build` führt keine Migrationen aus (nur `schema:update`) — Daten, die von den
   Migrations-Kategorien abhängen, dürfen den Build nicht abbrechen.
+- Die Admin-Konfiguration (Endpunkte für das JS) liefert nur `WSCSuluOrestbidaCookieConsentAdmin`
+  (Config-Key `wsc_sulu_orestbida_cookie_consent`) — eine zweite Admin-Klasse mit demselben
+  Key würde sie überschreiben.
 - Sulu-Views mit `withToolbar(...)` exportieren einen Wrapper: Statische Eigenschaften, die
   `index.js` setzt, landen nicht auf der inneren Klasse — gemeinsame Werte über ein eigenes
   Modul (`Resources/js/adminConfig.js`) teilen.

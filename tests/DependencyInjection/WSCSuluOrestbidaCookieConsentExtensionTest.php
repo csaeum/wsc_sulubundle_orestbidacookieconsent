@@ -20,6 +20,8 @@ use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\WSCSuluOrestbidaCookieConsentExtension;
 use WSC\SuluOrestbidaCookieConsentBundle\Exception\CategoryInUseException;
+use WSC\SuluOrestbidaCookieConsentBundle\Exception\ConfigurationNotEmptyException;
+use WSC\SuluOrestbidaCookieConsentBundle\Exception\InvalidConfigurationFileException;
 
 /**
  * Prüft Alias, Standardwerte und Validierung der Bundle-Konfiguration.
@@ -75,6 +77,8 @@ final class WSCSuluOrestbidaCookieConsentExtensionTest extends TestCase
 
         $codes = $container->getExtensionConfig('fos_rest')[0]['exception']['codes'];
         self::assertSame(409, $codes[CategoryInUseException::class]);
+        self::assertSame(409, $codes[ConfigurationNotEmptyException::class]);
+        self::assertSame(400, $codes[InvalidConfigurationFileException::class]);
     }
 
     public function testNothingIsPrependedWithoutDoctrineMigrations(): void

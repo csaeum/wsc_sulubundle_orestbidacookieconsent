@@ -10,4 +10,6 @@
 // Endpoints from the admin config (WebspaceConsentAdmin::getConfig), filled by index.js
 export const adminConfig = {
     webspaceConsentEndpoint: null,
+    configurationExportEndpoint: null,
+    configurationImportEndpoint: null,
 };

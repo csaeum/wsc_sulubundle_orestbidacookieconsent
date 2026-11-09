@@ -20,6 +20,8 @@ use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 use WSC\SuluOrestbidaCookieConsentBundle\Admin\WSCSuluOrestbidaCookieConsentAdmin;
 use WSC\SuluOrestbidaCookieConsentBundle\Exception\CategoryInUseException;
+use WSC\SuluOrestbidaCookieConsentBundle\Exception\ConfigurationNotEmptyException;
+use WSC\SuluOrestbidaCookieConsentBundle\Exception\InvalidConfigurationFileException;
 use WSC\SuluOrestbidaCookieConsentBundle\Exception\TechnicalNameNotUniqueException;
 
 /**
@@ -50,6 +52,8 @@ final class WSCSuluOrestbidaCookieConsentExtension extends Extension implements 
                     'codes' => [
                         CategoryInUseException::class => 409,
                         TechnicalNameNotUniqueException::class => 409,
+                        ConfigurationNotEmptyException::class => 409,
+                        InvalidConfigurationFileException::class => 400,
                     ],
                 ],
             ]);
