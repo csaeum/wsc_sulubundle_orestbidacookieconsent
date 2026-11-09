@@ -1,0 +1,49 @@
+{
+    "name": "wsc/sulu-orestbida-cookie-consent-bundle",
+    "description": "GDPR-compliant cookie consent for Sulu 3 based on Orestbida CookieConsent v3, with Sulu category management, consent-aware Sulu analytics and Google Consent Mode v2",
+    "type": "symfony-bundle",
+    "license": "AGPL-3.0-or-later",
+    "keywords": [
+        "sulu",
+        "sulu-bundle",
+        "cookie-consent",
+        "gdpr",
+        "consent-mode"
+    ],
+    "authors": [
+        {
+            "name": "Christian Säum",
+            "email": "Christian.Saeum@Web-SEO-Consulting.eu",
+            "homepage": "https://web-seo-consulting.eu"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "sulu/sulu": "^3.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "WSC\\SuluOrestbidaCookieConsentBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WSC\\SuluOrestbidaCookieConsentBundle\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "cs-check": "php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php",
+        "cs-fix": "php-cs-fixer fix --config=.php-cs-fixer.dist.php",
+        "phpstan": "phpstan analyse --configuration=phpstan.neon --memory-limit=1G",
+        "test": "phpunit"
+    }
+}
