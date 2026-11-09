@@ -5,12 +5,11 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #26 — HTTP-Cache prüfen (Phase 5), nach Merge von #25
-**Erledigt diese Sitzung:** Phase 3 und 4 komplett, #25 JS-Schnittstelle (PR offen).
-**Nächster Schritt:** #26 (Cache-Header von Endpunkt, Theme-CSS und Assets), #27
-(Gesamt-Verifikation), #28/#29 (Release). Zwischendurch #41 und #44. Bei geschlossenen Issues
-sind Akzeptanzkriterien nur dort abgehakt, wo sie belegt sind (#4, #22, #23, #24 teilweise);
-der Rest wird bei #27 im DDEV nachgewiesen und dann abgehakt.
+**Aktives Issue:** #27 — Gesamt-Verifikation im DDEV (Phase 5), nach Merge von #26
+**Erledigt diese Sitzung:** Phase 3 und 4 komplett, #25 gemergt, #26 HTTP-Cache (PR offen).
+**Nächster Schritt:** #27: alle Funktionen real im DDEV durchspielen und dabei die
+Akzeptanzkriterien der geschlossenen Issues (#3 bis #21, #46) nachweisen und abhhaken, nur was
+belegt ist. Danach #28/#29 (Release). Zwischendurch #41 und #44.
 **Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
@@ -31,6 +30,12 @@ der Rest wird bei #27 im DDEV nachgewiesen und dann abgehakt.
 - Sulu-Analytics im DDEV testen: Der Admin-API-POST speichert `content` für Matomo/Custom als
   `null`, GTM/Google scheitern mit Constraint-Fehler (`content` ist eine JSON-Spalte). Testdaten
   per SQL mit gültigem JSON einfügen (`'"GTM-TEST123"'`) und danach wieder löschen.
+- HTTP-Cache im DDEV prüfen: Der HttpCache läuft nur mit `APP_ENV` ungleich `dev`, und `.env.local`
+  darf nicht geändert werden. Stattdessen ein CLI-Skript im DDEV-Projekt, das
+  `new App\Kernel('prod', true, SuluKernel::CONTEXT_WEBSITE)` baut und `getHttpCache()->handle()`
+  aufruft (Prod-Cache vorher mit `APP_ENV=prod APP_DEBUG=1 bin/websiteconsole cache:clear`).
+  Treffer erst im **zweiten Prozess** sichtbar. Entwertung per Request-Methode `PURGETAGS` mit
+  Header `X-Cache-Tags` von `REMOTE_ADDR` 127.0.0.1. Danach Skripte und `var/cache/*/prod` löschen.
 - Nach Änderungen am Frontend-JS lädt der Browser im DDEV oft die alte Fassung (keine
   Asset-Version, #44) — mit `fetch(url, {cache: 'reload'})` oder harter Aktualisierung prüfen.
 - `/de` liefert im DDEV 404 (keine deutsche Startseite angelegt) — Banner-Tests auf `/`.

@@ -164,6 +164,34 @@ JavaScript gibt es keine Möglichkeit zuzustimmen, ein Tracking ohne Zustimmung 
 **CSP:** `script-src` braucht die Hosts der Dienste (`www.googletagmanager.com`,
 `www.google-analytics.com`, die Matomo-Domain), das Bundle selbst nur `'self'`.
 
+## HTTP-Cache (#26)
+
+Die Seiten bleiben cachebar: Die Consent-Entscheidung liegt nur im Browser (Cookie `cc_cookie`),
+der Server liefert für alle Besucher dasselbe HTML. Konfigurations-Endpunkt
+(`/wsc/consent-config.json`) und Theme-CSS (`/wsc/consent-theme.css`) tragen diese Header:
+
+| Header | Wert | Zweck |
+|---|---|---|
+| `Cache-Control` | `public, max-age=60, s-maxage=60` | Browser und Shared Caches halten 60 Sekunden |
+| `ETag` | Hash des Inhalts | danach `304` bei unverändertem Inhalt |
+| `X-Reverse-Proxy-TTL` | `3600` | Der Sulu-HttpCache hält die Antwort bis zu einer Stunde |
+| `X-Cache-Tags` | `wsc-consent` | Schlüssel, um die Antwort gezielt zu entwerten |
+
+**Warum `X-Reverse-Proxy-TTL`:** Sulus `CustomTtlListener` setzt die Lebensdauer im Proxy auf 0,
+wenn der Header fehlt. Die Antwort wurde dann bei jeder Anfrage neu gebaut ("miss, store"),
+obwohl `s-maxage` gesetzt war. Das fiel nur im Prod-Betrieb mit aktivem HttpCache auf.
+
+**Entwertung nach Änderungen im Admin:** `ConsentCacheInvalidator` merkt sich Änderungen an
+Cookies (samt Übersetzungen und Unter-Cookies), Webspace-Zuordnungen, Webspace-Einstellungen und
+Sulu-Kategorien und entwertet nach dem Flush **einmal** das Tag `wsc-consent`. Im Proxy ist die
+Änderung danach sofort sichtbar; Browser, die die Datei schon haben, übernehmen sie spätestens nach
+60 Sekunden. Ohne Sulu-HttpCache (Dev-Umgebung) macht der Listener nichts. Schlägt die Entwertung
+fehl, bleibt das Speichern gültig und die Antwort verfällt nach einer Stunde.
+
+**Nicht automatisch entwertet:** Änderungen an Übersetzungsdateien (`wsc.consent.*`) und an den
+Seiten, auf die die Rechtstext-Links zeigen. Nach einem Deployment den HttpCache leeren (Sulu
+macht das bei `cache:clear`), Seitenänderungen wirken nach spätestens einer Stunde.
+
 ## Banner-Texte (#18)
 
 Alle Texte sind Symfony-Übersetzungen unter `wsc.consent.*` (Domain `messages`, de/en/fr) in

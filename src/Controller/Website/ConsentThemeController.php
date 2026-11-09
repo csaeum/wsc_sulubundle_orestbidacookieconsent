@@ -16,6 +16,7 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Controller\Website;
 use Sulu\Component\Webspace\Analyzer\RequestAnalyzerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use WSC\SuluOrestbidaCookieConsentBundle\Cache\ConsentCache;
 use WSC\SuluOrestbidaCookieConsentBundle\Frontend\ThemeCssRenderer;
 use WSC\SuluOrestbidaCookieConsentBundle\Service\WebspaceConsentSettingsResolver;
 
@@ -38,10 +39,7 @@ final class ConsentThemeController
 
         $response = new Response($this->renderer->render($settings));
         $response->headers->set('Content-Type', 'text/css; charset=utf-8');
-        $response->setPublic();
-        $response->setMaxAge(ConsentConfigController::MAX_AGE);
-        $response->setSharedMaxAge(ConsentConfigController::MAX_AGE);
-        $response->setEtag(\hash('xxh128', (string) $response->getContent()));
+        ConsentCache::apply($response);
         $response->isNotModified($request);
 
         return $response;

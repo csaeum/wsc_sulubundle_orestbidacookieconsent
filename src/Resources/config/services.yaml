@@ -8,7 +8,7 @@ services:
     # DI classes and Resources are excluded.
     WSC\SuluOrestbidaCookieConsentBundle\:
         resource: '../../*'
-        exclude: '../../{DependencyInjection,Entity,Exception,Migrations,Resources,WSCSuluOrestbidaCookieConsentBundle.php}'
+        exclude: '../../{Cache,DependencyInjection,Entity,Exception,Migrations,Resources,WSCSuluOrestbidaCookieConsentBundle.php}'
 
     # Controllers are referenced by class name in the routing and get their action
     # arguments resolved by Symfony.
@@ -20,3 +20,8 @@ services:
     # Step of "sulu:build", the build bundle has no autoconfiguration
     WSC\SuluOrestbidaCookieConsentBundle\Build\DefaultCookieBuilder:
         tags: ['massive_build.builder']
+
+    # The Sulu cache manager exists only where the HTTP cache is configured (not in dev)
+    WSC\SuluOrestbidaCookieConsentBundle\EventListener\ConsentCacheInvalidator:
+        arguments:
+            $cacheManager: '@?sulu_http_cache.cache_manager'
