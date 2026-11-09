@@ -1,0 +1,73 @@
+/*
+ * This file is part of WSC Sulu Orestbida Cookie Consent Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+/*
+ * Layout additions to the CookieConsent library, loaded after cookieconsent.css.
+ * All styling of the service details lives here: the frontend script generates no
+ * style attributes, which a strict CSP without 'unsafe-inline' would block.
+ */
+
+/* Service name on its own line */
+#cc-main .wsc-cc-service__title {
+    display: block;
+    font-weight: 600;
+}
+
+/* Text uses the full width instead of the icon column */
+#cc-main .pm__service-icon {
+    display: none;
+}
+
+#cc-main .pm__service {
+    padding-left: 0.4em;
+}
+
+#cc-main .wsc-cc-service {
+    font-size: 0.9em;
+    margin-top: 8px;
+}
+
+#cc-main .wsc-cc-service__description,
+#cc-main .wsc-cc-service__details {
+    margin: 8px 0;
+}
+
+#cc-main .wsc-cc-service__details {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+#cc-main .wsc-cc-service__cookies {
+    margin-top: 12px;
+}
+
+#cc-main .wsc-cc-table {
+    border-collapse: collapse;
+    font-size: 0.85em;
+    margin-top: 6px;
+    width: 100%;
+}
+
+#cc-main .wsc-cc-table th,
+#cc-main .wsc-cc-table td {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 6px;
+    text-align: left;
+    vertical-align: top;
+}
+
+#cc-main .wsc-cc-table thead tr {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+#cc-main .wsc-cc-table code {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+    padding: 2px 4px;
+}

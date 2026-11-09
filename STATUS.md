@@ -5,16 +5,15 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #15 — CookieConsent v3 CSP-konform einbinden
-**Erledigt diese Sitzung:** Phase 2 abgeschlossen (#9–#14); #17 Konfigurations-Endpunkt
-(vor #15 gezogen, weil der Banner ihn braucht). Im DDEV sind `cookieconsent`,
-`googleanalytics4` und `youtube-video` dem Webspace `website` zugeordnet.
-**Nächster Schritt:** Branch `feature/cookieconsent-frontend` von `main`; CookieConsent
-3.1.0 (`cookieconsent.umd.js`/`.css`) und `wsc-cookie-consent.js` aus
-`wsc_sulubundle_consentanalytics` übernehmen, an das neue JSON-Format von
-`/wsc/consent-config.json` anpassen (Texte flach unter `translations`), Twig-Template ohne
-Inline-Script.
-**Blocker / Offene Fragen:** keine.
+**Aktives Issue:** #18 — Banner-Übersetzungen unter wsc.consent.* (de/en/fr)
+**Erledigt diese Sitzung:** #17 Endpunkt, #15 Banner CSP-konform (Library 3.1.0, eigenes
+Script ohne Inline-Styles). Im DDEV-Theme (`templates/base.html.twig`) steht
+`{{ wsc_cookie_consent() }}`; der Banner zeigt noch Übersetzungsschlüssel.
+**Nächster Schritt:** Branch `feature/banner-translations`; `messages.{de,en,fr}.yaml` mit
+allen Schlüsseln aus `ConsentConfigBuilder::TRANSLATION_KEYS` (Präfix `wsc.consent.`) aus
+dem Quell-Bundle übernehmen, DataLayer-Schlüssel weglassen; Test, der jeden Schlüssel in
+jeder Sprache verlangt.
+**Blocker / Offene Fragen:** keine. Offenes Daten-Issue: #41.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
   `WSC\SuluConsentAnalyticsBundle` — beim Übernehmen beides umstellen (`composer cs-fix`
@@ -25,6 +24,7 @@ Inline-Script.
   (Default-Deny). Das gilt auch für die Standard-Cookies (#13).
 - `sulu:build` führt keine Migrationen aus (nur `schema:update`) — Daten, die von den
   Migrations-Kategorien abhängen, dürfen den Build nicht abbrechen.
+- `/de` liefert im DDEV 404 (keine deutsche Startseite angelegt) — Banner-Tests auf `/`.
 - Website-Routen des Bundles nur als `type: portal` einbinden, sonst fehlen Webspace und
   Sprache im RequestAnalyzer (Endpunkt liefert dann `enabled: false`).
 - Die Admin-Konfiguration (Endpunkte für das JS) liefert nur `WSCSuluOrestbidaCookieConsentAdmin`

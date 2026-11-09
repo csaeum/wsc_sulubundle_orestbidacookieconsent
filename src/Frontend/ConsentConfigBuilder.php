@@ -61,10 +61,19 @@ class ConsentConfigBuilder
         'service.legalBasis',
         'service.processingLocation',
         'service.privacyPolicy',
+        'service.moreInfo',
         'service.cookieTable',
         'service.tableName',
         'service.tableLifetime',
         'service.tableDescription',
+        'legalBasis.consent',
+        'legalBasis.legitimate_interest',
+        'legalBasis.contract',
+        'legalBasis.legal_obligation',
+        'location.eu',
+        'location.germany',
+        'location.usa',
+        'location.worldwide',
     ];
 
     /**

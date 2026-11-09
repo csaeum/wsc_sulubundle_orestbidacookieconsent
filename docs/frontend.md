@@ -1,0 +1,69 @@
+# Frontend: Banner auf der Website
+
+## Einbindung im Theme (#15)
+
+Einmal am Ende des `body` im Basis-Template:
+
+```twig
+{{ wsc_cookie_consent() }}
+</body>
+```
+
+Voraussetzungen:
+
+- Website-Route als Portal-Route eingebunden (siehe [setup.md](setup.md), #17)
+- Assets installiert: `bin/websiteconsole assets:install public`
+- Mindestens ein Cookie im Webspace-Tab „Cookie Consent" angehakt — ohne Zuordnung bleibt
+  der Banner leer (Default-Deny)
+
+Ausgegeben werden nur zwei Stylesheets, ein leeres Wurzel-Element mit der
+Konfigurations-URL und zwei Scripts mit `defer`. Der Banner wird erst im Browser aus der
+Antwort von `/wsc/consent-config.json` aufgebaut.
+
+## CSP ohne `unsafe-inline`
+
+Der Banner funktioniert mit einer strengen Content Security Policy, z. B.
+
+```
+default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:
+```
+
+- Kein Inline-Script, kein `<style>`-Block, keine `style`-Attribute, keine Event-Handler-Attribute.
+  `FrontendAssetsTest` prüft Template und Script darauf.
+- Alle Darstellungsregeln der Dienst-Details liegen in `wsc-cookie-consent.css`.
+- Werte aus der Konfiguration (Titel, Anbieter, Texte) werden vor der HTML-Ausgabe escaped,
+  Links nur mit `http(s)://` oder `/` übernommen.
+
+Geprüft im DDEV mit obiger CSP als Meta-Tag: Banner, Einstellungsdialog und aufgeklappte
+Dienste lösen kein `securitypolicyviolation`-Ereignis aus.
+
+## Verhalten
+
+- Modus **opt-in**: Im Einstellungsdialog ist nur „Notwendig" aktiv (und nicht abwählbar),
+  alle anderen Kategorien sind aus, bis der Besucher zustimmt.
+- `autoClearCookies`: Nach einem Widerruf löscht die Library die im Admin gepflegten
+  Cookie-Namen (Items) der Dienste.
+- Darstellung, Revision und Schalter kommen aus dem Webspace-Tab.
+
+## CookieConsent-Library
+
+| | |
+|---|---|
+| Paket | `vanilla-cookieconsent` (Orest Bida, MIT-Lizenz) |
+| Version | **3.1.0** |
+| Dateien | `src/Resources/public/cookieconsent/cookieconsent.umd.js`, `cookieconsent.css` (unverändert aus `dist/`) |
+| SHA256 `cookieconsent.umd.js` | `bc6e2f2e6381fc025b27a6b0afb5a0e1fc689c6f9fc40a78708adb2054ef4575` |
+| SHA256 `cookieconsent.css` | `ca046b8b1b1094107205988e7096a687b241c8ef5f3fefe5e543ed28d26646c1` |
+
+`FrontendAssetsTest` vergleicht die Prüfsummen. Für ein Update:
+
+```bash
+V=3.1.0   # neue Version, mindestens zwei Wochen alt
+for f in cookieconsent.umd.js cookieconsent.css; do
+    curl -sfL "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@$V/dist/$f" \
+        -o "src/Resources/public/cookieconsent/$f"
+done
+sha256sum src/Resources/public/cookieconsent/cookieconsent.*
+```
+
+Danach Prüfsummen im Test und in dieser Tabelle nachziehen und den Banner im DDEV prüfen.
