@@ -45,6 +45,8 @@ final class CookieConsentExtensionTest extends TestCase
         self::assertStringContainsString('href="/bundles/wscsuluorestbidacookieconsent/cookieconsent/wsc-cookie-consent.css"', $html);
         self::assertStringContainsString('<script defer src="/bundles/wscsuluorestbidacookieconsent/cookieconsent/cookieconsent.umd.js"></script>', $html);
         self::assertStringContainsString('<script defer src="/bundles/wscsuluorestbidacookieconsent/cookieconsent/wsc-cookie-consent.js"></script>', $html);
+        // The public interface exists before the banner script publishes to it
+        self::assertLessThan(\strpos($html, 'wsc-cookie-consent.js'), \strpos($html, 'wsc-consent-api.js'));
         // The analytics loader exists before the banner script calls it
         self::assertLessThan(\strpos($html, 'wsc-cookie-consent.js'), \strpos($html, 'wsc-consent-analytics.js'));
     }

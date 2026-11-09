@@ -73,6 +73,7 @@ final class CookieConsentExtension extends AbstractExtension
                 'libraryCss' => $this->packages->getUrl(self::ASSET_DIR . 'cookieconsent.css'),
                 'bundleCss' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-cookie-consent.css'),
                 'libraryJs' => $this->packages->getUrl(self::ASSET_DIR . 'cookieconsent.umd.js'),
+                'apiJs' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-consent-api.js'),
                 'analyticsJs' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-consent-analytics.js'),
                 'bundleJs' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-cookie-consent.js'),
             ],

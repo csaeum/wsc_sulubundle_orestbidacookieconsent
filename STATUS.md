@@ -5,11 +5,12 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #25 — JS-Consent-Schnittstelle für Folge-Bundles (Phase 5), nach Merge von #23/#24
-**Erledigt diese Sitzung:** Phase 3 komplett, #22 gemergt, #23/#24 Consent Mode (PR offen).
-**Nächster Schritt:** #25 (Event bei Erstentscheidung und Änderung, Abfrage des Stands,
-`docs/js-api.md`, keine Referenz auf DataLayer/WalkerOS), danach #26 (HTTP-Cache), #27
-(Gesamt-Verifikation), #28/#29 (Release). Zwischendurch #41 und #44.
+**Aktives Issue:** #26 — HTTP-Cache prüfen (Phase 5), nach Merge von #25
+**Erledigt diese Sitzung:** Phase 3 und 4 komplett, #25 JS-Schnittstelle (PR offen).
+**Nächster Schritt:** #26 (Cache-Header von Endpunkt, Theme-CSS und Assets), #27
+(Gesamt-Verifikation), #28/#29 (Release). Zwischendurch #41 und #44. Bei geschlossenen Issues
+sind Akzeptanzkriterien nur dort abgehakt, wo sie belegt sind (#4, #22, #23, #24 teilweise);
+der Rest wird bei #27 im DDEV nachgewiesen und dann abgehakt.
 **Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace

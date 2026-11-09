@@ -67,6 +67,7 @@ final class FrontendAssetsTest extends TestCase
     {
         yield 'banner' => ['wsc-cookie-consent.js'];
         yield 'analytics' => ['wsc-consent-analytics.js'];
+        yield 'api' => ['wsc-consent-api.js'];
         yield 'consent mode' => ['wsc-consent-mode.js'];
     }
 
@@ -78,5 +79,27 @@ final class FrontendAssetsTest extends TestCase
         self::assertStringNotContainsString('style=', $script);
         self::assertStringNotContainsString('eval(', $script);
         self::assertStringNotContainsString('new Function', $script);
+    }
+
+    /**
+     * Die Schnittstelle darf kein Folge-Bundle kennen (Abhängigkeit nur in eine Richtung).
+     */
+    public function testBundleKnowsNoFollowUpBundle(): void
+    {
+        $files = \array_merge(
+            (array) \glob(__DIR__ . '/../../src/Resources/public/cookieconsent/wsc-*.js'),
+            (array) \glob(__DIR__ . '/../../src/Resources/js/**/*.js'),
+        );
+        self::assertNotEmpty($files);
+
+        foreach ($files as $file) {
+            self::assertIsString($file);
+            $code = (string) \file_get_contents($file);
+            self::assertStringNotContainsStringIgnoringCase('walkeros', $code, $file);
+            // The Google scripts (consent mode, GTM loader) need the dataLayer of Google itself
+            if (!\str_ends_with($file, 'wsc-consent-mode.js') && !\str_ends_with($file, 'wsc-consent-analytics.js')) {
+                self::assertStringNotContainsStringIgnoringCase('datalayer', $code, $file);
+            }
+        }
     }
 }
