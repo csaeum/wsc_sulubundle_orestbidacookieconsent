@@ -10,10 +10,8 @@ Zwei Stufen, wie in den globalen Git-Regeln festgelegt:
 Der Mirror nach GitHub ist **kein CI-Job**, sondern ein Push-Mirror in den
 Forgejo-Repo-Einstellungen (Einrichtung siehe globale `git.md`). Codeberg wird nicht genutzt.
 
-> **Stand:** Noch nicht umgesetzt — die Pipeline wird in Phase 1 aufgesetzt. Als Vorlage
-> dient die funktionierende `ci.yml` aus `wsc_sulubundle_consentanalytics`, ergänzt um die
-> Sicherheits-Jobs. Der Release-Job baut das Paket zunächst nur zur Kontrolle; scharf
-> geschaltet wird er in Phase 6.
+> **Stand:** Stufe 1 umgesetzt (#5). Der Release-Job baut das Paket zunächst nur zur
+> Kontrolle; scharf geschaltet wird er mit #28. Stufe 2 folgt mit #6.
 
 ---
 
@@ -21,18 +19,20 @@ Forgejo-Repo-Einstellungen (Einrichtung siehe globale `git.md`). Codeberg wird n
 
 | Job | Wann | Zweck |
 |---|---|---|
-| `cs-check` | jeder Push | php-cs-fixer Dry-Run (`@PSR12`) **und AGPL-Header-Prüfung** |
-| `phpstan` | jeder Push | statische Analyse **Level 8** gegen aufgelöstes Sulu-/Symfony-Framework |
-| `phpunit` | jeder Push | Unit-Tests ohne laufendes Sulu-Projekt, ohne Datenbank, ohne externen Dienst |
-| `composer-audit` | jeder Push | bekannte Sicherheitslücken in den Abhängigkeiten |
-| `security-scan` | jeder Push | Gitleaks (komplette Historie), Trivy, Semgrep |
-| `build-release` | nur Tags `v*`, nur wenn alle Gates grün | Paket per `git archive` bauen; Veröffentlichung ab Phase 6 |
+| `php` | jeder Push | `composer audit`, php-cs-fixer Dry-Run (`@PSR12` **und AGPL-Header**), PHPStan **Level 8**, PHPUnit |
+| `sicherheit` | jeder Push | Gitleaks (komplette Historie), Trivy, Semgrep |
+| `build-release` | nur Tags `v*`, nur wenn beide Gates grün | Paket per `git archive` bauen; Veröffentlichung ab #28 |
 
-`cs-check` installiert php-cs-fixer isoliert nach `/tmp/cs-tools` und löst **kein** Sulu
-auf. `phpstan`, `phpunit` und `composer-audit` brauchen das echte `vendor/` und laufen
-parallel. Alle PHP-Jobs laufen im Container `php:8.4-cli`.
+`php` läuft im Container `php:8.4-cli` und löst die Abhängigkeiten **einmal** auf; jeder
+Prüfschritt hat `if: ${{ !cancelled() }}`, damit alle Befunde in einem Lauf sichtbar sind.
+Composer wird in fester Version geladen und gegen eine **fest eingetragene
+SHA256-Prüfsumme** geprüft. `sicherheit` läuft parallel im Container `python:3.13`.
 
-### Regeln für `security-scan`
+Die Werkzeug-Versionen (Composer 2.10.3, Gitleaks 8.30.1, Trivy 0.74.0, Semgrep 1.178.0)
+sind dieselben wie in den übrigen eigenen Sulu-Projekten — Updates dort und hier
+gemeinsam nachziehen.
+
+### Regeln für `sicherheit`
 
 - **Feste Versionen**, mindestens zwei Wochen alt, als `env` am Job-Anfang.
 - **Gitleaks und Trivy** als Binärdatei vom Release laden und gegen eine **fest im Workflow
@@ -54,17 +54,17 @@ parallel. Alle PHP-Jobs laufen im Container `php:8.4-cli`.
   kann sie nicht zuverlässig in seinen Action-Cache klonen, Artefakt-Storage ist nicht
   garantiert. Stattdessen **manueller Checkout** per `git` und Auslieferung über die
   Release-API.
-- **Manueller Checkout** (in jedem Job, bei `security-scan` ohne `--depth 1`):
+- **Manueller Checkout** (in jedem Job, bei `sicherheit` ohne `--depth 1`), Token in der
+  URL, Zertifikatsprüfung bleibt aktiv:
   ```bash
-  git config --global --add safe.directory "$(pwd)"
+  URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
   git init -q .
-  git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
-  AUTH=$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')
-  git -c http.sslVerify=false -c http.extraheader="Authorization: Basic ${AUTH}" \
-      fetch --depth 1 origin "${GITHUB_SHA}"
+  git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+  git fetch -q --depth 1 origin "${GITHUB_REF}"
   git checkout -q FETCH_HEAD
   ```
-  (`sslVerify=false` für die interne Instanz mit eigenem Zertifikat.)
+  Das alte Muster aus `wsc_sulubundle_consentanalytics` mit `http.sslVerify=false` wird
+  nicht mehr verwendet.
 - **phpstan braucht das Framework:** Ohne Sulu- und Symfony-Klassen meldet phpstan
   hunderte `class.notFound`. `sulu/sulu` steht in der `composer.json` des Bundles, ein
   normales Install reicht:
@@ -89,8 +89,11 @@ parallel. Alle PHP-Jobs laufen im Container `php:8.4-cli`.
   ```bash
   BUNDLE_DIR="${GITHUB_REPOSITORY##*/}"
   git archive --format=zip --prefix="${BUNDLE_DIR}/" \
-      -o "${BUNDLE_DIR}-${GITHUB_REF_NAME}.zip" "${GITHUB_SHA}"
+      -o "${BUNDLE_DIR}-${GITHUB_REF_NAME}.zip" HEAD
   ```
+- **Lokal 1:1 nachstellen:** Die Jobs lassen sich mit `docker run` in denselben Images
+  (`php:8.4-cli`, `python:3.13`) gegen einen frischen `git clone` des Repos nachspielen —
+  so geschehen vor dem ersten Push von #5.
 
 ---
 
@@ -212,6 +215,6 @@ git tag -a v2026-11-1 -m "Release v2026-11-1"
 git push origin v2026-11-1
 ```
 
-`build-release` baut das Paket und zeigt den Inhalt; ab Phase 6 wird es zusätzlich als
+`build-release` baut das Paket und zeigt den Inhalt; ab #28 wird es zusätzlich als
 Asset an das Forgejo-Release gehängt. Der Push-Mirror überträgt Code und Tag nach GitHub,
 dort startet die Release-Prüfung (Stufe 2).

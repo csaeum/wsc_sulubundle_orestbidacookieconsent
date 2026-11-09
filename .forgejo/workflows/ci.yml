@@ -1,0 +1,178 @@
+# ci.yml - WSC Sulu Orestbida Cookie Consent Bundle - START
+# Stufe 1 (Forgejo-Runner): läuft bei jedem Push und bei Versions-Tags v*.
+# Ohne externe Actions: Checkout per git, Werkzeuge mit festen Versionen und
+# fest eingetragener SHA256-Prüfsumme. Hintergründe: CICD-Actions.md.
+name: CI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+
+jobs:
+  # ----------------------------------------------------------------------------
+  # Gate: PHP – Abhängigkeiten (composer audit), Code-Stil mit AGPL-Header
+  # (PHP-CS-Fixer), Analyse (PHPStan Level 8), Tests (PHPUnit).
+  # Das Bundle ist eine Bibliothek ohne composer.lock: composer update prüft
+  # laufend gegen aktuelle Fassungen von Sulu ^3.0 und Symfony.
+  # ----------------------------------------------------------------------------
+  php:
+    runs-on: ubuntu-latest
+    container:
+      image: php:8.4-cli
+    defaults:
+      run:
+        shell: bash
+    env:
+      COMPOSER_VERSION: 2.10.3
+      COMPOSER_SHA256: 7a2d379d5b8ffdaa028580ef26494c36d2feef4b178d3dd1473a4dbc5e17c8d6
+      COMPOSER_ALLOW_SUPERUSER: '1'
+      COMPOSER_MEMORY_LIMIT: '-1'
+    steps:
+      - name: Werkzeuge (git, unzip, zip-Erweiterung, Composer)
+        run: |
+          timeout 300 apt-get update -qq
+          timeout 300 apt-get install -y -qq --no-install-recommends git unzip libzip-dev ca-certificates >/dev/null
+          docker-php-ext-install -j"$(nproc)" zip >/dev/null
+          curl -fsSL -o /usr/local/bin/composer "https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar"
+          echo "${COMPOSER_SHA256}  /usr/local/bin/composer" | sha256sum -c --quiet
+          chmod +x /usr/local/bin/composer
+          php --version | head -1
+          composer --version
+
+      - name: Checkout (ohne externe Action)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
+          git init -q .
+          git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+
+      - name: Abhängigkeiten auflösen
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Abhängigkeiten prüfen (composer audit)
+        if: ${{ !cancelled() }}
+        run: composer audit
+
+      - name: Code-Stil und AGPL-Header (PHP-CS-Fixer)
+        if: ${{ !cancelled() }}
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php
+
+      - name: Analyse (PHPStan Level 8)
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpstan analyse --configuration=phpstan.neon --no-progress --memory-limit=1G
+
+      - name: Tests (PHPUnit)
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpunit
+
+  # ----------------------------------------------------------------------------
+  # Gate: Sicherheit – Secrets (Gitleaks, komplette Historie),
+  # Schwachstellen/Fehlkonfiguration (Trivy) und Code-Muster (Semgrep).
+  # Jeder Scan läuft, auch wenn ein vorheriger rot war.
+  # ----------------------------------------------------------------------------
+  sicherheit:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.13
+    defaults:
+      run:
+        shell: bash
+    env:
+      SEMGREP_VERSION: 1.178.0
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      TRIVY_VERSION: 0.74.0
+      TRIVY_SHA256: 2ae6fe3ee734b7fdf11335663e18c75ea12dccc76062f09f164a3b0f8be4371a
+    steps:
+      - name: Checkout mit voller Historie (ohne externe Action)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Ohne --depth: Gitleaks soll die komplette Historie prüfen
+          URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
+          git init -q .
+          git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+
+      - name: Werkzeuge installieren
+        run: |
+          BIN="${RUNNER_TEMP:-/tmp}/bin"
+          mkdir -p "${BIN}"
+          cd "${BIN}"
+          curl -fsSL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          curl -fsSL -o trivy.tar.gz \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tar.gz" | sha256sum -c -
+          tar -xzf trivy.tar.gz trivy
+          rm -f ./*.tar.gz
+          echo "${BIN}" >> "${GITHUB_PATH}"
+          pip install --quiet --disable-pip-version-check --root-user-action=ignore \
+            "semgrep==${SEMGREP_VERSION}"
+
+      - name: Secrets in der Git-Historie (Gitleaks)
+        if: ${{ !cancelled() }}
+        run: gitleaks git --redact --no-banner --verbose .
+
+      - name: Schwachstellen und Fehlkonfiguration (Trivy)
+        if: ${{ !cancelled() }}
+        run: |
+          # Secrets prüft Gitleaks – hier nur Pakete und Konfiguration
+          trivy fs --quiet --scanners vuln,misconfig --severity HIGH,CRITICAL \
+            --exit-code 1 --skip-dirs .git .
+
+      - name: Code-Muster (Semgrep)
+        if: ${{ !cancelled() }}
+        run: |
+          semgrep scan --metrics off --error \
+            --config p/php --config p/javascript --config p/security-audit .
+
+  # ----------------------------------------------------------------------------
+  # Release-Paket: nur bei Tags v* (Format vYYYY-MM-X) und nur, wenn alle Gates
+  # grün sind. Inhalt steuert .gitattributes (export-ignore).
+  # Vorerst nur bauen und Inhalt ausgeben – veröffentlicht wird ab #28.
+  # ----------------------------------------------------------------------------
+  build-release:
+    runs-on: ubuntu-latest
+    needs: [php, sicherheit]
+    if: startsWith(github.ref, 'refs/tags/v')
+    container:
+      image: php:8.4-cli
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Werkzeuge (git, unzip)
+        run: |
+          timeout 300 apt-get update -qq
+          timeout 300 apt-get install -y -qq --no-install-recommends git unzip ca-certificates >/dev/null
+
+      - name: Checkout (ohne externe Action)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
+          git init -q .
+          git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+
+      - name: Paket bauen und Inhalt prüfen
+        run: |
+          BUNDLE_DIR="${GITHUB_REPOSITORY##*/}"
+          ZIP_NAME="${BUNDLE_DIR}-${GITHUB_REF_NAME}.zip"
+          git archive --format=zip --prefix="${BUNDLE_DIR}/" -o "${ZIP_NAME}" HEAD
+          echo "Inhalt von ${ZIP_NAME}:"
+          unzip -l "${ZIP_NAME}"
+          echo "Paket gebaut, aber noch nicht veröffentlicht (folgt mit #28)."
+# ci.yml - WSC Sulu Orestbida Cookie Consent Bundle - END
