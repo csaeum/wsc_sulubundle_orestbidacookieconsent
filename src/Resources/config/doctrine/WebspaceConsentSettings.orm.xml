@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="WSC\SuluOrestbidaCookieConsentBundle\Entity\WebspaceConsentSettings"
+            table="wsc_consent_webspace_settings">
+
+        <unique-constraints>
+            <unique-constraint name="wsc_consent_webspace_settings_unique" columns="webspace_key"/>
+        </unique-constraints>
+
+        <id name="id" type="integer" column="id">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <field name="webspaceKey" column="webspace_key" type="string" length="191"/>
+        <field name="settings" column="settings" type="json"/>
+
+    </entity>
+
+</doctrine-mapping>

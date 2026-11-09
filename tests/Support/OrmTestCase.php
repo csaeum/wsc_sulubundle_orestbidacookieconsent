@@ -29,6 +29,7 @@ use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItem;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItemTranslation;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieTranslation;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieWebspace;
+use WSC\SuluOrestbidaCookieConsentBundle\Entity\WebspaceConsentSettings;
 use WSC\SuluOrestbidaCookieConsentBundle\EventListener\CategoryDeleteGuard;
 use WSC\SuluOrestbidaCookieConsentBundle\Tests\Fixtures\TestCategory;
 use WSC\SuluOrestbidaCookieConsentBundle\Tests\Fixtures\TestCategoryTranslation;
@@ -87,6 +88,7 @@ abstract class OrmTestCase extends TestCase
                 CookieItem::class,
                 CookieItemTranslation::class,
                 CookieWebspace::class,
+                WebspaceConsentSettings::class,
             ],
         ));
     }

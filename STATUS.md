@@ -5,11 +5,13 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #12 — Consent-Einstellungen pro Webspace
-**Erledigt diese Sitzung:** Cookie-Datenmodell mit Löschsperre für Kategorien (#10) und
-Admin-Modul mit Cookie-Liste, Formular und REST-API (#11), beides im DDEV geprüft.
-**Nächster Schritt:** Issue #12 lesen, Branch von `main`; dabei auch das Formularfeld für
-die Webspace-Zuordnung der Cookies ergänzen (die API nimmt `webspaces` schon an).
+**Aktives Issue:** #13 — Standard-Cookie-Datensatz übernehmen
+**Erledigt diese Sitzung:** Cookie-Datenmodell mit Löschsperre (#10), Admin-Modul mit
+Cookie-Liste und -Formular (#11), Webspace-Tab mit Einstellungen und Cookie-Auswahl (#12),
+alles im DDEV geprüft.
+**Nächster Schritt:** Branch `feature/default-cookies` von `main`; `default-cookies.json`,
+`DefaultCookieImporter`, `DefaultCookieBuilder` und `ImportDefaultCookiesCommand` aus
+`wsc_sulubundle_consentanalytics` übernehmen, Datensatz auf echte Domains prüfen.
 **Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
@@ -17,8 +19,11 @@ die Webspace-Zuordnung der Cookies ergänzen (die API nimmt `webspaces` schon an
   setzt den Header).
 - Die Migrationen im Quell-Bundle **nicht** kopieren: Sie bauen auf eigenen
   Kategorie-Tabellen auf. Der Fremdschlüssel der Cookies zeigt direkt auf `ca_categories`.
-- Im Admin angelegte Cookies erscheinen bis zum Webspace-Feld (#12) in **keinem**
-  Webspace (Default-Deny im Repository).
+- Neue Cookies erscheinen in **keinem** Webspace, bis sie im Webspace-Tab angehakt werden
+  (Default-Deny). Der Standard-Import (#13) muss das berücksichtigen.
+- Sulu-Views mit `withToolbar(...)` exportieren einen Wrapper: Statische Eigenschaften, die
+  `index.js` setzt, landen nicht auf der inneren Klasse — gemeinsame Werte über ein eigenes
+  Modul (`Resources/js/adminConfig.js`) teilen.
 - Im Test-ORM muss der `ResolveTargetEntityListener` auch auf `onClassMetadataNotFound`
   hören, sonst scheitert `getRepository(CategoryInterface::class)`.
 - Bundle-Migrationen werden per `prepend()` der Extension bei `doctrine_migrations`
@@ -32,7 +37,8 @@ die Webspace-Zuordnung der Cookies ergänzen (die API nimmt `webspaces` schon an
   prüfen, scheitern an `alreadyNarrowedType` und sind überflüssig.
 - `ddev exec` wertet `$`-Variablen in Inline-Code vorzeitig aus (`unbound variable`) —
   mehrzeilige Befehle als Skriptdatei im DDEV-Projekt ausführen.
-- Im DDEV hat die Rolle „User" den Kontext `wsc.cookie_consent.cookies` per SQL bekommen;
+- Im DDEV hat die Rolle „User" die Kontexte `wsc.cookie_consent.cookies` und
+  `wsc.cookie_consent.webspaces.website` per SQL bekommen;
   bei einem Neuaufbau (`sulu:build dev`) über die Rollenverwaltung erneut setzen.
 
 ## Streng beachten (prüft kein Test)
