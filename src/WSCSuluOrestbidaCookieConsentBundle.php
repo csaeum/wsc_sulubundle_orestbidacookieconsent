@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace WSC\SuluOrestbidaCookieConsentBundle;
 
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
+use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\Compiler\AnalyticsTemplatePass;
 
 /**
  * Sulu-Bundle für DSGVO-konformen Cookie-Consent auf Basis von Orestbida CookieConsent v3.
@@ -23,4 +25,10 @@ use Symfony\Component\HttpKernel\Bundle\Bundle;
  */
 final class WSCSuluOrestbidaCookieConsentBundle extends Bundle
 {
+    public function build(ContainerBuilder $container): void
+    {
+        parent::build($container);
+
+        $container->addCompilerPass(new AnalyticsTemplatePass());
+    }
 }

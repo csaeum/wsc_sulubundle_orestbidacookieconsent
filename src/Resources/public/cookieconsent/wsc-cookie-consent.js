@@ -167,9 +167,20 @@
             },
             categories: categories,
             language: {default: lang, translations: translations},
-            onConsent: updateIframes,
-            onChange: updateIframes,
-        }).then(initIframes);
+            onConsent: applyConsent,
+            onChange: applyConsent,
+        }).then(function () {
+            initIframes();
+            applyConsent();
+        });
+    }
+
+    // Everything that reacts to the accepted categories: iframes and the analytics services
+    function applyConsent() {
+        updateIframes();
+        if (window.wscConsentAnalytics) {
+            window.wscConsentAnalytics.update();
+        }
     }
 
     // Only absolute http(s) URLs and absolute paths may be loaded as script or iframe

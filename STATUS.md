@@ -5,12 +5,14 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #21 abgeschlossen (PR offen), danach Phase 4 (Sulu-Analytics und Consent Mode v2)
-**Erledigt diese Sitzung:** Phase 3 bis auf #21-Merge komplett (#16, #17, #18, #19, #20, #46 gemergt).
-DDEV-Projekt komplett aktualisiert (Sulu 3.0.11), Schema synchronisiert.
-**Nächster Schritt:** Milestone Phase 4 öffnen (`list_repo_milestones`, offene Issues lesen) und
-das erste Issue angehen: consent-aware Überschreibung der Sulu-Analytics-Templates
-(`google`, `google_tag_manager`, `matomo`, `custom`) aus dem Quell-Bundle.
+**Aktives Issue:** #23 — Google Consent Mode v2 mit korrekter Reihenfolge (nach Merge von #22)
+**Erledigt diese Sitzung:** Phase 3 komplett, #22 Analytics-Templates (PR offen). DDEV-Projekt
+aktualisiert (Sulu 3.0.11).
+**Nächster Schritt:** #23 aus dem Quell-Bundle (`consent-mode-head.html.twig`,
+`wsc-consent-mode.js`, `wsc_consent_head`): `default` vor dem Container, `update` für
+wiederkehrende Besucher vor dem ersten Event. Danach #24 (Kategorie-Mapping, Configuration
+`events.consent_mode_mapping`) und die Anbindung an `wsc-consent-analytics.js` (GTM lädt erst
+nach Zustimmung, `default` muss davor stehen).
 **Blocker / Offene Fragen:** keine. Offene Issues außerhalb der Phasen: #41 (Datensatz en/fr),
 #44 (Cache-Busting der Assets).
 **Stolperfallen:**
@@ -29,6 +31,9 @@ das erste Issue angehen: consent-aware Überschreibung der Sulu-Analytics-Templa
 - Beim Testen von Template-Änderungen im Browser: Sulu sendet öffentliche Cache-Header, `navigate`
   zeigt die alte HTML-Seite, erst `location.reload()` lädt neu (Debugging #21 hat dafür viel
   Zeit gekostet).
+- Sulu-Analytics im DDEV testen: Der Admin-API-POST speichert `content` für Matomo/Custom als
+  `null`, GTM/Google scheitern mit Constraint-Fehler (`content` ist eine JSON-Spalte). Testdaten
+  per SQL mit gültigem JSON einfügen (`'"GTM-TEST123"'`) und danach wieder löschen.
 - Nach Änderungen am Frontend-JS lädt der Browser im DDEV oft die alte Fassung (keine
   Asset-Version, #44) — mit `fetch(url, {cache: 'reload'})` oder harter Aktualisierung prüfen.
 - `/de` liefert im DDEV 404 (keine deutsche Startseite angelegt) — Banner-Tests auf `/`.

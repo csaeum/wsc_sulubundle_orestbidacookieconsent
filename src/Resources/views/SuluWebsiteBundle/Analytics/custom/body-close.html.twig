@@ -1,0 +1,2 @@
+{# Consent-aware instead of the original: scripts in the content run only after the consent of the mapped category #}
+{% if analytics.content.position == 'bodyClose' %}{{ wsc_analytics_custom(analytics.content.value, analytics.type) }}{% endif %}

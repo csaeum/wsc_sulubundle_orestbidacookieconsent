@@ -38,6 +38,17 @@ final class Configuration implements ConfigurationInterface
         'socialmedia',
     ];
 
+    /**
+     * Sulu-Analytics-Typ zu Consent-Kategorie. Google Tag Manager und eigene Inhalte können
+     * beliebige Dienste laden und laufen deshalb standardmäßig unter "marketing".
+     */
+    public const DEFAULT_ANALYTICS_MAPPING = [
+        'google' => 'analytics',
+        'google_tag_manager' => 'marketing',
+        'matomo' => 'analytics',
+        'custom' => 'marketing',
+    ];
+
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder(WSCSuluOrestbidaCookieConsentExtension::ALIAS);
@@ -64,6 +75,20 @@ final class Configuration implements ConfigurationInterface
                         ->scalarNode('custom_primary_button_text_color')->defaultValue('#ffffff')->end()
                         ->scalarNode('custom_secondary_button_bg_color')->defaultValue('#eeeeee')->end()
                         ->scalarNode('custom_secondary_button_text_color')->defaultValue('#333333')->end()
+                    ->end()
+                ->end()
+                ->arrayNode('analytics')
+                    ->info('Sulu analytics entries are output only with the consent of the mapped category.')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->arrayNode('consent_mapping')
+                            ->info('Maps each Sulu analytics type to a consent category key.')
+                            ->useAttributeAsKey('type')
+                            ->enumPrototype()
+                                ->values(self::CONSENT_CATEGORIES)
+                            ->end()
+                            ->defaultValue(self::DEFAULT_ANALYTICS_MAPPING)
+                        ->end()
                     ->end()
                 ->end()
                 ->arrayNode('settings_button')
