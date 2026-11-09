@@ -18,7 +18,9 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
+use WSC\SuluOrestbidaCookieConsentBundle\Admin\WSCSuluOrestbidaCookieConsentAdmin;
 use WSC\SuluOrestbidaCookieConsentBundle\Exception\CategoryInUseException;
+use WSC\SuluOrestbidaCookieConsentBundle\Exception\TechnicalNameNotUniqueException;
 
 /**
  * Lädt die Bundle-Konfiguration und die Service-Definitionen und meldet die
@@ -41,12 +43,32 @@ final class WSCSuluOrestbidaCookieConsentExtension extends Extension implements 
             ]);
         }
 
-        // Blocked category deletion is a conflict, not a server error
+        // Blocked deletions and duplicate names are conflicts, not server errors
         if ($container->hasExtension('fos_rest')) {
             $container->prependExtensionConfig('fos_rest', [
                 'exception' => [
                     'codes' => [
                         CategoryInUseException::class => 409,
+                        TechnicalNameNotUniqueException::class => 409,
+                    ],
+                ],
+            ]);
+        }
+
+        if ($container->hasExtension('sulu_admin')) {
+            $container->prependExtensionConfig('sulu_admin', [
+                'lists' => [
+                    'directories' => [\dirname(__DIR__) . '/Resources/config/lists'],
+                ],
+                'forms' => [
+                    'directories' => [\dirname(__DIR__) . '/Resources/config/forms'],
+                ],
+                'resources' => [
+                    WSCSuluOrestbidaCookieConsentAdmin::COOKIE_RESOURCE_KEY => [
+                        'routes' => [
+                            'list' => 'wsc_sulu_orestbida_cookie_consent.get_cookies',
+                            'detail' => 'wsc_sulu_orestbida_cookie_consent.get_cookie',
+                        ],
                     ],
                 ],
             ]);

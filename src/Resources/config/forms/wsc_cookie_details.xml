@@ -1,0 +1,181 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>wsc_cookie_details</key>
+
+    <properties>
+        <property name="technicalName" type="text_line" mandatory="true" disabledCondition="id != null">
+            <meta>
+                <title>wsc.consent_technical_name</title>
+            </meta>
+            <params>
+                <param name="headline" value="true"/>
+            </params>
+        </property>
+
+        <section name="general">
+            <meta>
+                <title>wsc.consent_section_general</title>
+            </meta>
+            <properties>
+                <property name="categoryId" type="single_category_selection" mandatory="true">
+                    <meta>
+                        <title>wsc.consent_category</title>
+                    </meta>
+                </property>
+
+                <property name="title" type="text_line" mandatory="true">
+                    <meta>
+                        <title>wsc.consent_title</title>
+                    </meta>
+                </property>
+
+                <property name="description" type="text_area">
+                    <meta>
+                        <title>wsc.consent_description</title>
+                    </meta>
+                </property>
+
+                <property name="provider" type="text_line">
+                    <meta>
+                        <title>wsc.consent_provider</title>
+                    </meta>
+                </property>
+
+                <property name="purpose" type="text_area">
+                    <meta>
+                        <title>wsc.consent_purpose</title>
+                    </meta>
+                </property>
+
+                <property name="collectedData" type="text_area">
+                    <meta>
+                        <title>wsc.consent_collected_data</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="legal">
+            <meta>
+                <title>wsc.consent_section_legal</title>
+            </meta>
+            <properties>
+                <property name="legalBasis" type="text_line">
+                    <meta>
+                        <title>wsc.consent_legal_basis</title>
+                    </meta>
+                </property>
+
+                <property name="processingLocation" type="text_line">
+                    <meta>
+                        <title>wsc.consent_processing_location</title>
+                    </meta>
+                </property>
+
+                <property name="privacyPolicyUrl" type="url">
+                    <meta>
+                        <title>wsc.consent_privacy_policy_url</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="technical">
+            <meta>
+                <title>wsc.consent_section_technical</title>
+            </meta>
+            <properties>
+                <property name="cookieDuration" type="text_line">
+                    <meta>
+                        <title>wsc.consent_cookie_duration</title>
+                    </meta>
+                </property>
+
+                <property name="regexPattern" type="text_line">
+                    <meta>
+                        <title>wsc.consent_regex_pattern</title>
+                        <info_text>wsc.consent_regex_pattern_info</info_text>
+                    </meta>
+                </property>
+
+                <property name="type" type="single_select">
+                    <meta>
+                        <title>wsc.consent_type</title>
+                    </meta>
+                    <params>
+                        <param name="values" type="collection">
+                            <param name="cookie" value="wsc.consent_type_cookie"/>
+                            <param name="script" value="wsc.consent_type_script"/>
+                            <param name="iframe" value="wsc.consent_type_iframe"/>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="scriptUrl" type="url">
+                    <meta>
+                        <title>wsc.consent_script_url</title>
+                    </meta>
+                </property>
+
+                <property name="active" type="checkbox">
+                    <meta>
+                        <title>wsc.consent_active</title>
+                    </meta>
+                    <params>
+                        <param name="type" value="toggler"/>
+                    </params>
+                </property>
+
+                <property name="position" type="number">
+                    <meta>
+                        <title>wsc.consent_position</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <!-- Cookie items: embedded list, added, edited, sorted and removed in the form.
+             The name is language independent, duration and description per locale. -->
+        <section name="items">
+            <meta>
+                <title>wsc.consent_items</title>
+            </meta>
+            <properties>
+                <property name="items" type="block">
+                    <meta>
+                        <title>wsc.consent_items</title>
+                    </meta>
+                    <types>
+                        <type name="default">
+                            <meta>
+                                <title>wsc.consent_item</title>
+                            </meta>
+                            <properties>
+                                <property name="name" type="text_line" mandatory="true">
+                                    <meta>
+                                        <title>wsc.consent_item_name</title>
+                                    </meta>
+                                </property>
+
+                                <property name="duration" type="text_line">
+                                    <meta>
+                                        <title>wsc.consent_item_duration</title>
+                                    </meta>
+                                </property>
+
+                                <property name="description" type="text_area">
+                                    <meta>
+                                        <title>wsc.consent_item_description</title>
+                                    </meta>
+                                </property>
+                            </properties>
+                        </type>
+                    </types>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

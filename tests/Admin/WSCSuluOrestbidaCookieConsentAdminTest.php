@@ -16,78 +16,85 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Admin;
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
-use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactoryInterface;
-use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderInterface;
+use Sulu\Bundle\AdminBundle\Admin\View\ToolbarAction;
+use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactory;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
+use Sulu\Component\Localization\Manager\LocalizationManagerInterface;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 use WSC\SuluOrestbidaCookieConsentBundle\Admin\WSCSuluOrestbidaCookieConsentAdmin;
 
 /**
- * Prüft Navigation, Views und Security-Kontext der Admin-Klasse.
+ * Prüft Navigation, Views, Toolbar-Rechte und Security-Kontext der Admin-Klasse.
  */
 final class WSCSuluOrestbidaCookieConsentAdminTest extends TestCase
 {
-    public function testNavigationIsAddedWithViewPermission(): void
+    public function testNavigationPointsToCookieList(): void
     {
-        $admin = $this->createAdmin(true);
         $collection = new NavigationItemCollection();
 
-        $admin->configureNavigationItems($collection);
+        $this->createAdmin([PermissionTypes::VIEW])->configureNavigationItems($collection);
 
         self::assertTrue($collection->has('wsc.cookie_consent'));
         self::assertSame(
-            WSCSuluOrestbidaCookieConsentAdmin::OVERVIEW_VIEW,
+            WSCSuluOrestbidaCookieConsentAdmin::COOKIE_LIST_VIEW,
             $collection->get('wsc.cookie_consent')->getView(),
         );
     }
 
     public function testNavigationIsHiddenWithoutViewPermission(): void
     {
-        $admin = $this->createAdmin(false);
         $collection = new NavigationItemCollection();
 
-        $admin->configureNavigationItems($collection);
+        $this->createAdmin([])->configureNavigationItems($collection);
 
         self::assertFalse($collection->has('wsc.cookie_consent'));
     }
 
-    public function testOverviewViewIsRegisteredWithViewPermission(): void
+    public function testListAndFormViewsAreRegistered(): void
     {
-        $viewBuilder = $this->createStub(ViewBuilderInterface::class);
-        $viewBuilder->method('getName')->willReturn(WSCSuluOrestbidaCookieConsentAdmin::OVERVIEW_VIEW);
+        $collection = $this->configureViews([PermissionTypes::VIEW]);
 
-        $viewBuilderFactory = $this->createMock(ViewBuilderFactoryInterface::class);
-        $viewBuilderFactory->expects(self::once())
-            ->method('createViewBuilder')
-            ->with(
-                WSCSuluOrestbidaCookieConsentAdmin::OVERVIEW_VIEW,
-                '/cookie-consent',
-                WSCSuluOrestbidaCookieConsentAdmin::OVERVIEW_VIEW,
-            )
-            ->willReturn($viewBuilder);
+        $list = $collection->get(WSCSuluOrestbidaCookieConsentAdmin::COOKIE_LIST_VIEW)->getView();
+        self::assertSame('/cookie-consent/:locale', $list->getPath());
+        self::assertSame(WSCSuluOrestbidaCookieConsentAdmin::COOKIE_RESOURCE_KEY, $list->getOption('resourceKey'));
+        self::assertSame(WSCSuluOrestbidaCookieConsentAdmin::COOKIE_LIST_KEY, $list->getOption('listKey'));
+        self::assertSame(['de', 'en', 'fr'], $list->getOption('locales'));
 
-        $admin = new WSCSuluOrestbidaCookieConsentAdmin($viewBuilderFactory, $this->createSecurityChecker(true));
-        $collection = new ViewCollection();
+        foreach ([WSCSuluOrestbidaCookieConsentAdmin::COOKIE_ADD_FORM_VIEW, WSCSuluOrestbidaCookieConsentAdmin::COOKIE_EDIT_FORM_VIEW] as $view) {
+            self::assertTrue($collection->has($view));
+            self::assertSame(
+                WSCSuluOrestbidaCookieConsentAdmin::COOKIE_FORM_KEY,
+                $collection->get($view . '.details')->getView()->getOption('formKey'),
+            );
+        }
+    }
 
-        $admin->configureViews($collection);
+    public function testToolbarFollowsPermissions(): void
+    {
+        $readOnly = $this->configureViews([PermissionTypes::VIEW]);
+        self::assertSame([], $this->toolbarActionTypes($readOnly, WSCSuluOrestbidaCookieConsentAdmin::COOKIE_LIST_VIEW));
+        self::assertSame([], $this->toolbarActionTypes($readOnly, WSCSuluOrestbidaCookieConsentAdmin::COOKIE_EDIT_FORM_VIEW . '.details'));
 
-        self::assertTrue($collection->has(WSCSuluOrestbidaCookieConsentAdmin::OVERVIEW_VIEW));
+        $full = $this->configureViews([PermissionTypes::VIEW, PermissionTypes::ADD, PermissionTypes::EDIT, PermissionTypes::DELETE]);
+        self::assertSame(
+            ['sulu_admin.add', 'sulu_admin.delete'],
+            $this->toolbarActionTypes($full, WSCSuluOrestbidaCookieConsentAdmin::COOKIE_LIST_VIEW),
+        );
+        self::assertSame(
+            ['sulu_admin.save', 'sulu_admin.delete'],
+            $this->toolbarActionTypes($full, WSCSuluOrestbidaCookieConsentAdmin::COOKIE_EDIT_FORM_VIEW . '.details'),
+        );
     }
 
     public function testNoViewsWithoutViewPermission(): void
     {
-        $viewBuilderFactory = $this->createMock(ViewBuilderFactoryInterface::class);
-        $viewBuilderFactory->expects(self::never())->method('createViewBuilder');
-
-        $admin = new WSCSuluOrestbidaCookieConsentAdmin($viewBuilderFactory, $this->createSecurityChecker(false));
-
-        $admin->configureViews(new ViewCollection());
+        self::assertSame([], \iterator_to_array($this->configureViews([])->all()));
     }
 
     public function testSecurityContextOffersAllPermissions(): void
     {
-        $contexts = $this->createAdmin(true)->getSecurityContexts();
+        $contexts = $this->createAdmin([])->getSecurityContexts();
 
         self::assertSame(
             [PermissionTypes::VIEW, PermissionTypes::ADD, PermissionTypes::EDIT, PermissionTypes::DELETE],
@@ -95,19 +102,42 @@ final class WSCSuluOrestbidaCookieConsentAdminTest extends TestCase
         );
     }
 
-    private function createAdmin(bool $hasPermission): WSCSuluOrestbidaCookieConsentAdmin
+    /**
+     * @param list<string> $permissions
+     */
+    private function configureViews(array $permissions): ViewCollection
     {
-        return new WSCSuluOrestbidaCookieConsentAdmin(
-            $this->createStub(ViewBuilderFactoryInterface::class),
-            $this->createSecurityChecker($hasPermission),
-        );
+        $collection = new ViewCollection();
+        $this->createAdmin($permissions)->configureViews($collection);
+
+        return $collection;
     }
 
-    private function createSecurityChecker(bool $hasPermission): SecurityCheckerInterface
+    /**
+     * @return list<string>
+     */
+    private function toolbarActionTypes(ViewCollection $collection, string $view): array
+    {
+        $actions = $collection->get($view)->getView()->getOption('toolbarActions');
+        self::assertIsArray($actions);
+
+        return \array_values(\array_map(static fn (ToolbarAction $action): string => $action->getType(), $actions));
+    }
+
+    /**
+     * @param list<string> $permissions
+     */
+    private function createAdmin(array $permissions): WSCSuluOrestbidaCookieConsentAdmin
     {
         $securityChecker = $this->createStub(SecurityCheckerInterface::class);
-        $securityChecker->method('hasPermission')->willReturn($hasPermission);
+        $securityChecker->method('hasPermission')->willReturnCallback(
+            static fn (string $context, string $permission): bool => WSCSuluOrestbidaCookieConsentAdmin::SECURITY_CONTEXT === $context
+                && \in_array($permission, $permissions, true),
+        );
 
-        return $securityChecker;
+        $localizationManager = $this->createStub(LocalizationManagerInterface::class);
+        $localizationManager->method('getLocales')->willReturn(['de', 'en', 'fr']);
+
+        return new WSCSuluOrestbidaCookieConsentAdmin(new ViewBuilderFactory(), $securityChecker, $localizationManager);
     }
 }

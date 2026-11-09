@@ -97,6 +97,19 @@ Paket nicht.
 des Benutzers den Security-Kontext `wsc.cookie_consent.cookies` hat
 (Sulu-Admin → Einstellungen → Benutzerrollen → Rolle → „Cookie Consent").
 
+**Admin-API-Routen (#11):** Liste und Formular sprechen die REST-API unter
+`/admin/api/wsc/cookies` an. Das Bundle registriert Listen, Formulare und die
+Admin-Ressource `wsc_cookies` selbst, die Routen bindet das Projekt ein:
+
+```yaml
+# config/routes/wsc_orestbida_cookie_consent.yaml
+wsc_orestbida_cookie_consent_admin_api:
+    resource: "@WSCSuluOrestbidaCookieConsentBundle/Resources/config/routing_admin_api.yaml"
+    prefix: /admin/api/wsc
+```
+
+Kontrolle: `bin/console debug:router | grep orestbida` zeigt fünf Routen.
+
 ## Admin-Build nach Änderungen am Admin-JS
 
 npm **kopiert** `file:`-Abhängigkeiten (kein Symlink). Nach Änderungen unter
