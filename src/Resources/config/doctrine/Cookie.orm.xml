@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie"
+            table="wsc_consent_cookie"
+            repository-class="WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieRepository">
+
+        <id name="id" type="integer" column="id">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <field name="technicalName" column="technical_name" type="string" length="191" unique="true"/>
+        <field name="regexPattern" column="regex_pattern" type="string" length="500" nullable="true"/>
+        <field name="type" type="string" length="50" nullable="true"/>
+        <field name="scriptUrl" column="script_url" type="string" length="500" nullable="true"/>
+        <field name="cookieDuration" column="cookie_duration" type="string" length="100" nullable="true"/>
+        <field name="active" column="is_active" type="boolean"/>
+        <field name="position" type="integer"/>
+
+        <many-to-one field="category"
+                     target-entity="Sulu\Bundle\CategoryBundle\Entity\CategoryInterface">
+            <join-column name="category_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
+        </many-to-one>
+
+        <one-to-many field="translations"
+                     target-entity="WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieTranslation"
+                     mapped-by="cookie"
+                     orphan-removal="true">
+            <cascade>
+                <cascade-persist/>
+            </cascade>
+        </one-to-many>
+
+        <one-to-many field="items"
+                     target-entity="WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItem"
+                     mapped-by="cookie"
+                     orphan-removal="true">
+            <cascade>
+                <cascade-persist/>
+                <cascade-remove/>
+            </cascade>
+        </one-to-many>
+
+        <one-to-many field="webspaces"
+                     target-entity="WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieWebspace"
+                     mapped-by="cookie"
+                     orphan-removal="true">
+            <cascade>
+                <cascade-persist/>
+            </cascade>
+        </one-to-many>
+
+    </entity>
+
+</doctrine-mapping>
