@@ -34,6 +34,9 @@ wsc:
         preferencesButton:
             ariaLabel: "Cookie-Einstellungen"
             label: "Cookie-Einstellungen"
+        iframePlaceholder:
+            title: "Dieser Inhalt wird erst nach Ihrer Zustimmung geladen."
+            button: "Inhalt laden"
         service:
             provider: "Anbieter"
             dataCollected: "Erhobene Daten"

@@ -36,6 +36,10 @@ final class CookieConsentExtension extends AbstractExtension
      */
     public const LINK_LABEL_KEY = 'wsc.consent.preferencesButton.label';
 
+    public const IFRAME_TITLE_KEY = 'wsc.consent.iframePlaceholder.title';
+
+    public const IFRAME_BUTTON_KEY = 'wsc.consent.iframePlaceholder.button';
+
     private const ASSET_DIR = 'bundles/wscsuluorestbidacookieconsent/cookieconsent/';
 
     public function __construct(
@@ -55,6 +59,8 @@ final class CookieConsentExtension extends AbstractExtension
         return [
             new TwigFunction('wsc_cookie_consent', $this->renderCookieConsent(...), ['is_safe' => ['html']]),
             new TwigFunction('wsc_cookie_consent_link', $this->renderConsentLink(...), ['is_safe' => ['html']]),
+            new TwigFunction('wsc_consent_script', $this->renderConsentScript(...), ['is_safe' => ['html']]),
+            new TwigFunction('wsc_consent_iframe', $this->renderConsentIframe(...), ['is_safe' => ['html']]),
         ];
     }
 
@@ -89,9 +95,67 @@ final class CookieConsentExtension extends AbstractExtension
 
         return \sprintf(
             '<a href="#" class="%s" data-cc="show-preferencesModal">%s</a>',
-            \htmlspecialchars($class, \ENT_QUOTES),
-            \htmlspecialchars($label, \ENT_QUOTES),
+            $this->escape($class),
+            $this->escape($label),
         );
+    }
+
+    /**
+     * Bindet ein eigenes Script des Themes an eine Consent-Kategorie (optional an einen Dienst).
+     * Die Library führt Scripts mit type="text/plain" und data-category erst nach Zustimmung aus,
+     * vorher bleibt das Script inaktiv — auch unter strenger CSP. Entweder $src (externes Script)
+     * oder $content (Inline-Code) angeben.
+     *
+     * $content wird bewusst nicht escaped: Es ist JavaScript aus dem Theme (vertrauenswürdig) und
+     * soll nach der Zustimmung ausgeführt werden. Eine strenge CSP ohne unsafe-inline erlaubt
+     * Inline-Code nicht, dort immer $src nutzen.
+     */
+    public function renderConsentScript(
+        string $category,
+        ?string $src = null,
+        ?string $content = null,
+        ?string $service = null,
+    ): string {
+        $attributes = \sprintf('type="text/plain" data-category="%s"', $this->escape($category));
+        if (null !== $service && '' !== $service) {
+            $attributes .= \sprintf(' data-service="%s"', $this->escape($service));
+        }
+        if (null !== $src && '' !== $src) {
+            $attributes .= \sprintf(' src="%s"', $this->escape($src));
+        }
+
+        return \sprintf('<script %s>%s</script>', $attributes, $content ?? '');
+    }
+
+    /**
+     * Rendert statt eines Iframes einen Platzhalter mit Zustimmungs-Button. Das Script ersetzt
+     * ihn durch den echten Iframe, sobald die Kategorie akzeptiert ist; der Button erteilt die
+     * Zustimmung zu dieser Kategorie. Ohne JavaScript oder ohne Zustimmung wird nie etwas von
+     * der Fremdseite geladen.
+     */
+    public function renderConsentIframe(string $src, string $category, ?string $title = null, int $height = 315): string
+    {
+        $locale = $this->requestAnalyzer->getCurrentLocalization()?->getLocale();
+
+        return \sprintf(
+            '<div class="wsc-consent-iframe" data-wsc-iframe-src="%s" data-wsc-iframe-category="%s"'
+            . ' data-wsc-iframe-height="%d" data-wsc-iframe-title="%s">'
+            . '<div class="wsc-consent-iframe__placeholder">'
+            . '<p class="wsc-consent-iframe__text">%s</p>'
+            . '<button type="button" class="wsc-consent-iframe__button">%s</button>'
+            . '</div></div>',
+            $this->escape($src),
+            $this->escape($category),
+            \max(0, $height),
+            $this->escape($title ?? $src),
+            $this->escape($this->translator->trans(self::IFRAME_TITLE_KEY, [], 'messages', $locale)),
+            $this->escape($this->translator->trans(self::IFRAME_BUTTON_KEY, [], 'messages', $locale)),
+        );
+    }
+
+    private function escape(string $value): string
+    {
+        return \htmlspecialchars($value, \ENT_QUOTES);
     }
 
     /**
