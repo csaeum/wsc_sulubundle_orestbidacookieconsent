@@ -33,6 +33,7 @@ wsc:
             imprint: "Impressum"
         preferencesButton:
             ariaLabel: "Cookie-Einstellungen"
+            label: "Cookie-Einstellungen"
         service:
             provider: "Anbieter"
             dataCollected: "Erhobene Daten"

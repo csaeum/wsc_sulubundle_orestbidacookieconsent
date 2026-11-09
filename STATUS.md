@@ -5,13 +5,12 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #19 — Einstellungen-Button und Twig-Funktion für Consent-Links
-**Erledigt diese Sitzung:** #17, #15, #18, #16 (Theme-CSS als eigene Datei, Positions-Mapping).
-Neue Issues: #41 (Datensatz en/fr), #44 (Cache-Busting der Assets).
-**Nächster Schritt:** Branch `feature/settings-button`; schwebenden Button aus dem alten
-`wsc-cookie-consent.js` übernehmen (Position/Icon aus `config.settingsButton*`, Stil in
-`wsc-cookie-consent.css`, kein Inline-Style), Twig-Funktion `wsc_cookie_consent_link()`,
-Übersetzung `preferencesButton.label` ergänzen.
+**Aktives Issue:** #20 — Rechtstext-Links automatisch aus der Navigation
+**Erledigt diese Sitzung:** #16 Theme, #19 Einstellungen-Button und Consent-Link (PR offen).
+Neue Issues: #41 (Datensatz en/fr), #44 (Cache-Busting), #46 (Orestbida 3.3.0).
+**Nächster Schritt:** `composer update` im DDEV-Projekt (vom Nutzer freigegeben, ohne
+Zwei-Wochen-Regel, "alles aktuell machen"), danach Gates und Banner prüfen; Orestbida auf 3.3.0
+(#46, ebenfalls ohne Wartefrist); dann #20 (`LegalUrlResolver` aus dem Quell-Bundle).
 **Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
