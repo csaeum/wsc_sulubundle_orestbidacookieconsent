@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of WSC Sulu Orestbida Cookie Consent Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\DependencyInjection;
+
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\WSCSuluOrestbidaCookieConsentExtension;
+
+/**
+ * Prüft Alias, Standardwerte und Validierung der Bundle-Konfiguration.
+ */
+final class WSCSuluOrestbidaCookieConsentExtensionTest extends TestCase
+{
+    public function testAlias(): void
+    {
+        $extension = new WSCSuluOrestbidaCookieConsentExtension();
+
+        self::assertSame('wsc_sulu_orestbida_cookie_consent', $extension->getAlias());
+    }
+
+    public function testDefaults(): void
+    {
+        $config = $this->load([]);
+
+        self::assertTrue($config['enabled']);
+    }
+
+    public function testBannerCanBeDisabled(): void
+    {
+        $config = $this->load([['enabled' => false]]);
+
+        self::assertFalse($config['enabled']);
+    }
+
+    public function testUnknownOptionIsRejected(): void
+    {
+        $this->expectException(InvalidConfigurationException::class);
+
+        $this->load([['unknown_option' => true]]);
+    }
+
+    /**
+     * Lädt die Extension mit der übergebenen Konfiguration und liefert das Ergebnis.
+     *
+     * @param array<array<mixed>> $configs
+     *
+     * @return array<string, mixed>
+     */
+    private function load(array $configs): array
+    {
+        $container = new ContainerBuilder();
+        (new WSCSuluOrestbidaCookieConsentExtension())->load($configs, $container);
+
+        $config = $container->getParameter('wsc_sulu_orestbida_cookie_consent.config');
+        self::assertIsArray($config);
+
+        /** @var array<string, mixed> $config */
+        return $config;
+    }
+}
