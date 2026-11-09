@@ -26,6 +26,9 @@
         return;
     }
 
+    // Why the next consent state is published: "init" (stored decision), "first" or "change"
+    var reason = 'init';
+
     function escapeHtml(value) {
         return String(value)
             .replace(/&/g, '&amp;')
@@ -167,8 +170,14 @@
             },
             categories: categories,
             language: {default: lang, translations: translations},
+            onFirstConsent: function () {
+                reason = 'first';
+            },
             onConsent: applyConsent,
-            onChange: applyConsent,
+            onChange: function () {
+                reason = 'change';
+                applyConsent();
+            },
         }).then(function () {
             initIframes();
             applyConsent();
@@ -181,6 +190,10 @@
         // Without a decision the "default" (everything denied) stays in force, no update needed
         if (typeof window.wscApplyGoogleConsent === 'function' && window.CookieConsent.validConsent()) {
             window.wscApplyGoogleConsent(window.CookieConsent.getUserPreferences().acceptedCategories);
+        }
+        // Publish the state for other scripts, they should see it after the consent mode update
+        if (window.wscConsent && window.CookieConsent.validConsent()) {
+            window.wscConsent.publish(window.CookieConsent.getUserPreferences().acceptedCategories, reason);
         }
         updateIframes();
         if (window.wscConsentAnalytics) {
