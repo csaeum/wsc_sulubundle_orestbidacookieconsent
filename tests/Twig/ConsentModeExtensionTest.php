@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Twig;
 
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Asset\PathPackage;
 use Symfony\Component\Asset\Packages;
+use Symfony\Component\Asset\PathPackage;
 use Symfony\Component\Asset\VersionStrategy\EmptyVersionStrategy;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\Definition\Processor;
