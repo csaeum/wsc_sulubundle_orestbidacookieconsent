@@ -1,0 +1,109 @@
+# Setup: DDEV-Testprojekt und Arbeitsablauf
+
+Zwei Verzeichnisse spielen zusammen — Verwechslung ist die häufigste Fehlerquelle:
+
+| Verzeichnis | Rolle |
+|---|---|
+| `~/Entwicklungsumgebung/Forgejo/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent/` | **Bundle-Quellcode** — nur hier wird editiert und committet |
+| `~/Entwicklungsumgebung/ddev/sulu-bundles/` | **DDEV-Testprojekt** (Sulu 3, PHP 8.4) — nur zum Testen |
+
+Im DDEV-Projekt liegt unter `packages/wsc_sulubundle_orestbidacookieconsent/` eine
+**Kopie** des Quellcodes (per `rsync`), kein Symlink auf das Quellverzeichnis.
+
+---
+
+## Einbindung des Bundles (einmalig, #7)
+
+Path-Repository in der `composer.json` des DDEV-Projekts:
+
+```json
+"repositories": [
+    {
+        "type": "path",
+        "url": "./packages/wsc_sulubundle_orestbidacookieconsent",
+        "options": { "symlink": true }
+    }
+],
+"require": {
+    "wsc/sulu-orestbida-cookie-consent-bundle": "@dev"
+}
+```
+
+```bash
+cd ~/Entwicklungsumgebung/ddev/sulu-bundles
+ddev composer require wsc/sulu-orestbida-cookie-consent-bundle:@dev
+```
+
+- `symlink: true`: `vendor/wsc/sulu-orestbida-cookie-consent-bundle` zeigt auf die Kopie
+  unter `packages/` — nach jedem `rsync` ist der neue Stand ohne `composer update` aktiv.
+- Symfony Flex trägt das Bundle in `config/bundles.php` ein.
+- Prüfen: `ddev exec bin/console debug:config wsc_sulu_orestbida_cookie_consent`
+
+---
+
+## Arbeits-Schleife: Quelle → DDEV
+
+```bash
+# 1. Spiegeln
+rsync -a --delete \
+    --exclude .git --exclude .idea --exclude vendor --exclude composer.lock \
+    --exclude .phpunit.cache --exclude .php-cs-fixer.cache \
+    ~/Entwicklungsumgebung/Forgejo/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent/ \
+    ~/Entwicklungsumgebung/ddev/sulu-bundles/packages/wsc_sulubundle_orestbidacookieconsent/
+
+# 2. Qualitäts-Gates im DDEV (eigener vendor/ im Paket, wie in der CI)
+cd ~/Entwicklungsumgebung/ddev/sulu-bundles
+BUNDLE=/var/www/html/packages/wsc_sulubundle_orestbidacookieconsent
+ddev exec sh -c "cd $BUNDLE && composer update --no-interaction --prefer-dist"   # nur beim ersten Mal / nach composer.json-Änderung
+ddev exec sh -c "cd $BUNDLE && composer cs-check"
+ddev exec sh -c "cd $BUNDLE && composer phpstan"
+ddev exec sh -c "cd $BUNDLE && composer test"
+
+# 3. Projekt-Cache leeren und Funktion im Browser prüfen
+ddev exec bin/console cache:clear
+```
+
+- `--exclude vendor`: Der `vendor/` des Pakets wird nur im DDEV aufgelöst und darf beim
+  Spiegeln nicht gelöscht werden.
+- **Stolperfalle `ddev exec`:** Inline-Code mit `$`-Variablen (`php -r '$x…'`,
+  `for`-Schleifen in `bash -c '…'`) bricht mit `unbound variable` ab. Mehrzeiliges als
+  Skriptdatei im DDEV-Projekt ablegen und mit `ddev exec bash <datei>` starten.
+
+## Sulu-Befehle im DDEV
+
+```bash
+ddev exec bin/console cache:clear
+ddev exec bin/adminconsole sulu:build dev
+ddev exec bin/console doctrine:migrations:migrate   # nur nach Bestätigung
+```
+
+## Admin-Build nach Änderungen am Admin-JS
+
+npm **kopiert** `file:`-Abhängigkeiten (kein Symlink). Nach Änderungen unter
+`src/Resources/js/` die Kopie erneuern und neu bauen:
+
+```bash
+ddev exec sh -c "rm -rf /var/www/html/assets/admin/node_modules/sulu-wsc-orestbida-cookie-consent-bundle"
+ddev exec sh -c "cd /var/www/html/assets/admin && npm install --no-audit --no-fund && npm run build"
+```
+
+---
+
+## Deinstallation
+
+Beim Entfernen des Vorgänger-Bundles hat sich gezeigt: `composer remove` entfernt
+**nicht** die Einträge in `doctrine_migration_versions` und lässt Tabellen und
+Projekt-Konfiguration stehen. Vollständig entfernen in dieser Reihenfolge:
+
+1. Twig-Aufrufe des Bundles aus den Projekt-Templates entfernen (sonst Twig-Fehler)
+2. Projekt-Konfiguration: `config/packages/wsc_sulu_orestbida_cookie_consent.yaml`,
+   Routen-Einträge, Bundle-Eintrag in `config/bundles.php`
+3. Admin-JS: Import in `assets/admin/app.js` und Eintrag in `assets/admin/package.json`
+   entfernen, `npm install && npm run build`
+4. `composer remove wsc/sulu-orestbida-cookie-consent-bundle`, Path-Repository austragen,
+   `composer update --lock`
+5. Datenbank (nur nach Bestätigung): Tabellen `wsc_consent_*` löschen, Einträge des
+   Bundles aus `doctrine_migration_versions` löschen, bei Bedarf die fünf
+   Consent-Kategorien in der Sulu-Kategorieverwaltung
+6. `cache:clear`, danach `lint:container`, `doctrine:migrations:status` und
+   `doctrine:schema:validate` prüfen
