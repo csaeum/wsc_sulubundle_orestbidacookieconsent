@@ -15,7 +15,6 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Controller\Admin;
 
 use FOS\RestBundle\View\View;
 use FOS\RestBundle\View\ViewHandlerInterface;
-use Sulu\Component\Rest\Exception\EntityNotFoundException;
 use Sulu\Component\Rest\Exception\MissingParameterException;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
@@ -25,6 +24,7 @@ use Symfony\Component\Config\Definition\Processor;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use WSC\SuluOrestbidaCookieConsentBundle\Admin\WebspaceConsentAdmin;
 use WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\WebspaceConsentController;
@@ -98,7 +98,7 @@ final class WebspaceConsentControllerTest extends OrmTestCase
 
     public function testUnknownWebspaceIsNotFound(): void
     {
-        $this->expectException(EntityNotFoundException::class);
+        $this->expectException(NotFoundHttpException::class);
 
         $this->createController()->getAction($this->request('unbekannt'));
     }

@@ -15,7 +15,6 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Controller\Admin;
 
 use FOS\RestBundle\View\View;
 use FOS\RestBundle\View\ViewHandlerInterface;
-use Sulu\Component\Rest\Exception\EntityNotFoundException;
 use Sulu\Component\Rest\Exception\MissingParameterException;
 use Sulu\Component\Rest\ListBuilder\Doctrine\DoctrineListBuilderFactoryInterface;
 use Sulu\Component\Rest\ListBuilder\Metadata\FieldDescriptorFactoryInterface;
@@ -23,6 +22,7 @@ use Sulu\Component\Rest\RestHelperInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use WSC\SuluOrestbidaCookieConsentBundle\Admin\WSCSuluOrestbidaCookieConsentAdmin;
 use WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\CookieController;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie;
@@ -213,7 +213,7 @@ final class CookieControllerTest extends OrmTestCase
 
     public function testUnknownCookieIsNotFound(): void
     {
-        $this->expectException(EntityNotFoundException::class);
+        $this->expectException(NotFoundHttpException::class);
 
         $this->createController()->deleteAction(999);
     }
