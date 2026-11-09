@@ -49,6 +49,31 @@ final class Configuration implements ConfigurationInterface
         'custom' => 'marketing',
     ];
 
+    /**
+     * Signale des Google Consent Mode v2.
+     */
+    public const CONSENT_MODE_SIGNALS = [
+        'ad_storage',
+        'ad_user_data',
+        'ad_personalization',
+        'analytics_storage',
+        'functionality_storage',
+        'personalization_storage',
+        'security_storage',
+    ];
+
+    /**
+     * Standard-Mapping Consent-Kategorie zu Consent-Mode-Signalen. Muss mit dem Fallback in
+     * wsc-consent-mode.js übereinstimmen.
+     */
+    public const DEFAULT_CONSENT_MODE_MAPPING = [
+        'necessary' => ['security_storage'],
+        'comfort' => ['functionality_storage', 'personalization_storage'],
+        'analytics' => ['analytics_storage'],
+        'marketing' => ['ad_storage', 'ad_user_data', 'ad_personalization'],
+        'socialmedia' => ['personalization_storage'],
+    ];
+
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder(WSCSuluOrestbidaCookieConsentExtension::ALIAS);
@@ -88,6 +113,27 @@ final class Configuration implements ConfigurationInterface
                                 ->values(self::CONSENT_CATEGORIES)
                             ->end()
                             ->defaultValue(self::DEFAULT_ANALYTICS_MAPPING)
+                        ->end()
+                    ->end()
+                ->end()
+                ->arrayNode('consent_mode')
+                    ->info('Google Consent Mode v2: wsc_consent_head() in the head of the theme switches it on.')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->booleanNode('enabled')->defaultFalse()->end()
+                        ->arrayNode('mapping')
+                            ->info('Maps a consent category to the Google consent signals it grants.')
+                            ->useAttributeAsKey('category')
+                            ->arrayPrototype()
+                                ->enumPrototype()
+                                    ->values(self::CONSENT_MODE_SIGNALS)
+                                ->end()
+                            ->end()
+                            ->validate()
+                                ->ifTrue(static fn (array $mapping): bool => [] !== \array_diff(\array_keys($mapping), self::CONSENT_CATEGORIES))
+                                ->thenInvalid('Unknown consent category in consent_mode.mapping, allowed: necessary, comfort, analytics, marketing, socialmedia.')
+                            ->end()
+                            ->defaultValue(self::DEFAULT_CONSENT_MODE_MAPPING)
                         ->end()
                     ->end()
                 ->end()

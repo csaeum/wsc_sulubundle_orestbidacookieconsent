@@ -175,8 +175,13 @@
         });
     }
 
-    // Everything that reacts to the accepted categories: iframes and the analytics services
+    // Everything that reacts to the accepted categories: Google consent mode, iframes and analytics services
     function applyConsent() {
+        // The consent mode update has to come before anything that may load a container
+        // Without a decision the "default" (everything denied) stays in force, no update needed
+        if (typeof window.wscApplyGoogleConsent === 'function' && window.CookieConsent.validConsent()) {
+            window.wscApplyGoogleConsent(window.CookieConsent.getUserPreferences().acceptedCategories);
+        }
         updateIframes();
         if (window.wscConsentAnalytics) {
             window.wscConsentAnalytics.update();

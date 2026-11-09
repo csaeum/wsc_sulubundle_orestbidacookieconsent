@@ -5,16 +5,12 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #23 — Google Consent Mode v2 mit korrekter Reihenfolge (nach Merge von #22)
-**Erledigt diese Sitzung:** Phase 3 komplett, #22 Analytics-Templates (PR offen). DDEV-Projekt
-aktualisiert (Sulu 3.0.11).
-**Nächster Schritt:** #23 aus dem Quell-Bundle (`consent-mode-head.html.twig`,
-`wsc-consent-mode.js`, `wsc_consent_head`): `default` vor dem Container, `update` für
-wiederkehrende Besucher vor dem ersten Event. Danach #24 (Kategorie-Mapping, Configuration
-`events.consent_mode_mapping`) und die Anbindung an `wsc-consent-analytics.js` (GTM lädt erst
-nach Zustimmung, `default` muss davor stehen).
-**Blocker / Offene Fragen:** keine. Offene Issues außerhalb der Phasen: #41 (Datensatz en/fr),
-#44 (Cache-Busting der Assets).
+**Aktives Issue:** #25 — JS-Consent-Schnittstelle für Folge-Bundles (Phase 5), nach Merge von #23/#24
+**Erledigt diese Sitzung:** Phase 3 komplett, #22 gemergt, #23/#24 Consent Mode (PR offen).
+**Nächster Schritt:** #25 (Event bei Erstentscheidung und Änderung, Abfrage des Stands,
+`docs/js-api.md`, keine Referenz auf DataLayer/WalkerOS), danach #26 (HTTP-Cache), #27
+(Gesamt-Verifikation), #28/#29 (Release). Zwischendurch #41 und #44.
+**Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
   `WSC\SuluConsentAnalyticsBundle` — beim Übernehmen beides umstellen (`composer cs-fix`

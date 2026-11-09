@@ -67,6 +67,7 @@ final class FrontendAssetsTest extends TestCase
     {
         yield 'banner' => ['wsc-cookie-consent.js'];
         yield 'analytics' => ['wsc-consent-analytics.js'];
+        yield 'consent mode' => ['wsc-consent-mode.js'];
     }
 
     #[DataProvider('bundleScripts')]
