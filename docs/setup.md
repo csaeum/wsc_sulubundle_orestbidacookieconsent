@@ -108,7 +108,29 @@ wsc_orestbida_cookie_consent_admin_api:
     prefix: /admin/api/wsc
 ```
 
-Kontrolle: `bin/console debug:router | grep orestbida` zeigt fünf Routen.
+Kontrolle: `bin/console debug:router | grep orestbida` zeigt sieben Routen.
+
+**Webspace-Tab „Cookie Consent" (#12):** Unter Webspaces → Webspace → „Cookie Consent"
+werden Darstellung, Button-Texte, Rechtstext-Links und die Cookie-Auswahl des Webspace
+gepflegt. Ohne Häkchen in der Cookie-Auswahl erscheint ein Cookie auf diesem Webspace
+nicht im Banner (Default-Deny). Das Recht wird **pro Webspace** vergeben
+(Benutzerrollen → Rolle → Webspaces → „Cookie Consent", Kontext
+`wsc.cookie_consent.webspaces.<webspace-key>`).
+
+Die Defaults der Darstellung kommen aus der Bundle-Konfiguration und gelten, solange im
+Tab nichts gespeichert ist:
+
+```yaml
+# config/packages/wsc_sulu_orestbida_cookie_consent.yaml
+wsc_sulu_orestbida_cookie_consent:
+    banner:
+        position: bottom_center   # bottom_left, bottom_right, top, middle
+        layout: box               # cloud, bar
+        theme: light              # dark_turquoise, light_funky, elegant_black, custom
+    settings_button:
+        position: bottom_left     # bottom_right, top_left, top_right
+        icon: cookie              # gear, shield
+```
 
 ## Admin-Build nach Änderungen am Admin-JS
 

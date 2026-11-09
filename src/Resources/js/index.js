@@ -7,5 +7,16 @@
  * that is bundled with this source code in the file LICENSE.
  */
 
-// Entry point of the admin UI. The cookie list and form use the generic Sulu views;
-// custom fields and views (webspace selection, import/export) are registered here.
+// Entry point of the admin UI. The cookie list and form use the generic Sulu views,
+// the webspace tab "Cookie Consent" is a custom view.
+import {viewRegistry} from 'sulu-admin-bundle/containers';
+import {initializer} from 'sulu-admin-bundle/services';
+import {adminConfig} from './adminConfig';
+import WebspaceConsentForm from './views/WebspaceConsentForm/WebspaceConsentForm';
+
+// Name matches WebspaceConsentAdmin::FORM_VIEW, config key WebspaceConsentAdmin::CONFIG_KEY
+viewRegistry.add('wsc_sulu_orestbida_cookie_consent.webspace_consent', WebspaceConsentForm);
+
+initializer.addUpdateConfigHook('wsc_sulu_orestbida_cookie_consent', (config) => {
+    adminConfig.webspaceConsentEndpoint = config.endpoints.webspaceConsent;
+});

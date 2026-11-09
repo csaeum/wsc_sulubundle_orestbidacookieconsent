@@ -35,3 +35,15 @@ wsc_sulu_orestbida_cookie_consent.delete_cookie:
     methods: DELETE
     defaults: { _format: json }
     requirements: { id: '\d+' }
+
+wsc_sulu_orestbida_cookie_consent.get_webspace_consent:
+    path: /webspace-consent.{_format}
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\WebspaceConsentController::getAction
+    methods: GET
+    defaults: { _format: json }
+
+wsc_sulu_orestbida_cookie_consent.put_webspace_consent:
+    path: /webspace-consent.{_format}
+    controller: WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin\WebspaceConsentController::putAction
+    methods: PUT
+    defaults: { _format: json }

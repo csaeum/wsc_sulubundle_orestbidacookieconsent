@@ -15,6 +15,7 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
+use WSC\SuluOrestbidaCookieConsentBundle\Service\WebspaceConsentSettingsResolver;
 
 /**
  * Konfigurationsbaum des Bundles.
@@ -45,6 +46,34 @@ final class Configuration implements ConfigurationInterface
                 ->booleanNode('enabled')
                     ->info('Switches the consent banner output on the website on or off.')
                     ->defaultTrue()
+                ->end()
+                ->arrayNode('banner')
+                    ->info('Default appearance of the banner, overridable per webspace in the admin.')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->enumNode('position')->values(WebspaceConsentSettingsResolver::POSITIONS)->defaultValue('bottom_center')->end()
+                        ->enumNode('layout')->values(WebspaceConsentSettingsResolver::LAYOUTS)->defaultValue('box')->end()
+                        ->enumNode('theme')->values(WebspaceConsentSettingsResolver::THEMES)->defaultValue('light')->end()
+                        ->integerNode('border_radius')->min(0)->defaultValue(8)->end()
+                        ->booleanNode('flip_buttons')->defaultFalse()->end()
+                        ->booleanNode('equal_weight_buttons')->defaultTrue()->end()
+                        ->booleanNode('disable_page_interaction')->defaultFalse()->end()
+                        ->scalarNode('custom_background_color')->defaultValue('#ffffff')->end()
+                        ->scalarNode('custom_text_color')->defaultValue('#333333')->end()
+                        ->scalarNode('custom_primary_button_bg_color')->defaultValue('#0d6efd')->end()
+                        ->scalarNode('custom_primary_button_text_color')->defaultValue('#ffffff')->end()
+                        ->scalarNode('custom_secondary_button_bg_color')->defaultValue('#eeeeee')->end()
+                        ->scalarNode('custom_secondary_button_text_color')->defaultValue('#333333')->end()
+                    ->end()
+                ->end()
+                ->arrayNode('settings_button')
+                    ->info('Default of the floating button that reopens the consent settings.')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->booleanNode('enabled')->defaultTrue()->end()
+                        ->enumNode('position')->values(WebspaceConsentSettingsResolver::BUTTON_POSITIONS)->defaultValue('bottom_left')->end()
+                        ->enumNode('icon')->values(WebspaceConsentSettingsResolver::BUTTON_ICONS)->defaultValue('cookie')->end()
+                    ->end()
                 ->end()
             ->end();
 
