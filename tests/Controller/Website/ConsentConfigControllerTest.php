@@ -50,6 +50,8 @@ final class ConsentConfigControllerTest extends OrmTestCase
         self::assertSame((string) ConsentConfigController::MAX_AGE, $response->headers->getCacheControlDirective('s-maxage'));
         self::assertSame([], $response->getVary());
         self::assertNotNull($response->getEtag());
+        self::assertSame('3600', $response->headers->get('X-Reverse-Proxy-TTL'));
+        self::assertSame('wsc-consent', $response->headers->get('X-Cache-Tags'));
     }
 
     public function testUnchangedConfigurationAnswersNotModified(): void

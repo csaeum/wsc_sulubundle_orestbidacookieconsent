@@ -17,6 +17,7 @@ use Sulu\Component\Webspace\Analyzer\RequestAnalyzerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use WSC\SuluOrestbidaCookieConsentBundle\Cache\ConsentCache;
 use WSC\SuluOrestbidaCookieConsentBundle\Frontend\ConsentConfigBuilder;
 
 /**
@@ -29,7 +30,7 @@ use WSC\SuluOrestbidaCookieConsentBundle\Frontend\ConsentConfigBuilder;
  */
 final class ConsentConfigController
 {
-    public const MAX_AGE = 60;
+    public const MAX_AGE = ConsentCache::MAX_AGE;
 
     public function __construct(
         private readonly RequestAnalyzerInterface $requestAnalyzer,
@@ -51,10 +52,7 @@ final class ConsentConfigController
             );
 
         $response = new JsonResponse($data);
-        $response->setPublic();
-        $response->setMaxAge(self::MAX_AGE);
-        $response->setSharedMaxAge(self::MAX_AGE);
-        $response->setEtag(\hash('xxh128', (string) $response->getContent()));
+        ConsentCache::apply($response);
         $response->isNotModified($request);
 
         return $response;
