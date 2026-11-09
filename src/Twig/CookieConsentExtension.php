@@ -28,6 +28,8 @@ final class CookieConsentExtension extends AbstractExtension
 {
     public const CONFIG_ROUTE = 'wsc_sulu_orestbida_cookie_consent.website_config';
 
+    public const THEME_ROUTE = 'wsc_sulu_orestbida_cookie_consent.website_theme';
+
     private const ASSET_DIR = 'bundles/wscsuluorestbidacookieconsent/cookieconsent/';
 
     public function __construct(
@@ -52,6 +54,7 @@ final class CookieConsentExtension extends AbstractExtension
     {
         return $this->twig->render('@WSCSuluOrestbidaCookieConsent/cookie-consent.html.twig', [
             'configUrl' => $this->generatePortalUrl(self::CONFIG_ROUTE),
+            'themeCssUrl' => $this->generatePortalUrl(self::THEME_ROUTE),
             'assets' => [
                 'libraryCss' => $this->packages->getUrl(self::ASSET_DIR . 'cookieconsent.css'),
                 'bundleCss' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-cookie-consent.css'),

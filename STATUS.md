@@ -5,12 +5,14 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #18 — Banner-Übersetzungen (PR offen, CI/Merge ausstehend)
-**Erledigt diese Sitzung:** #17 Endpunkt, #15 Banner CSP-konform, #18 Übersetzungen
-(de/en/fr, 36 Schlüssel, Override im Projekt geprüft).
-**Nächster Schritt:** CI des PR für `feature/banner-translations` prüfen, mergen; danach
-#16 (Banner-Darstellung/Theme-CSS) auf eigenem Branch.
-**Blocker / Offene Fragen:** keine. Offenes Daten-Issue: #41.
+**Aktives Issue:** #19 — Einstellungen-Button und Twig-Funktion für Consent-Links
+**Erledigt diese Sitzung:** #17, #15, #18, #16 (Theme-CSS als eigene Datei, Positions-Mapping).
+Neue Issues: #41 (Datensatz en/fr), #44 (Cache-Busting der Assets).
+**Nächster Schritt:** Branch `feature/settings-button`; schwebenden Button aus dem alten
+`wsc-cookie-consent.js` übernehmen (Position/Icon aus `config.settingsButton*`, Stil in
+`wsc-cookie-consent.css`, kein Inline-Style), Twig-Funktion `wsc_cookie_consent_link()`,
+Übersetzung `preferencesButton.label` ergänzen.
+**Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
   `WSC\SuluConsentAnalyticsBundle` — beim Übernehmen beides umstellen (`composer cs-fix`
@@ -21,6 +23,8 @@
   (Default-Deny). Das gilt auch für die Standard-Cookies (#13).
 - `sulu:build` führt keine Migrationen aus (nur `schema:update`) — Daten, die von den
   Migrations-Kategorien abhängen, dürfen den Build nicht abbrechen.
+- Nach Änderungen am Frontend-JS lädt der Browser im DDEV oft die alte Fassung (keine
+  Asset-Version, #44) — mit `fetch(url, {cache: 'reload'})` oder harter Aktualisierung prüfen.
 - `/de` liefert im DDEV 404 (keine deutsche Startseite angelegt) — Banner-Tests auf `/`.
 - Website-Routen des Bundles nur als `type: portal` einbinden, sonst fehlen Webspace und
   Sprache im RequestAnalyzer (Endpunkt liefert dann `enabled: false`).

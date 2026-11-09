@@ -148,7 +148,7 @@
             guiOptions: {
                 consentModal: Object.assign({
                     layout: config.layout || 'box',
-                    position: (config.position || 'bottom_center').replace('_', ' '),
+                    position: POSITIONS[config.position] || POSITIONS.bottom_center,
                 }, buttons),
                 preferencesModal: Object.assign({layout: 'box'}, buttons),
             },
@@ -156,6 +156,16 @@
             language: {default: lang, translations: translations},
         });
     }
+
+    // Settings values to library positions; "top" and "middle" need the explicit
+    // "center", the library falls back to "right" otherwise
+    var POSITIONS = {
+        bottom_center: 'bottom center',
+        bottom_left: 'bottom left',
+        bottom_right: 'bottom right',
+        top: 'top center',
+        middle: 'middle center',
+    };
 
     function legalFooter(urls, t) {
         var links = [];
