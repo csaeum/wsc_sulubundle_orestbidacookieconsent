@@ -1,4 +1,5 @@
 {
     "wsc.cookie_consent": "Cookie Consent",
-    "wsc.cookie_consent_overview_text": "Die Cookie-Verwaltung folgt in Kürze."
+    "wsc.cookie_consent_overview_text": "Die Cookie-Verwaltung folgt in Kürze.",
+    "wsc.cookie_consent_category_in_use": "Die Kategorie „{key}“ kann nicht gelöscht werden, sie wird noch von {count} Cookie(s) verwendet. Bitte zuerst die Cookies einer anderen Kategorie zuordnen."
 }

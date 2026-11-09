@@ -7,3 +7,7 @@ parameters:
     paths:
         - src
         - tests
+    ignoreErrors:
+        # Doctrine assigns entity ids via reflection, PHPStan cannot see the assignment
+        - identifier: property.unusedType
+          path: src/Entity/*

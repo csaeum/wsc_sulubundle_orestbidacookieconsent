@@ -146,7 +146,9 @@ gemeinsam nachziehen.
   `declare(strict_types=1);` steht auf eigener Zeile, nicht hinter `<?php`.)
   **Achtung beim Übernehmen aus dem Quell-Bundle:** Dort steht noch der alte
   GPL-Header — `composer cs-fix` ersetzt ihn automatisch.
-- `phpstan.neon`: `level: 8`, `paths: [src]` — keine Symbol-Ignores nötig.
+- `phpstan.neon`: `level: 8`, `paths: [src, tests]`, mit der phpstan-phpunit-Erweiterung.
+  Einzige Ausnahme: `property.unusedType` unter `src/Entity/*` — Doctrine setzt die IDs per
+  Reflection, PHPStan sieht die Zuweisung nicht.
 - `phpunit.xml`: Test-Suite auf `tests/`, Bootstrap `vendor/autoload.php`,
   `failOnWarning`, `failOnDeprecation` und `failOnNotice` aktiv.
 - `.gitattributes`: `export-ignore` für `tests/`, `docs/`, `.forgejo/`, `.github/`,

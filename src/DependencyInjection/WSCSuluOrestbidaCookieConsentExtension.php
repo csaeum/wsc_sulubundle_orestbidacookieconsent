@@ -18,6 +18,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
+use WSC\SuluOrestbidaCookieConsentBundle\Exception\CategoryInUseException;
 
 /**
  * Lädt die Bundle-Konfiguration und die Service-Definitionen und meldet die
@@ -32,15 +33,24 @@ final class WSCSuluOrestbidaCookieConsentExtension extends Extension implements 
     public function prepend(ContainerBuilder $container): void
     {
         // Same pattern as the Sulu core bundles: bundle migrations run with doctrine:migrations:migrate
-        if (!$container->hasExtension('doctrine_migrations')) {
-            return;
+        if ($container->hasExtension('doctrine_migrations')) {
+            $container->prependExtensionConfig('doctrine_migrations', [
+                'migrations_paths' => [
+                    self::MIGRATIONS_NAMESPACE => \dirname(__DIR__) . '/Migrations',
+                ],
+            ]);
         }
 
-        $container->prependExtensionConfig('doctrine_migrations', [
-            'migrations_paths' => [
-                self::MIGRATIONS_NAMESPACE => \dirname(__DIR__) . '/Migrations',
-            ],
-        ]);
+        // Blocked category deletion is a conflict, not a server error
+        if ($container->hasExtension('fos_rest')) {
+            $container->prependExtensionConfig('fos_rest', [
+                'exception' => [
+                    'codes' => [
+                        CategoryInUseException::class => 409,
+                    ],
+                ],
+            ]);
+        }
     }
 
     /**

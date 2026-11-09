@@ -14,10 +14,12 @@ declare(strict_types=1);
 namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\DependencyInjection;
 
 use Doctrine\Bundle\MigrationsBundle\DependencyInjection\DoctrineMigrationsExtension;
+use FOS\RestBundle\DependencyInjection\FOSRestExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\WSCSuluOrestbidaCookieConsentExtension;
+use WSC\SuluOrestbidaCookieConsentBundle\Exception\CategoryInUseException;
 
 /**
  * Prüft Alias, Standardwerte und Validierung der Bundle-Konfiguration.
@@ -62,6 +64,17 @@ final class WSCSuluOrestbidaCookieConsentExtensionTest extends TestCase
         $paths = $container->getExtensionConfig('doctrine_migrations')[0]['migrations_paths'];
         self::assertArrayHasKey(WSCSuluOrestbidaCookieConsentExtension::MIGRATIONS_NAMESPACE, $paths);
         self::assertDirectoryExists($paths[WSCSuluOrestbidaCookieConsentExtension::MIGRATIONS_NAMESPACE]);
+    }
+
+    public function testCategoryInUseIsMappedToConflict(): void
+    {
+        $container = new ContainerBuilder();
+        $container->registerExtension(new FOSRestExtension());
+
+        (new WSCSuluOrestbidaCookieConsentExtension())->prepend($container);
+
+        $codes = $container->getExtensionConfig('fos_rest')[0]['exception']['codes'];
+        self::assertSame(409, $codes[CategoryInUseException::class]);
     }
 
     public function testNothingIsPrependedWithoutDoctrineMigrations(): void
