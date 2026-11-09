@@ -21,40 +21,38 @@ use Doctrine\ORM\EntityRepository;
 final class CookieRepository extends EntityRepository
 {
     /**
-     * Alle aktiven Cookies, gruppiert nach dem Key der Sulu-Kategorie
+     * Alle aktiven Cookies eines Webspace, gruppiert nach dem Key der Sulu-Kategorie
      * — Ausgangspunkt für die Banner-Ausgabe im Frontend.
      *
-     * Übersetzungen (Cookie, Kategorie und Items) der angegebenen Locale
-     * werden vorab geladen; Kategorien sind nach ihrer Baumposition (lft),
-     * Cookies und Items nach position sortiert.
+     * Übersetzungen (Cookie, Kategorie und Items) werden in **allen** Sprachen vorab
+     * geladen: Ein auf eine Locale gefilterter Fetch-Join würde die Collections nur
+     * teilweise befüllen, der Sprach-Fallback wäre dann unmöglich. Kategorien sind
+     * nach Baumposition (lft), Cookies und Items nach position sortiert.
      *
-     * Default-Deny: Nur Cookies, die dem angegebenen Webspace-Key
-     * explizit zugeordnet sind. Ein Cookie ohne Zuordnung erscheint nirgends.
-     *
-     * @param string $webspaceKey Sulu-Webspace-Key, z. B. "example"
+     * Default-Deny: Nur Cookies, die dem Webspace explizit zugeordnet sind.
      *
      * @return array<string, list<Cookie>> Schlüssel: Key der Sulu-Kategorie
      */
-    public function findActiveGroupedByCategory(string $locale, string $webspaceKey): array
+    public function findActiveGroupedByCategory(string $webspaceKey): array
     {
         /** @var list<Cookie> $cookies */
         $cookies = $this->createQueryBuilder('cookie')
             ->innerJoin('cookie.category', 'category')
             ->addSelect('category')
-            ->leftJoin('category.translations', 'categoryTranslation', 'WITH', 'categoryTranslation.locale = :locale')
+            ->leftJoin('category.translations', 'categoryTranslation')
             ->addSelect('categoryTranslation')
-            ->leftJoin('cookie.translations', 'translation', 'WITH', 'translation.locale = :locale')
+            ->leftJoin('cookie.translations', 'translation')
             ->addSelect('translation')
             ->leftJoin('cookie.items', 'item')
             ->addSelect('item')
-            ->leftJoin('item.translations', 'itemTranslation', 'WITH', 'itemTranslation.locale = :locale')
+            ->leftJoin('item.translations', 'itemTranslation')
             ->addSelect('itemTranslation')
             ->innerJoin('cookie.webspaces', 'webspace', 'WITH', 'webspace.webspaceKey = :webspaceKey')
             ->where('cookie.active = true')
             ->orderBy('category.lft', 'ASC')
             ->addOrderBy('cookie.position', 'ASC')
+            ->addOrderBy('cookie.technicalName', 'ASC')
             ->addOrderBy('item.position', 'ASC')
-            ->setParameter('locale', $locale)
             ->setParameter('webspaceKey', $webspaceKey)
             ->getQuery()
             ->getResult();
@@ -68,8 +66,7 @@ final class CookieRepository extends EntityRepository
     }
 
     /**
-     * Einzelabfrage für Import/Export (Aktualisierung anhand des
-     * technischen Namens statt Duplizieren).
+     * Einzelabfrage über den technischen Namen (Eindeutigkeitsprüfung im Admin).
      */
     public function findOneByTechnicalName(string $technicalName): ?Cookie
     {
@@ -77,19 +74,6 @@ final class CookieRepository extends EntityRepository
         return $this->createQueryBuilder('cookie')
             ->where('cookie.technicalName = :technicalName')
             ->setParameter('technicalName', $technicalName)
-            ->getQuery()
-            ->getOneOrNullResult();
-    }
-
-    public function findOneByTechnicalNameWithLocale(string $technicalName, string $locale): ?Cookie
-    {
-        /** @var Cookie|null */
-        return $this->createQueryBuilder('cookie')
-            ->leftJoin('cookie.translations', 'translation', 'WITH', 'translation.locale = :locale')
-            ->addSelect('translation')
-            ->where('cookie.technicalName = :technicalName')
-            ->setParameter('technicalName', $technicalName)
-            ->setParameter('locale', $locale)
             ->getQuery()
             ->getOneOrNullResult();
     }

@@ -170,6 +170,28 @@ ddev exec bin/console wsc:cookie-consent:import var/cookie-consent.json
   Migration vorhanden sein.
 - Rechte: Export braucht „Ansehen", Import „Hinzufügen" im Kontext „Cookie Consent".
 
+## Website-Endpunkt der Banner-Konfiguration (#17)
+
+Das Frontend lädt die Banner-Konfiguration als JSON. Die Route wird als **Portal-Route**
+eingebunden, damit Webspace und Sprache aus der URL kommen (`/wsc/consent-config.json`,
+`/de/wsc/consent-config.json`, …):
+
+```yaml
+# config/routes/wsc_orestbida_cookie_consent_website.yaml
+wsc_orestbida_cookie_consent_website:
+    resource: "@WSCSuluOrestbidaCookieConsentBundle/Resources/config/routing_website.yaml"
+    type: portal
+```
+
+- Inhalt: Darstellung (Webspace-Tab), Kategorien und Cookies des Webspace (nur aktive und
+  zugeordnete) samt Übersetzungen, Banner-Texte (`wsc.consent.*`), manuelle Rechtstext-Links.
+- Sprach-Fallback für Kategorien und Cookies: angefragte Sprache → Webspace-Standardsprache →
+  erste vorhandene Übersetzung.
+- Cache: `public, max-age=60, s-maxage=60` plus ETag (304 bei unverändertem Inhalt). Kein
+  `Vary` auf Cookie oder Sprache — der Inhalt hängt nur an der URL. Änderungen im Admin sind
+  nach spätestens 60 Sekunden sichtbar.
+- Kontrolle: `bin/websiteconsole debug:router | grep website_config`
+
 ## Admin-Build nach Änderungen am Admin-JS
 
 npm **kopiert** `file:`-Abhängigkeiten (kein Symlink). Nach Änderungen unter
