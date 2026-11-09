@@ -1,0 +1,133 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of WSC Sulu Orestbida Cookie Consent Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\DataImport;
+
+use WSC\SuluOrestbidaCookieConsentBundle\DataImport\DefaultCookieImporter;
+use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\Configuration;
+use WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie;
+use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItem;
+use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieWebspace;
+use WSC\SuluOrestbidaCookieConsentBundle\Tests\Support\OrmTestCase;
+
+/**
+ * Prüft den Import des Standard-Datensatzes und den Datensatz selbst.
+ */
+final class DefaultCookieImporterTest extends OrmTestCase
+{
+    public function testImportOnEmptyTableCreatesAllCookies(): void
+    {
+        $this->createConsentCategories();
+
+        $result = (new DefaultCookieImporter($this->entityManager))->import();
+
+        $expected = \count($this->loadDataFile()['cookies']);
+        self::assertSame(['cookies' => $expected, 'skipped' => false], $result);
+
+        $this->entityManager->clear();
+        $cookie = $this->entityManager->getRepository(Cookie::class)->findOneBy(['technicalName' => 'youtube-video']);
+        self::assertInstanceOf(Cookie::class, $cookie);
+        self::assertSame('comfort', $cookie->getCategory()->getKey());
+        foreach (['de', 'en', 'fr'] as $locale) {
+            self::assertNotNull($cookie->findTranslationByLocale($locale), $locale);
+        }
+        self::assertGreaterThan(0, $this->entityManager->getRepository(CookieItem::class)->count([]));
+    }
+
+    public function testImportedCookiesAreAssignedToNoWebspace(): void
+    {
+        $this->createConsentCategories();
+
+        (new DefaultCookieImporter($this->entityManager))->import();
+
+        self::assertSame(0, $this->entityManager->getRepository(CookieWebspace::class)->count([]));
+    }
+
+    public function testSecondImportChangesNothing(): void
+    {
+        $this->createConsentCategories();
+        $importer = new DefaultCookieImporter($this->entityManager);
+        $importer->import();
+
+        $cookie = $this->entityManager->getRepository(Cookie::class)->findOneBy(['technicalName' => 'metapixel']);
+        self::assertInstanceOf(Cookie::class, $cookie);
+        $cookie->setActive(false);
+        $this->entityManager->flush();
+
+        self::assertSame(['cookies' => 0, 'skipped' => true], $importer->import());
+
+        $this->entityManager->clear();
+        $cookie = $this->entityManager->getRepository(Cookie::class)->findOneBy(['technicalName' => 'metapixel']);
+        self::assertInstanceOf(Cookie::class, $cookie);
+        self::assertFalse($cookie->isActive());
+        self::assertSame(\count($this->loadDataFile()['cookies']), $this->entityManager->getRepository(Cookie::class)->count([]));
+    }
+
+    public function testMissingCategoryAbortsWithoutWritingAnything(): void
+    {
+        $this->createCategory('necessary');
+        $this->entityManager->flush();
+
+        try {
+            (new DefaultCookieImporter($this->entityManager))->import();
+            self::fail('Missing categories must abort the import.');
+        } catch (\RuntimeException $exception) {
+            self::assertStringContainsString('migrations', $exception->getMessage());
+        }
+
+        $this->entityManager->clear();
+        self::assertSame(0, $this->entityManager->getRepository(Cookie::class)->count([]));
+    }
+
+    public function testUnreadableFileIsReported(): void
+    {
+        $this->expectException(\RuntimeException::class);
+
+        (new DefaultCookieImporter($this->entityManager, __DIR__ . '/missing.json'))->import();
+    }
+
+    public function testDataFileFitsTheBundle(): void
+    {
+        $names = [];
+        foreach ($this->loadDataFile()['cookies'] as $cookie) {
+            self::assertContains($cookie['category'], Configuration::CONSENT_CATEGORIES, $cookie['technicalName']);
+            foreach (['de', 'en', 'fr'] as $locale) {
+                self::assertNotSame('', $cookie['translations'][$locale]['title'] ?? '', $cookie['technicalName'] . ' ' . $locale);
+            }
+            $names[] = $cookie['technicalName'];
+        }
+
+        self::assertSame($names, \array_unique($names));
+        // The data set comes from the Shopware plugin, shop specific entries must stay out
+        self::assertStringNotContainsStringIgnoringCase('shopware', (string) \file_get_contents(DefaultCookieImporter::DEFAULT_DATA_FILE));
+    }
+
+    private function createConsentCategories(): void
+    {
+        foreach (Configuration::CONSENT_CATEGORIES as $index => $key) {
+            $this->createCategory($key, $index * 2);
+        }
+        $this->entityManager->flush();
+    }
+
+    /**
+     * @return array{cookies: list<array{technicalName: string, category: string, translations: array<string, array{title?: string}>}>}
+     */
+    private function loadDataFile(): array
+    {
+        /** @var array{cookies: list<array{technicalName: string, category: string, translations: array<string, array{title?: string}>}>} $data */
+        $data = \json_decode((string) \file_get_contents(DefaultCookieImporter::DEFAULT_DATA_FILE), true, 512, \JSON_THROW_ON_ERROR);
+
+        return $data;
+    }
+}

@@ -132,6 +132,25 @@ wsc_sulu_orestbida_cookie_consent:
         icon: cookie              # gear, shield
 ```
 
+## Standard-Cookies (#13)
+
+Das Bundle bringt einen Grundstock von 10 Cookies mit (`Resources/data/default-cookies.json`,
+de/en/fr: Cookie-Consent, Google Analytics 4, Google Tag Manager, Matomo, Google Ads
+Remarketing/Conversion, Meta Pixel, Pinterest, YouTube, Vimeo).
+
+```bash
+ddev exec bin/console doctrine:migrations:migrate   # legt zuerst die Consent-Kategorien an
+ddev exec bin/console wsc:cookie-consent:import-defaults
+```
+
+- Der Import läuft **nur bei leerer Cookie-Tabelle**, ein zweiter Aufruf ändert nichts.
+- Importierte Cookies sind **keinem Webspace zugeordnet**. Erst die Auswahl im Webspace-Tab
+  „Cookie Consent" bringt sie in den Banner — so erscheinen nur Dienste, die die Seite
+  wirklich nutzt.
+- `sulu:build` enthält den Schritt `wsc_cookie_consent_defaults`. Weil `sulu:build` das Schema
+  ohne Migrationen anlegt, fehlen dort die Kategorien; der Schritt wird dann mit Hinweis
+  übersprungen. In dem Fall nach den Migrationen den Befehl oben ausführen.
+
 ## Admin-Build nach Änderungen am Admin-JS
 
 npm **kopiert** `file:`-Abhängigkeiten (kein Symlink). Nach Änderungen unter

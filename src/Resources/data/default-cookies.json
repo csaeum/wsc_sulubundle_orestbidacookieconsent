@@ -1,0 +1,1687 @@
+{
+    "version": "2.0",
+    "cookies": [
+        {
+            "technicalName": "cookieconsent",
+            "category": "necessary",
+            "active": true,
+            "position": 3,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "CookieConsent",
+                    "description": null,
+                    "provider": "Webseiten Betreiber",
+                    "legalBasis": "legitimate_interest",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "en": {
+                    "title": "CookieConsent",
+                    "description": null,
+                    "provider": "Webseiten Betreiber",
+                    "legalBasis": "legitimate_interest",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "CookieConsent",
+                    "description": null,
+                    "provider": "Webseiten Betreiber",
+                    "legalBasis": "legitimate_interest",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "cc_cookie",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": null
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": null
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": null
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "googleanalytics4",
+            "category": "analytics",
+            "active": true,
+            "position": 7,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "Google Analytics 4",
+                    "description": "Google Analytics ist ein Webanalysetool, das Websitebesitzern hilft, die Interaktionen der Nutzer auf ihrer Website zu verstehen und zu analysieren. Es sammelt Daten über Websitebesuche, darunter Informationen darüber, wie Nutzer auf eine Website gelangen (z. B. über Suchmaschinen, soziale Medien oder direkt), wie sie auf der Website navigieren, welche Seiten sie besuchen und wie lange sie auf diesen Seiten verweilen. Diese Informationen werden dann in verschiedenen Berichten dargestellt, die Einblicke in das Nutzerverhalten geben und es Websitebetreibern ermöglichen, ihre Website zu optimieren und die Nutzererfahrung zu verbessern. Die Daten werden auch zur Personalisierung und zur effektiven Aussteuerung von Werbeanzeigen genutzt.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": null,
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": "Browser-Informationen; Klickpfad; Datum und Uhrzeit des Besuchs; Standort-Informationen; Internetdienstanbieter; Geräteinformationen; Referrer URL; Bildschirmauflösung; Mausbewegungen; Anonymisierte IP-Adresse; Besuchsdauer; Kontodaten; Absprungraten; Downloads; Verhaltensdaten; App-Aktualisierungen",
+                    "purpose": "Analyse; Marketing; Personalisierung; Remarketing; effektive Aussteuerung von Werbeanzeigen"
+                },
+                "en": {
+                    "title": "Google Analytics 4",
+                    "description": "Google Analytics is a web analytics tool that helps website owners understand and analyse how users interact with their website. It collects data about website visits, including how users arrive at a site (e.g. via search engines, social media or directly), how they navigate the site, which pages they visit and how long they stay on those pages. This information is then presented in various reports that provide insights into user behaviour and enable website operators to optimise their site and improve the user experience. The data is also used for personalising and effectively targeting advertisements.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": null,
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Google Analytics 4",
+                    "description": "Google Analytics est un outil d'analyse web qui aide les propriétaires de sites à comprendre et analyser les interactions des utilisateurs sur leur site. Il collecte des données sur les visites du site, notamment la manière dont les utilisateurs y accèdent (par ex. via les moteurs de recherche, les réseaux sociaux ou directement), comment ils naviguent sur le site, quelles pages ils consultent et combien de temps ils y restent. Ces informations sont ensuite présentées dans différents rapports qui donnent un aperçu du comportement des utilisateurs et permettent aux exploitants d'optimiser leur site et d'améliorer l'expérience utilisateur. Les données sont également utilisées pour personnaliser et diffuser efficacement des publicités.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": null,
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "_ga",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "24 Monate",
+                            "description": "Dient zur Unterscheidung einzelner Nutzer."
+                        },
+                        "en": {
+                            "duration": "24 Monate",
+                            "description": "Used to distinguish individual users."
+                        },
+                        "fr": {
+                            "duration": "24 Monate",
+                            "description": "Sert à distinguer les utilisateurs individuels."
+                        }
+                    }
+                },
+                {
+                    "name": "_gid",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "24 Stunden",
+                            "description": "Dient zur Unterscheidung einzelner Nutzer, hat aber nur eine Laufzeit von 24 Stunden."
+                        },
+                        "en": {
+                            "duration": "24 Stunden",
+                            "description": "Used to distinguish individual users, but has a lifetime of only 24 hours."
+                        },
+                        "fr": {
+                            "duration": "24 Stunden",
+                            "description": "Sert à distinguer les utilisateurs individuels, mais a une durée de vie de seulement 24 heures."
+                        }
+                    }
+                },
+                {
+                    "name": "_gac_gb_*",
+                    "position": 2,
+                    "translations": {
+                        "de": {
+                            "duration": "90 Tage",
+                            "description": "Dieses Cookie wird nur gesetzt, wenn Google Analytics 4 mit Google Ads verknüpft ist. Es enthält Informationen zu Google-Ads-Kampagnen."
+                        },
+                        "en": {
+                            "duration": "90 Tage",
+                            "description": "This cookie is only set when Google Analytics 4 is linked to Google Ads. It contains information about Google Ads campaigns."
+                        },
+                        "fr": {
+                            "duration": "90 Tage",
+                            "description": "Ce cookie n'est défini que lorsque Google Analytics 4 est lié à Google Ads. Il contient des informations sur les campagnes Google Ads."
+                        }
+                    }
+                },
+                {
+                    "name": "_ga_*",
+                    "position": 3,
+                    "translations": {
+                        "de": {
+                            "duration": "2 Jahre",
+                            "description": "Dient zur Speicherung des Sitzungsstatus."
+                        },
+                        "en": {
+                            "duration": "2 Jahre",
+                            "description": "Used to store the session state."
+                        },
+                        "fr": {
+                            "duration": "2 Jahre",
+                            "description": "Sert à enregistrer l'état de la session."
+                        }
+                    }
+                },
+                {
+                    "name": "FPID",
+                    "position": 4,
+                    "translations": {
+                        "de": {
+                            "duration": "Persistent",
+                            "description": "Server-seitiger GA-Identifier"
+                        },
+                        "en": {
+                            "duration": "Persistent",
+                            "description": "Server-side GA identifier"
+                        },
+                        "fr": {
+                            "duration": "Persistent",
+                            "description": "Identifiant GA côté serveur"
+                        }
+                    }
+                },
+                {
+                    "name": "FPLC",
+                    "position": 5,
+                    "translations": {
+                        "de": {
+                            "duration": "24 Stunden",
+                            "description": "Hash aus FPID fürs Cross-Domain-Linking bei GA"
+                        },
+                        "en": {
+                            "duration": "24 Stunden",
+                            "description": "Hash of the FPID for cross-domain linking in GA"
+                        },
+                        "fr": {
+                            "duration": "24 Stunden",
+                            "description": "Hachage du FPID pour la liaison inter-domaines dans GA"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "googleadsremarketing",
+            "category": "marketing",
+            "active": true,
+            "position": 7,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "Google Ads Remarketing",
+                    "description": "Dies ist ein Remarketing-Dienst. Remarketing ermöglicht es Nutzern, Nutzern von Websites auf anderen Websites im Google Display-Netzwerk, wie z. B. der Google-Suche oder YouTube, interessenbezogene Werbeanzeigen zu präsentieren. Dazu werden die Interaktionen des Nutzers, wie beispielsweise die ihn interessierenden Produkte und Dienstleistungen, analysiert. Es ermöglicht Benutzern, Benutzern auf anderen Websites auch nach dem Besuch dieser Website zielgerichtete Werbung zu zeigen.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": "Browser-Informationen; Datum und Uhrzeit des Besuchs; IP-Adresse; Geräteinformationen; Referrer URL; Besuchte Seiten; Werbekennung; Besuchsdauer; Inhalt an dem der Nutzer interessiert ist; Webseiten-Nutzung; Sonstige Angaben zur Nutzung von Websites",
+                    "purpose": "Werbung; Inhalte ausliefern; Verbesserung des Dienstes; Bezahlung; Cloud Computing; Remarketing; Verfolgung der Benutzeraktion; Feedback; User-Journey-Analyse; Vertragserfüllung; Bereitstellung von Softwarelösungen; Bereitstellen eines Marktes für gekennzeichnete Daten"
+                },
+                "en": {
+                    "title": "Google Ads Remarketing",
+                    "description": "This is a remarketing service. Remarketing makes it possible to present interest-based advertisements to users on other websites within the Google Display Network, such as Google Search or YouTube. To do this, the user's interactions, such as the products and services they are interested in, are analysed. It allows targeted advertising to be shown to users on other websites even after visiting this website.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Google Ads Remarketing",
+                    "description": "Il s'agit d'un service de remarketing. Le remarketing permet de présenter des publicités basées sur les centres d'intérêt aux utilisateurs sur d'autres sites du Réseau Display de Google, comme la recherche Google ou YouTube. Pour cela, les interactions de l'utilisateur, telles que les produits et services qui l'intéressent, sont analysées. Cela permet d'afficher des publicités ciblées sur d'autres sites, même après la visite de ce site web.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "IDE",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "12 Monate",
+                            "description": "Enthält eine zufällig generierte Benutzer-ID. Mit dieser ID kann Google Nutzer auf verschiedenen Websites identifizieren und ihnen personalisierte Werbung anzeigen."
+                        },
+                        "en": {
+                            "duration": "12 Monate",
+                            "description": "Contains a randomly generated user ID. Google can use this ID to identify users across different websites and show them personalised advertising."
+                        },
+                        "fr": {
+                            "duration": "12 Monate",
+                            "description": "Contient un identifiant utilisateur généré aléatoirement. Grâce à cet identifiant, Google peut identifier les utilisateurs sur différents sites web et leur afficher des publicités personnalisées."
+                        }
+                    }
+                },
+                {
+                    "name": "test_cookie",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "15 Minuten",
+                            "description": "Testen Sie, ob Ihr Browser die Installation von Cookies zulässt. Enthält keine Identifikatoren."
+                        },
+                        "en": {
+                            "duration": "15 Minuten",
+                            "description": "Tests whether your browser allows cookies to be set. Contains no identifiers."
+                        },
+                        "fr": {
+                            "duration": "15 Minuten",
+                            "description": "Vérifie si votre navigateur autorise l'installation de cookies. Ne contient aucun identifiant."
+                        }
+                    }
+                },
+                {
+                    "name": "__Secure-SSID",
+                    "position": 2,
+                    "translations": {
+                        "de": {
+                            "duration": "2 Monate",
+                            "description": "Um Informationen darüber zu speichern, wie Sie diese Website nutzen und welche Werbung Sie möglicherweise sehen, bevor Sie diese Website besuchen. Es wird auch verwendet, um Anzeigen auf Google-Websites zu personalisieren, indem Ihre letzten Suchanfragen, Ihre vorherigen Interaktionen mit den Anzeigen oder Suchergebnissen von Werbetreibenden und Ihre Besuche auf den Websites von Werbetreibenden aufgezeichnet werden."
+                        },
+                        "en": {
+                            "duration": "2 Monate",
+                            "description": "Stores information about how you use this website and which ads you may see before visiting this website. It is also used to personalise ads on Google websites by recording your recent searches, your previous interactions with advertisers' ads or search results, and your visits to advertisers' websites."
+                        },
+                        "fr": {
+                            "duration": "2 Monate",
+                            "description": "Enregistre des informations sur la façon dont vous utilisez ce site web et les publicités que vous pourriez voir avant de visiter ce site. Il est également utilisé pour personnaliser les annonces sur les sites Google en enregistrant vos recherches récentes, vos interactions précédentes avec les annonces ou les résultats de recherche des annonceurs, et vos visites sur les sites des annonceurs."
+                        }
+                    }
+                },
+                {
+                    "name": "__Secure-APISID",
+                    "position": 3,
+                    "translations": {
+                        "de": {
+                            "duration": "66 Tage",
+                            "description": "Für Targeting-Zwecke, um das Interessenprofil eines Website-Besuchers zu erstellen, um relevante und personalisierte Google-Anzeigen anzuzeigen."
+                        },
+                        "en": {
+                            "duration": "66 Tage",
+                            "description": "For targeting purposes, to build a website visitor's interest profile in order to display relevant and personalised Google ads."
+                        },
+                        "fr": {
+                            "duration": "66 Tage",
+                            "description": "À des fins de ciblage, pour établir le profil d'intérêts d'un visiteur du site afin d'afficher des annonces Google pertinentes et personnalisées."
+                        }
+                    }
+                },
+                {
+                    "name": "__Secure-HSID",
+                    "position": 4,
+                    "translations": {
+                        "de": {
+                            "duration": "66 Tage",
+                            "description": "Zu Sicherheitszwecken eine verschlüsselte und digital signierte Aufzeichnung der Google-Konto-ID und der letzten Anmeldezeit eines Nutzers, die es Google ermöglicht, die Identität eines Nutzers zu überprüfen, die betrügerische Verwendung von Kennungen zu verhindern und Nutzerdaten vor unbefugter Nutzung zu schützen. Es kann auch für Targeting-Zwecke verwendet werden, um relevante und personalisierte Werbeinhalte anzuzeigen."
+                        },
+                        "en": {
+                            "duration": "66 Tage",
+                            "description": "For security purposes, an encrypted and digitally signed record of the Google account ID and a user's last sign-in time, which enables Google to verify a user's identity, prevent fraudulent use of identifiers and protect user data from unauthorised use. It can also be used for targeting purposes to display relevant and personalised advertising content."
+                        },
+                        "fr": {
+                            "duration": "66 Tage",
+                            "description": "À des fins de sécurité, un enregistrement chiffré et signé numériquement de l'identifiant du compte Google et de la dernière heure de connexion d'un utilisateur, qui permet à Google de vérifier l'identité d'un utilisateur, d'empêcher l'utilisation frauduleuse d'identifiants et de protéger les données des utilisateurs contre toute utilisation non autorisée. Il peut également être utilisé à des fins de ciblage pour afficher des contenus publicitaires pertinents et personnalisés."
+                        }
+                    }
+                },
+                {
+                    "name": "__Secure-3PAPISID",
+                    "position": 5,
+                    "translations": {
+                        "de": {
+                            "duration": "2 Jahre",
+                            "description": "Für Targeting-Zwecke, um das Interessenprofil eines Website-Besuchers zu erstellen, um relevante und personalisierte Google-Anzeigen anzuzeigen."
+                        },
+                        "en": {
+                            "duration": "2 Jahre",
+                            "description": "For targeting purposes, to build a website visitor's interest profile in order to display relevant and personalised Google ads."
+                        },
+                        "fr": {
+                            "duration": "2 Jahre",
+                            "description": "À des fins de ciblage, pour établir le profil d'intérêts d'un visiteur du site afin d'afficher des annonces Google pertinentes et personnalisées."
+                        }
+                    }
+                },
+                {
+                    "name": "__Secure-3PSID",
+                    "position": 6,
+                    "translations": {
+                        "de": {
+                            "duration": "2 Jahre",
+                            "description": "Für Targeting-Zwecke, um das Interessenprofil eines Website-Besuchers zu erstellen, um relevante und personalisierte Google-Anzeigen anzuzeigen."
+                        },
+                        "en": {
+                            "duration": "2 Jahre",
+                            "description": "For targeting purposes, to build a website visitor's interest profile in order to display relevant and personalised Google ads."
+                        },
+                        "fr": {
+                            "duration": "2 Jahre",
+                            "description": "À des fins de ciblage, pour établir le profil d'intérêts d'un visiteur du site afin d'afficher des annonces Google pertinentes et personnalisées."
+                        }
+                    }
+                },
+                {
+                    "name": "__gads",
+                    "position": 7,
+                    "translations": {
+                        "de": {
+                            "duration": "Keine Informationen",
+                            "description": "für Adserving oder Weiterleitung"
+                        },
+                        "en": {
+                            "duration": "Keine Informationen",
+                            "description": "for ad serving or redirection"
+                        },
+                        "fr": {
+                            "duration": "Keine Informationen",
+                            "description": "pour la diffusion d'annonces ou la redirection"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "googleadsconversiontracking",
+            "category": "marketing",
+            "active": true,
+            "position": 7,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "Google Ads Conversion Tracking",
+                    "description": "Dies ist ein Conversion-Tracking-Dienst. Dieser Dienst zeichnet auf, was passiert, wenn ein Nutzer eine Website besucht und auf eine Anzeige klickt, die wir über Google Ads schalten. Bei Conversions messen wir, ob Nutzer auf einer von uns angegebenen Website eine bestimmte Aktion ausführen (z. B. einen Dienst abonnieren), nachdem sie auf eine von uns über Google Ads geschaltete Anzeige geklickt haben. Auf diese Weise können Benutzer nachvollziehen, welche Keywords, Anzeigen, Anzeigengruppen oder Kampagnen zu der gewünschten Benutzerinteraktion geführt haben.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": "Datum und Uhrzeit des Besuchs; IP-Adresse; Referrer URL; Browser-Typ; Browser-Sprache; Cookie ID; Nutzerverhalten; Angeklickte Anzeigen; Web-Anfrage",
+                    "purpose": "Analyse; Inhalte ausliefern; Verbesserung des Dienstes; Cloud Computing; Bot-Schutz; Messung des Erfolgs der Marketing-Kampagnen; Conversion Tracking; Verwaltung der Kundendaten; Kundenverhaltensanalyse; personalisierte Werbeinhalte; Conversion-Optimierung"
+                },
+                "en": {
+                    "title": "Google Ads Conversion Tracking",
+                    "description": "This is a conversion tracking service. It records what happens when a user visits a website and clicks on an ad that we run via Google Ads. For conversions, we measure whether users perform a specific action on a website we specify (e.g. subscribing to a service) after clicking on an ad we have run via Google Ads. This allows us to understand which keywords, ads, ad groups or campaigns led to the desired user interaction.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Google Ads Conversion Tracking",
+                    "description": "Il s'agit d'un service de suivi des conversions. Il enregistre ce qui se passe lorsqu'un utilisateur visite un site web et clique sur une annonce que nous diffusons via Google Ads. Pour les conversions, nous mesurons si les utilisateurs effectuent une action déterminée sur un site que nous indiquons (par ex. s'abonner à un service) après avoir cliqué sur une annonce diffusée via Google Ads. Cela permet de comprendre quels mots-clés, annonces, groupes d'annonces ou campagnes ont conduit à l'interaction souhaitée.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "test_cookie",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "15 Minuten",
+                            "description": "Testen Sie, ob Ihr Browser die Installation von Cookies zulässt. Enthält keine Identifikatoren."
+                        },
+                        "en": {
+                            "duration": "15 Minuten",
+                            "description": "Tests whether your browser allows cookies to be set. Contains no identifiers."
+                        },
+                        "fr": {
+                            "duration": "15 Minuten",
+                            "description": "Vérifie si votre navigateur autorise l'installation de cookies. Ne contient aucun identifiant."
+                        }
+                    }
+                },
+                {
+                    "name": "IDE",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Enthält eine zufällig generierte Benutzer-ID. Mit dieser ID kann Google Nutzer auf verschiedenen Websites identifizieren und ihnen personalisierte Werbung anzeigen."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Contains a randomly generated user ID. Google can use this ID to identify users across different websites and show them personalised advertising."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Contient un identifiant utilisateur généré aléatoirement. Grâce à cet identifiant, Google peut identifier les utilisateurs sur différents sites web et leur afficher des publicités personnalisées."
+                        }
+                    }
+                },
+                {
+                    "name": "_gcl_aw",
+                    "position": 2,
+                    "translations": {
+                        "de": {
+                            "duration": "90 Tage",
+                            "description": "Dieses Cookie wird gesetzt, wenn ein Nutzer auf eine Google-Anzeige klickt, um eine Website zu besuchen. Sie enthält Informationen über die angeklickte Anzeige, sodass Erfolge wie eine Bestellung oder eine Kontaktanfrage der Anzeige zugeordnet werden können."
+                        },
+                        "en": {
+                            "duration": "90 Tage",
+                            "description": "This cookie is set when a user clicks on a Google ad to visit a website. It contains information about the clicked ad so that successes such as an order or a contact request can be attributed to the ad."
+                        },
+                        "fr": {
+                            "duration": "90 Tage",
+                            "description": "Ce cookie est défini lorsqu'un utilisateur clique sur une annonce Google pour visiter un site web. Il contient des informations sur l'annonce cliquée, afin que des résultats tels qu'une commande ou une demande de contact puissent être attribués à l'annonce."
+                        }
+                    }
+                },
+                {
+                    "name": "_gcl_dc_",
+                    "position": 3,
+                    "translations": {
+                        "de": {
+                            "duration": "90 Tage",
+                            "description": "Dieses Cookie wird gesetzt, wenn ein Nutzer auf eine Google-Anzeige klickt, um eine Website zu besuchen. Sie enthält Informationen über die angeklickte Anzeige, sodass Erfolge wie eine Bestellung oder eine Kontaktanfrage der Anzeige zugeordnet werden können."
+                        },
+                        "en": {
+                            "duration": "90 Tage",
+                            "description": "This cookie is set when a user clicks on a Google ad to visit a website. It contains information about the clicked ad so that successes such as an order or a contact request can be attributed to the ad."
+                        },
+                        "fr": {
+                            "duration": "90 Tage",
+                            "description": "Ce cookie est défini lorsqu'un utilisateur clique sur une annonce Google pour visiter un site web. Il contient des informations sur l'annonce cliquée, afin que des résultats tels qu'une commande ou une demande de contact puissent être attribués à l'annonce."
+                        }
+                    }
+                },
+                {
+                    "name": "_gcl_ls",
+                    "position": 4,
+                    "translations": {
+                        "de": {
+                            "duration": "Persistent",
+                            "description": "Wird zum Messen der Anzeigenleistung und zur Optimierung der Werbung verwendet."
+                        },
+                        "en": {
+                            "duration": "Persistent",
+                            "description": "Used to measure ad performance and optimise advertising."
+                        },
+                        "fr": {
+                            "duration": "Persistent",
+                            "description": "Utilisé pour mesurer la performance des annonces et optimiser la publicité."
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "googletagmanager",
+            "category": "analytics",
+            "active": true,
+            "position": 7,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "Google Tag Manager",
+                    "description": "Es ist ein Tag-Management-System. Mittels Google Tag Manager können Tags zentral über die Benutzeroberfläche eingebunden werden. Tags sind kleine Codeteile, die Aktivitäten verfolgen können. Scriptcode für andere Tools wird über den Google Tag Manager eingebunden. Der Tag Manager kann steuern, wann bestimmte Tags aktiviert werden.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": "Aggregierte Daten über die Tag-Auslösung; Aggregierte Daten zum Auslösen von Tags; Keine Daten gesammelt",
+                    "purpose": "Tag-Verwaltung; Funktionalität; Generieren von Leads; Verwaltung von Website-Tags; Verwalten von Website-Tags; Netz Analyse; Tags und Skripte auf dieser Webseite verwalten; Gewährleistung einer komfortablen Nutzung unserer Website"
+                },
+                "en": {
+                    "title": "Google Tag Manager",
+                    "description": "It is a tag management system. Using Google Tag Manager, tags can be integrated centrally via the user interface. Tags are small pieces of code that can track activities. Script code for other tools is integrated via Google Tag Manager. The Tag Manager can control when certain tags are activated.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Google Tag Manager",
+                    "description": "Il s'agit d'un système de gestion de balises. Grâce à Google Tag Manager, les balises peuvent être intégrées de manière centralisée via l'interface utilisateur. Les balises sont de petits morceaux de code qui peuvent suivre des activités. Le code de script d'autres outils est intégré via Google Tag Manager. Le Tag Manager peut contrôler quand certaines balises sont activées.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://business.safety.google/privacy/",
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "cookiePreferences",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "2 Jahre",
+                            "description": "Cookie-Einstellungen für registrierte Benutzer"
+                        },
+                        "en": {
+                            "duration": "2 Jahre",
+                            "description": "Cookie settings for registered users"
+                        },
+                        "fr": {
+                            "duration": "2 Jahre",
+                            "description": "Paramètres des cookies pour les utilisateurs enregistrés"
+                        }
+                    }
+                },
+                {
+                    "name": "mat_ep",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "n.a.",
+                            "description": "Sammelt seitenübergreifende Besucherdaten – diese Daten werden verwendet, um die Werberelevanz zu erhöhen."
+                        },
+                        "en": {
+                            "duration": "n.a.",
+                            "description": "Collects cross-site visitor data – this data is used to increase advertising relevance."
+                        },
+                        "fr": {
+                            "duration": "n.a.",
+                            "description": "Collecte des données de visiteurs inter-sites – ces données sont utilisées pour augmenter la pertinence publicitaire."
+                        }
+                    }
+                },
+                {
+                    "name": "_dc_gtm_UA-.*",
+                    "position": 2,
+                    "translations": {
+                        "de": {
+                            "duration": "n.a.",
+                            "description": "Wird von Google Tag Manager verwendet, um das Laden von Google Analytics-Skriptcode zu steuern."
+                        },
+                        "en": {
+                            "duration": "n.a.",
+                            "description": "Used by Google Tag Manager to control the loading of Google Analytics script code."
+                        },
+                        "fr": {
+                            "duration": "n.a.",
+                            "description": "Utilisé par Google Tag Manager pour contrôler le chargement du code de script Google Analytics."
+                        }
+                    }
+                },
+                {
+                    "name": "_gcl_au",
+                    "position": 3,
+                    "translations": {
+                        "de": {
+                            "duration": "4 Monate",
+                            "description": "Google Tag Manager verwendet Cookies, um Conversions zu verfolgen und zu speichern."
+                        },
+                        "en": {
+                            "duration": "4 Monate",
+                            "description": "Google Tag Manager uses cookies to track and store conversions."
+                        },
+                        "fr": {
+                            "duration": "4 Monate",
+                            "description": "Google Tag Manager utilise des cookies pour suivre et enregistrer les conversions."
+                        }
+                    }
+                },
+                {
+                    "name": "IDE",
+                    "position": 4,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Es wird verwendet, um Benutzer über verschiedene Seiten der Website zu verfolgen."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Used to track users across different pages of the website."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Utilisé pour suivre les utilisateurs sur les différentes pages du site web."
+                        }
+                    }
+                },
+                {
+                    "name": "NID",
+                    "position": 5,
+                    "translations": {
+                        "de": {
+                            "duration": "182 Tage",
+                            "description": "Wird von Google verwendet, um Anzeigen an Ihre Google-Suchanfragen anzupassen."
+                        },
+                        "en": {
+                            "duration": "182 Tage",
+                            "description": "Used by Google to tailor ads to your Google searches."
+                        },
+                        "fr": {
+                            "duration": "182 Tage",
+                            "description": "Utilisé par Google pour adapter les annonces à vos recherches Google."
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "matomoselfhosted",
+            "category": "analytics",
+            "active": true,
+            "position": 13,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "Matomo (self-hosted)",
+                    "description": "Es ist eine selbst gehostete Webanalyseplattform.",
+                    "provider": "Webseiten Betreiber",
+                    "legalBasis": "consent",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": "IP-Adresse; Nutzungsdaten; Gerätebetriebssystem; Referrer URL; Browser-Typ; Geografischer Standort; Browser-Sprache; Bildschirmauflösung; Gerätetyp; Anzahl der Besuche; Besuchte Unterseiten",
+                    "purpose": "Analyse; Optimierung; Verbesserung des Dienstes; Personalisierung; Tag-Verwaltung; Cloud Computing; Bot-Schutz; Website-Sicherheit; Conversion Tracking; Online Audio-Verteilung; Aktivieren von Downloads; Webhosting; Web-Analytik; Bereitstellen eines Marktes für gekennzeichnete Daten"
+                },
+                "en": {
+                    "title": "Matomo (self-hosted)",
+                    "description": "It is a self-hosted web analytics platform.",
+                    "provider": "Webseiten Betreiber",
+                    "legalBasis": "consent",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Matomo (auto-hébergé)",
+                    "description": "Il s'agit d'une plateforme d'analyse web auto-hébergée.",
+                    "provider": "Webseiten Betreiber",
+                    "legalBasis": "consent",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "_pk_id*",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Sammeln Sie Statistiken über Benutzerbesuche auf der Website, wie z. B. Anzahl der Besuche, durchschnittlich auf der Website verbrachte Zeit und aufgerufene Seiten."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Collects statistics about user visits to the website, such as the number of visits, average time spent on the site and pages viewed."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Collecte des statistiques sur les visites des utilisateurs sur le site web, telles que le nombre de visites, le temps moyen passé sur le site et les pages consultées."
+                        }
+                    }
+                },
+                {
+                    "name": "_pk_ses*",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "24 Stunden",
+                            "description": "Wird verwendet, um die Seitenaufrufe eines Besuchers während einer Sitzung zu verfolgen."
+                        },
+                        "en": {
+                            "duration": "24 Stunden",
+                            "description": "Used to track a visitor's page views during a session."
+                        },
+                        "fr": {
+                            "duration": "24 Stunden",
+                            "description": "Utilisé pour suivre les pages vues par un visiteur au cours d'une session."
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "metapixel",
+            "category": "marketing",
+            "active": true,
+            "position": 13,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "Meta Pixel",
+                    "description": "Dies ist eine Tracking-Technologie, die von Facebook bereitgestellt und auch von anderen Facebook-Diensten verwendet wird. Es wird verwendet, um die Interaktionen der Besucher mit der Website („Ereignisse“) zu verfolgen, nachdem sie auf Werbeanzeigen geklickt haben, die auf Facebook oder anderen von Meta angebotenen Diensten („Conversions“) angeboten werden.",
+                    "provider": "Meta Platforms Ireland Ltd.",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://www.facebook.com/privacy/explanation",
+                    "collectedData": "Browser-Informationen; Standort-Informationen; IP-Adresse; Nutzungsdaten; Gerätebetriebssystem; Geräteinformationen; Referrer URL; Browser-Typ; User Agent; Geografischer Standort; Facebook-Nutzer-ID; HTTP-Header; Besuchte Seiten; Interaktionen mit Werbung, Diensten und Produkten; Nutzerverhalten; Angesehene Werbeanzeigen; Angesehener Inhalt; Angeklickte Elemente; Marketinginformationen; Pixel-ID; Pixelspezifische Daten; Facebook-Cookie-Informationen; Nutzungs-/Klickverhalten; Geräte-ID; Nicht vertrauliche benutzerdefinierte Daten; Erfolg von Marketingkampagnen; Konversionsziele; Besucher-ID",
+                    "purpose": "Werbung; Analyse; Bereitstellung von Schriftarten; Verbesserung des Dienstes; Marketing; Personalisierung; Tag-Verwaltung; Bezahlung; Cloud Computing; Bot-Schutz; Funktionalität; Retargeting; Website-Sicherheit; Conversion Tracking; Empfehlungen; Käuferschutz; Feedback; Tracking; Geolokalisierung; Tracking akzeptieren; Kundenverhaltensanalyse; Analytik; Verfolgen; Suchergebnissen; Erfolgsmessung; Zugriffsmessung; Reichweitenmessung; Tags und Skripte auf dieser Webseite verwalten; Forschung; Standort-Identifikation; Lead-Generierung; Verwaltung von Kundenbewertungen; Website-Überwachung; Bereitstellung von Online-Chats; Tracking-ID; Zahlungen erleichtern; Service verbessern; Bereitstellen eines Marktes für gekennzeichnete Daten; Trendanalysen; Werbung anzeigen; Verarbeitung von Bewerbungen; Bereitstellung von Software-Lösungen; Digitale Werbung; Produktneuheiten; Unternehmens Nachrichten; Sponsoring-Nachrichten; Website design; Erstellung zielgruppenspezifischer Werbegrafiken;"
+                },
+                "en": {
+                    "title": "Meta Pixel",
+                    "description": "This is a tracking technology provided by Facebook and also used by other Facebook services. It is used to track visitors' interactions with the website (\"events\") after they have clicked on advertisements offered on Facebook or other services provided by Meta (\"conversions\").",
+                    "provider": "Meta Platforms Ireland Ltd.",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://www.facebook.com/privacy/explanation",
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Meta Pixel",
+                    "description": "Il s'agit d'une technologie de suivi fournie par Facebook et également utilisée par d'autres services Facebook. Elle est utilisée pour suivre les interactions des visiteurs avec le site web (« événements ») après qu'ils ont cliqué sur des publicités proposées sur Facebook ou d'autres services proposés par Meta (« conversions »).",
+                    "provider": "Meta Platforms Ireland Ltd.",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://www.facebook.com/privacy/explanation",
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "_fbp",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "3 Monate",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "3 Monate",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "3 Monate",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "act",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "c_user",
+                    "position": 2,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "datr",
+                    "position": 3,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "fr",
+                    "position": 4,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "m_pixel_ration",
+                    "position": 5,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "pl",
+                    "position": 6,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "presence",
+                    "position": 7,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "sb",
+                    "position": 8,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "spin",
+                    "position": 9,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "wd",
+                    "position": 10,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "xs",
+                    "position": 11,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "AA003",
+                    "position": 12,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                },
+                {
+                    "name": "ATN",
+                    "position": 13,
+                    "translations": {
+                        "de": {
+                            "duration": "2 Jahre",
+                            "description": "Meta-Cookies, die für Website-Analysen, Ad-Targeting und Messung verwendet werden."
+                        },
+                        "en": {
+                            "duration": "2 Jahre",
+                            "description": "Meta cookies used for website analytics, ad targeting and measurement."
+                        },
+                        "fr": {
+                            "duration": "2 Jahre",
+                            "description": "Cookies Meta utilisés pour l'analyse du site web, le ciblage publicitaire et la mesure."
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "pinterest",
+            "category": "marketing",
+            "active": true,
+            "position": 16,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "Pinterest",
+                    "description": "_pinterest_ct_rt wird erstellt, wenn ein Benutzer die Website eines Werbetreibenden mit installiertem Pinterest-Tag besucht. Dieses Cookie ist das einzige bedingte Cookie. Um „ct.pinterest.com“ anzuweisen, das „_pinterest_ct_rt“-Cookie zu generieren, muss das „_pinterest_sess“-Cookie vorhanden sein.",
+                    "provider": "Pinterest Inc.",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://policy.pinterest.com/en/privacy-policy",
+                    "collectedData": "Browser-Informationen; Klickpfad; Cookie-Informationen; Datum und Uhrzeit des Besuchs; IP-Adresse; Nutzungsdaten; Geräteinformationen; Suchbegriffe; Geografischer Standort; Besuchte Websites",
+                    "purpose": "Werbung; Analyse; Optimierung; Inhalte ausliefern; Verbesserung des Dienstes; Marketing; Personalisierung; Bezahlung; Retargeting; Social Media; Website-Sicherheit; Konvertierungs-Tracking"
+                },
+                "en": {
+                    "title": "Pinterest",
+                    "description": "_pinterest_ct_rt is created when a user visits an advertiser's website with the Pinterest tag installed. This cookie is the only conditional cookie. To instruct \"ct.pinterest.com\" to generate the \"_pinterest_ct_rt\" cookie, the \"_pinterest_sess\" cookie must be present.",
+                    "provider": "Pinterest Inc.",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://policy.pinterest.com/en/privacy-policy",
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Pinterest",
+                    "description": "_pinterest_ct_rt est créé lorsqu'un utilisateur visite le site d'un annonceur sur lequel le tag Pinterest est installé. Ce cookie est le seul cookie conditionnel. Pour demander à « ct.pinterest.com » de générer le cookie « _pinterest_ct_rt », le cookie « _pinterest_sess » doit être présent.",
+                    "provider": "Pinterest Inc.",
+                    "legalBasis": "consent",
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://policy.pinterest.com/en/privacy-policy",
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "_pinterest_cm",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "347 Tage",
+                            "description": "Pinterest-Cookies ermöglichen es Ihnen, unsere Seiten über Pinterest zu teilen, indem Sie die Schaltfläche „Teilen“ verwenden"
+                        },
+                        "en": {
+                            "duration": "347 Tage",
+                            "description": "Pinterest cookies allow you to share our pages via Pinterest using the \"Share\" button"
+                        },
+                        "fr": {
+                            "duration": "347 Tage",
+                            "description": "Les cookies Pinterest vous permettent de partager nos pages via Pinterest à l'aide du bouton « Partager »"
+                        }
+                    }
+                },
+                {
+                    "name": "_pinterest_sess",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "Sitzung",
+                            "description": "ist ein Pinterest-Login-Cookie. Es enthält Benutzer-ID, Authentifizierungstoken und Zeitstempel. Wenn sich der Benutzer abmeldet, wird das Authentifizierungstoken entfernt, aber das Cookie ist immer noch vorhanden. Wir verwenden ausgeloggte Benutzer-IDs, um die Benutzerfreundlichkeit und Messbarkeit zu optimieren."
+                        },
+                        "en": {
+                            "duration": "Sitzung",
+                            "description": "is a Pinterest login cookie. It contains user ID, authentication token and timestamp. When the user logs out, the authentication token is removed, but the cookie still remains. We use logged-out user IDs to optimise usability and measurability."
+                        },
+                        "fr": {
+                            "duration": "Sitzung",
+                            "description": "est un cookie de connexion Pinterest. Il contient l'identifiant utilisateur, le jeton d'authentification et l'horodatage. Lorsque l'utilisateur se déconnecte, le jeton d'authentification est supprimé, mais le cookie reste présent. Nous utilisons les identifiants d'utilisateurs déconnectés pour optimiser la convivialité et la mesurabilité."
+                        }
+                    }
+                },
+                {
+                    "name": "_pin_unauth",
+                    "position": 2,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Registriert eine eindeutige Kennung, die den Benutzer für gezielte Werbung identifiziert."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "Registers a unique identifier that identifies the user, for targeted advertising."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Enregistre un identifiant unique qui identifie l'utilisateur, à des fins de publicité ciblée."
+                        }
+                    }
+                },
+                {
+                    "name": "_pinterest_ct_ua",
+                    "position": 3,
+                    "translations": {
+                        "de": {
+                            "duration": "Sitzung",
+                            "description": "Dieses Cookie ist ein Drittanbieter-Cookie, das zum Sammeln von Benutzeraktionen verwendet wird, die Pinterest nicht erkennt."
+                        },
+                        "en": {
+                            "duration": "Sitzung",
+                            "description": "This is a third-party cookie used to collect user actions that Pinterest does not recognise."
+                        },
+                        "fr": {
+                            "duration": "Sitzung",
+                            "description": "Ce cookie est un cookie tiers utilisé pour collecter les actions des utilisateurs que Pinterest ne reconnaît pas."
+                        }
+                    }
+                },
+                {
+                    "name": "sessionFunnelEventLogged",
+                    "position": 4,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Tag",
+                            "description": "Generisches Technologie-Cookie, das verwendet wird, um Benutzersitzungskennungen in Webanwendungen zu speichern"
+                        },
+                        "en": {
+                            "duration": "1 Tag",
+                            "description": "Generic technology cookie used to store user session identifiers in web applications"
+                        },
+                        "fr": {
+                            "duration": "1 Tag",
+                            "description": "Cookie technique générique utilisé pour stocker les identifiants de session des utilisateurs dans les applications web"
+                        }
+                    }
+                },
+                {
+                    "name": "_routing_id",
+                    "position": 5,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": "Ermöglicht Benutzern, Bilder über die Pinterest / Pin It-Schaltfläche zu teilen. Pinterest kann statistische Informationen über die Nutzung seiner Dienste sammeln."
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": "Allows users to share images via the Pinterest / Pin It button. Pinterest may collect statistical information about the use of its services."
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": "Permet aux utilisateurs de partager des images via le bouton Pinterest / Pin It. Pinterest peut collecter des informations statistiques sur l'utilisation de ses services."
+                        }
+                    }
+                },
+                {
+                    "name": "_derived_epik",
+                    "position": 6,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": "_derived_epik wird von Pinterest-Tags veröffentlicht, wenn eine Übereinstimmung erkannt wird, ohne dass ein Cookie vorhanden ist, z. B. Übereinstimmungen verbessern."
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": "_derived_epik is published by Pinterest tags when a match is detected without a cookie being present, e.g. to improve matching."
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": "_derived_epik est publié par les tags Pinterest lorsqu'une correspondance est détectée sans qu'un cookie soit présent, par ex. pour améliorer les correspondances."
+                        }
+                    }
+                },
+                {
+                    "name": "_epik",
+                    "position": 7,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": "_epik wird von einem JavaScript-Tag basierend auf Informationen platziert, die von Pinterest mit Anzeigenverkehr gesendet werden, um Benutzer zu identifizieren."
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": "_epik is placed by a JavaScript tag based on information sent by Pinterest with ad traffic to identify users."
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": "_epik est placé par un tag JavaScript sur la base d'informations envoyées par Pinterest avec le trafic publicitaire afin d'identifier les utilisateurs."
+                        }
+                    }
+                },
+                {
+                    "name": "_pinterest_ct_rt",
+                    "position": 8,
+                    "translations": {
+                        "de": {
+                            "duration": "n.a.",
+                            "description": "_pinterest_ct_rt wird erstellt, wenn ein Benutzer die Website eines Werbetreibenden mit installiertem Pinterest-Tag besucht. Dieses Cookie ist das einzige bedingte Cookie. Um „ct.pinterest.com“ anzuweisen, das „_pinterest_ct_rt“-Cookie zu generieren, muss das „_pinterest_sess“-Cookie vorhanden sein."
+                        },
+                        "en": {
+                            "duration": "n.a.",
+                            "description": "_pinterest_ct_rt is created when a user visits an advertiser's website with the Pinterest tag installed. This cookie is the only conditional cookie. To instruct \"ct.pinterest.com\" to generate the \"_pinterest_ct_rt\" cookie, the \"_pinterest_sess\" cookie must be present."
+                        },
+                        "fr": {
+                            "duration": "n.a.",
+                            "description": "_pinterest_ct_rt est créé lorsqu'un utilisateur visite le site d'un annonceur sur lequel le tag Pinterest est installé. Ce cookie est le seul cookie conditionnel. Pour demander à « ct.pinterest.com » de générer le cookie « _pinterest_ct_rt », le cookie « _pinterest_sess » doit être présent."
+                        }
+                    }
+                },
+                {
+                    "name": "_pinterest_ct",
+                    "position": 9,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": "Sie enthalten die Benutzer-ID und den Zeitstempel der Cookie-Erstellung."
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": "They contain the user ID and the timestamp of the cookie's creation."
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": "Ils contiennent l'identifiant de l'utilisateur et l'horodatage de la création du cookie."
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "vimeo-video",
+            "category": "comfort",
+            "active": true,
+            "position": 22,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "Vimeo-Video",
+                    "description": null,
+                    "provider": null,
+                    "legalBasis": null,
+                    "processingLocation": null,
+                    "privacyPolicyUrl": null,
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "en": {
+                    "title": "Vimeo Video",
+                    "description": null,
+                    "provider": null,
+                    "legalBasis": null,
+                    "processingLocation": null,
+                    "privacyPolicyUrl": null,
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Vidéo Vimeo",
+                    "description": null,
+                    "provider": null,
+                    "legalBasis": null,
+                    "processingLocation": null,
+                    "privacyPolicyUrl": null,
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "vuid",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "2 Jahre",
+                            "description": "Speichert eine Besucherkennung des Vimeo-Players für Nutzungsstatistiken."
+                        },
+                        "en": {
+                            "duration": "2 years",
+                            "description": "Stores a visitor ID of the Vimeo player for usage statistics."
+                        },
+                        "fr": {
+                            "duration": "2 ans",
+                            "description": "Enregistre un identifiant de visiteur du lecteur Vimeo pour les statistiques d’utilisation."
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "technicalName": "youtube-video",
+            "category": "comfort",
+            "active": true,
+            "position": 25,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "YouTube-Video",
+                    "description": "Dieses Cookie speichert Ihre Präferenzen und andere Informationen, einschließlich Ihrer bevorzugten Sprache, der Anzahl der Suchergebnisse, die Sie auf der Seite anzeigen möchten, und ob Sie den SafeSearch-Filter von Google aktivieren möchten.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": null,
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://policies.google.com/privacy?hl=en",
+                    "collectedData": "IP-Adresse; Geräteinformationen; Referrer URL; Angesehene Videos",
+                    "purpose": "Videos anzeigen; Verbesserung des Dienstes; Bezahlung; Cloud Computing; Sitzungsverwaltung; Bereitstellen eines Marktes für gekennzeichnete Daten"
+                },
+                "en": {
+                    "title": "YouTube Video",
+                    "description": "This cookie stores your preferences and other information, including your preferred language, the number of search results you want to display on the page, and whether you want to enable Google's SafeSearch filter.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": null,
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://policies.google.com/privacy?hl=en",
+                    "collectedData": null,
+                    "purpose": null
+                },
+                "fr": {
+                    "title": "Vidéo YouTube",
+                    "description": "Ce cookie enregistre vos préférences et d'autres informations, notamment votre langue préférée, le nombre de résultats de recherche que vous souhaitez afficher sur la page et si vous souhaitez activer le filtre SafeSearch de Google.",
+                    "provider": "Google Ireland Limited",
+                    "legalBasis": null,
+                    "processingLocation": "eu",
+                    "privacyPolicyUrl": "https://policies.google.com/privacy?hl=en",
+                    "collectedData": null,
+                    "purpose": null
+                }
+            },
+            "items": [
+                {
+                    "name": "PREF",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "8 Monate",
+                            "description": "Dieses Cookie speichert Ihre Präferenzen und andere Informationen, insbesondere die bevorzugte Sprache, die Anzahl der Suchergebnisse, die auf Ihrer Seite angezeigt werden sollen, und die Angabe, ob Sie den SafeSearch-Filter von Google aktiviert haben möchten oder nicht."
+                        },
+                        "en": {
+                            "duration": "8 Monate",
+                            "description": "This cookie stores your preferences and other information, in particular your preferred language, the number of search results to display on your page, and whether or not you want Google's SafeSearch filter enabled."
+                        },
+                        "fr": {
+                            "duration": "8 Monate",
+                            "description": "Ce cookie enregistre vos préférences et d'autres informations, en particulier votre langue préférée, le nombre de résultats de recherche à afficher sur votre page et si vous souhaitez ou non activer le filtre SafeSearch de Google."
+                        }
+                    }
+                },
+                {
+                    "name": "VISITOR_INFO1_LIVE",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "6 Monate",
+                            "description": "Dieses Cookie wird von Youtube gesetzt, um die Benutzereinstellungen für in Websites eingebettete Youtube-Videos zu verfolgen. Es kann auch bestimmen, ob der Website-Besucher die neue oder alte Version der Youtube-Oberfläche verwendet."
+                        },
+                        "en": {
+                            "duration": "6 Monate",
+                            "description": "This cookie is set by YouTube to track user preferences for YouTube videos embedded in websites. It can also determine whether the website visitor is using the new or old version of the YouTube interface."
+                        },
+                        "fr": {
+                            "duration": "6 Monate",
+                            "description": "Ce cookie est défini par YouTube pour suivre les préférences des utilisateurs concernant les vidéos YouTube intégrées aux sites web. Il peut également déterminer si le visiteur utilise la nouvelle ou l'ancienne version de l'interface YouTube."
+                        }
+                    }
+                },
+                {
+                    "name": "use_hitbox",
+                    "position": 2,
+                    "translations": {
+                        "de": {
+                            "duration": "Sofort",
+                            "description": "Dieses cookie erhöht den „Views“-Zähler des YouTube-Videos."
+                        },
+                        "en": {
+                            "duration": "Sofort",
+                            "description": "This cookie increases the \"views\" counter of the YouTube video."
+                        },
+                        "fr": {
+                            "duration": "Sofort",
+                            "description": "Ce cookie incrémente le compteur de « vues » de la vidéo YouTube."
+                        }
+                    }
+                },
+                {
+                    "name": "YSC",
+                    "position": 3,
+                    "translations": {
+                        "de": {
+                            "duration": "Sitzung",
+                            "description": "Registriert eine eindeutige ID, um Statistiken darüber zu führen, welche Videos von YouTube der Nutzer gesehen hat."
+                        },
+                        "en": {
+                            "duration": "Sitzung",
+                            "description": "Registers a unique ID to keep statistics on which YouTube videos the user has watched."
+                        },
+                        "fr": {
+                            "duration": "Sitzung",
+                            "description": "Enregistre un identifiant unique afin de tenir des statistiques sur les vidéos YouTube que l'utilisateur a regardées."
+                        }
+                    }
+                },
+                {
+                    "name": "VISITOR_PRIVACY_METADATA",
+                    "position": 4,
+                    "translations": {
+                        "de": {
+                            "duration": "180 Tage",
+                            "description": "Speichert Sitzungsdaten"
+                        },
+                        "en": {
+                            "duration": "180 Tage",
+                            "description": "Stores session data"
+                        },
+                        "fr": {
+                            "duration": "180 Tage",
+                            "description": "Enregistre les données de session"
+                        }
+                    }
+                },
+                {
+                    "name": "__Secure-ROLLOUT_TOKEN",
+                    "position": 5,
+                    "translations": {
+                        "de": {
+                            "duration": "180 Tage",
+                            "description": "Registriert eine eindeutige ID, um Statistiken darüber zu führen, welche Videos von YouTube der Nutzer gesehen hat."
+                        },
+                        "en": {
+                            "duration": "180 Tage",
+                            "description": "Registers a unique ID to keep statistics on which YouTube videos the user has watched."
+                        },
+                        "fr": {
+                            "duration": "180 Tage",
+                            "description": "Enregistre un identifiant unique afin de tenir des statistiques sur les vidéos YouTube que l'utilisateur a regardées."
+                        }
+                    }
+                },
+                {
+                    "name": "LAST_RESULT_ENTRY_KEY",
+                    "position": 6,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": "Wird verwendet, um die Interaktion der Nutzer mit eingebetteten Inhalten zu verfolgen."
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": "Used to track users' interaction with embedded content."
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": "Utilisé pour suivre l'interaction des utilisateurs avec le contenu intégré."
+                        }
+                    }
+                },
+                {
+                    "name": "nextId",
+                    "position": 7,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": "Wird verwendet, um die Interaktion der Nutzer mit eingebetteten Inhalten zu verfolgen."
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": "Used to track users' interaction with embedded content."
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": "Utilisé pour suivre l'interaction des utilisateurs avec le contenu intégré."
+                        }
+                    }
+                },
+                {
+                    "name": "requests",
+                    "position": 8,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": "Wird verwendet, um die Interaktion der Nutzer mit eingebetteten Inhalten zu verfolgen."
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": "Used to track users' interaction with embedded content."
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": "Utilisé pour suivre l'interaction des utilisateurs avec le contenu intégré."
+                        }
+                    }
+                },
+                {
+                    "name": "TESTCOOKIESENABLED",
+                    "position": 9,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Tag",
+                            "description": "Wird verwendet, um die Interaktion der Nutzer mit eingebetteten Inhalten zu verfolgen."
+                        },
+                        "en": {
+                            "duration": "1 Tag",
+                            "description": "Used to track users' interaction with embedded content."
+                        },
+                        "fr": {
+                            "duration": "1 Tag",
+                            "description": "Utilisé pour suivre l'interaction des utilisateurs avec le contenu intégré."
+                        }
+                    }
+                },
+                {
+                    "name": "remote_sid",
+                    "position": 10,
+                    "translations": {
+                        "de": {
+                            "duration": "Session",
+                            "description": "Notwendig für die Implementierung und Funktionalität von YouTube-Videoinhalten auf der Website."
+                        },
+                        "en": {
+                            "duration": "Session",
+                            "description": "Necessary for the implementation and functionality of YouTube video content on the website."
+                        },
+                        "fr": {
+                            "duration": "Session",
+                            "description": "Nécessaire à l'implémentation et au fonctionnement du contenu vidéo YouTube sur le site web."
+                        }
+                    }
+                },
+                {
+                    "name": "__sak",
+                    "position": 11,
+                    "translations": {
+                        "de": {
+                            "duration": "Unbekannt",
+                            "description": "Unbekannt"
+                        },
+                        "en": {
+                            "duration": "Unbekannt",
+                            "description": "Unknown"
+                        },
+                        "fr": {
+                            "duration": "Unbekannt",
+                            "description": "Inconnu"
+                        }
+                    }
+                },
+                {
+                    "name": "yt-player-bandaid-host",
+                    "position": 12,
+                    "translations": {
+                        "de": {
+                            "duration": "5 Tage",
+                            "description": "Hält Player-Einstellungs-/Fallback-Info für den eingebetteten YouTube-Player."
+                        },
+                        "en": {
+                            "duration": "5 Tage",
+                            "description": "Stores player settings / fallback information for the embedded YouTube player."
+                        },
+                        "fr": {
+                            "duration": "5 Tage",
+                            "description": "Conserve les paramètres du lecteur / les informations de repli pour le lecteur YouTube intégré."
+                        }
+                    }
+                },
+                {
+                    "name": "DEVICE_INFO",
+                    "position": 13,
+                    "translations": {
+                        "de": {
+                            "duration": "n.a.",
+                            "description": "YouTube-Cookie mit Geräte-/Player-Infos zur Wiedergabe/Optimierung."
+                        },
+                        "en": {
+                            "duration": "n.a.",
+                            "description": "YouTube cookie with device/player information for playback/optimisation."
+                        },
+                        "fr": {
+                            "duration": "n.a.",
+                            "description": "Cookie YouTube contenant des informations sur l'appareil/le lecteur pour la lecture/l'optimisation."
+                        }
+                    }
+                },
+                {
+                    "name": "_Secure-YEC",
+                    "position": 14,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Jahr",
+                            "description": "Dies wird verwendet, um die Videoplayer-Einstellungen des Benutzers bei eingebetteten YouTube-Videos zu speichern."
+                        },
+                        "en": {
+                            "duration": "1 Jahr",
+                            "description": "This is used to store the user's video player preferences for embedded YouTube videos."
+                        },
+                        "fr": {
+                            "duration": "1 Jahr",
+                            "description": "Utilisé pour enregistrer les préférences du lecteur vidéo de l'utilisateur pour les vidéos YouTube intégrées."
+                        }
+                    }
+                },
+                {
+                    "name": "__Secure-YNID",
+                    "position": 15,
+                    "translations": {
+                        "de": {
+                            "duration": "1 Tag",
+                            "description": "Verwaltung von Nutzer-Einstellungen und Steuerung individualisierter Werbung"
+                        },
+                        "en": {
+                            "duration": "1 Tag",
+                            "description": "Management of user settings and control of personalised advertising"
+                        },
+                        "fr": {
+                            "duration": "1 Tag",
+                            "description": "Gestion des paramètres utilisateur et contrôle de la publicité personnalisée"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
