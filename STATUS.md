@@ -5,13 +5,13 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #13 — Standard-Cookie-Datensatz übernehmen
-**Erledigt diese Sitzung:** Cookie-Datenmodell mit Löschsperre (#10), Admin-Modul mit
-Cookie-Liste und -Formular (#11), Webspace-Tab mit Einstellungen und Cookie-Auswahl (#12),
-alles im DDEV geprüft.
-**Nächster Schritt:** Branch `feature/default-cookies` von `main`; `default-cookies.json`,
-`DefaultCookieImporter`, `DefaultCookieBuilder` und `ImportDefaultCookiesCommand` aus
-`wsc_sulubundle_consentanalytics` übernehmen, Datensatz auf echte Domains prüfen.
+**Aktives Issue:** #14 — JSON-Import und -Export der Consent-Konfiguration
+**Erledigt diese Sitzung:** #10 bis #13 (Datenmodell, Admin-Modul, Webspace-Tab,
+Standard-Cookies), alles im DDEV geprüft. Im DDEV liegen die 10 Standard-Cookies.
+**Nächster Schritt:** Branch `feature/import-export` von `main`; `ConfigurationExporter`,
+`ConfigurationImporter`, `ConfigurationController`, `ImportExportView` und die beiden
+Befehle aus `wsc_sulubundle_consentanalytics` übernehmen, ohne DataLayer-/Event-Teile.
+Kategorien nur über den Key, Webspace-Einstellungen und -Zuordnung mit exportieren.
 **Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
@@ -20,7 +20,9 @@ alles im DDEV geprüft.
 - Die Migrationen im Quell-Bundle **nicht** kopieren: Sie bauen auf eigenen
   Kategorie-Tabellen auf. Der Fremdschlüssel der Cookies zeigt direkt auf `ca_categories`.
 - Neue Cookies erscheinen in **keinem** Webspace, bis sie im Webspace-Tab angehakt werden
-  (Default-Deny). Der Standard-Import (#13) muss das berücksichtigen.
+  (Default-Deny). Das gilt auch für die Standard-Cookies (#13).
+- `sulu:build` führt keine Migrationen aus (nur `schema:update`) — Daten, die von den
+  Migrations-Kategorien abhängen, dürfen den Build nicht abbrechen.
 - Sulu-Views mit `withToolbar(...)` exportieren einen Wrapper: Statische Eigenschaften, die
   `index.js` setzt, landen nicht auf der inneren Klasse — gemeinsame Werte über ein eigenes
   Modul (`Resources/js/adminConfig.js`) teilen.
