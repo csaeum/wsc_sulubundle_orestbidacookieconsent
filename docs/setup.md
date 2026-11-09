@@ -77,6 +77,26 @@ ddev exec bin/adminconsole sulu:build dev
 ddev exec bin/console doctrine:migrations:migrate   # nur nach Bestätigung
 ```
 
+## Admin-Einbindung (einmalig, #8)
+
+```js
+// assets/admin/app.js
+import 'sulu-wsc-orestbida-cookie-consent-bundle';
+```
+
+```json
+// assets/admin/package.json → "dependencies"
+"sulu-wsc-orestbida-cookie-consent-bundle": "file:../../vendor/wsc/sulu-orestbida-cookie-consent-bundle/src/Resources/js"
+```
+
+Danach `npm install && npm run build` in `assets/admin/`. Der Paketname muss mit `sulu-`
+beginnen und mit `-bundle` enden, sonst übersetzt die Sulu-Webpack-Konfiguration das
+Paket nicht.
+
+**Berechtigung:** Der Navigationspunkt „Cookie Consent" erscheint erst, wenn die Rolle
+des Benutzers den Security-Kontext `wsc.cookie_consent.cookies` hat
+(Sulu-Admin → Einstellungen → Benutzerrollen → Rolle → „Cookie Consent").
+
 ## Admin-Build nach Änderungen am Admin-JS
 
 npm **kopiert** `file:`-Abhängigkeiten (kein Symlink). Nach Änderungen unter
