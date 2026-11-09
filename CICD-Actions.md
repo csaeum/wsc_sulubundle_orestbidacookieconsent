@@ -106,9 +106,11 @@ gemeinsam nachziehen.
   abgedeckt.
 - CodeQL ist nur bei öffentlichen Repos kostenlos. Solange das Repo privat ist, wird der
   Job **übersprungen**, nicht rot.
-- Externe Actions nur mit fester Version oder Commit-SHA, nie `@main`/`@latest`.
-- **Dependabot** per `.github/dependabot.yml` für `composer`, `npm` (Admin-JS) und
-  `github-actions`. Die PR-Branches löscht der Push-Mirror wieder — die PRs sind nur
+- Externe Actions nur per Commit-SHA (Version als Kommentar), nie `@main`/`@latest` —
+  dieselben Stände wie in `analytics-walkeros`.
+- **Dependabot** per `.github/dependabot.yml` für `composer` und `github-actions`. Kein
+  `npm`-Eintrag: Das Admin-JS deklariert nur Peer-Abhängigkeiten, die das Sulu-Projekt
+  mitbringt. Die PR-Branches löscht der Push-Mirror wieder — die PRs sind nur
   Hinweise, Updates werden auf Forgejo umgesetzt. Verlässlicher Kanal sind die
   **Dependabot alerts** (einmalig von Christian in den GitHub-Repo-Settings aktivieren).
 
