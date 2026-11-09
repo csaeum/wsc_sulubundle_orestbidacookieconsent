@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Twig;
 
 use PHPUnit\Framework\TestCase;
+use Sulu\Component\Localization\Localization;
 use Sulu\Component\Webspace\Analyzer\RequestAnalyzerInterface;
 use Sulu\Component\Webspace\PortalInformation;
 use Symfony\Component\Asset\Packages;
@@ -22,6 +23,7 @@ use Symfony\Component\Asset\VersionStrategy\EmptyVersionStrategy;
 use Symfony\Component\Routing\Route;
 use Symfony\Component\Routing\RouteCollection;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use WSC\SuluOrestbidaCookieConsentBundle\Twig\CookieConsentExtension;
@@ -61,6 +63,22 @@ final class CookieConsentExtensionTest extends TestCase
         self::assertSame(['html'], $functions[0]->getSafe(new \Twig\Node\Node()));
     }
 
+    public function testConsentLinkUsesTheTranslatedDefaultLabel(): void
+    {
+        self::assertSame(
+            '<a href="#" class="wsc-consent-preferences-link" data-cc="show-preferencesModal">de:wsc.consent.preferencesButton.label</a>',
+            $this->createExtension('')->renderConsentLink(),
+        );
+    }
+
+    public function testConsentLinkEscapesLabelAndClass(): void
+    {
+        self::assertSame(
+            '<a href="#" class="footer&quot; onclick=&quot;x" data-cc="show-preferencesModal">&lt;b&gt;Cookies&lt;/b&gt;</a>',
+            $this->createExtension('')->renderConsentLink('<b>Cookies</b>', 'footer" onclick="x'),
+        );
+    }
+
     private function createExtension(string $prefix): CookieConsentExtension
     {
         $loader = new FilesystemLoader();
@@ -80,12 +98,19 @@ final class CookieConsentExtensionTest extends TestCase
         $portalInformation->method('getPrefix')->willReturn($prefix);
         $requestAnalyzer = $this->createStub(RequestAnalyzerInterface::class);
         $requestAnalyzer->method('getPortalInformation')->willReturn($portalInformation);
+        $requestAnalyzer->method('getCurrentLocalization')->willReturn(new Localization('de'));
+
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnCallback(
+            static fn (string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string => $locale . ':' . $id,
+        );
 
         return new CookieConsentExtension(
             new Environment($loader, ['strict_variables' => true]),
             $router,
             $requestAnalyzer,
             new Packages(new PathPackage('/', new EmptyVersionStrategy())),
+            $translator,
         );
     }
 }

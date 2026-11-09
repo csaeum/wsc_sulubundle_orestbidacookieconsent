@@ -16,6 +16,7 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Twig;
 use Sulu\Component\Webspace\Analyzer\RequestAnalyzerInterface;
 use Symfony\Component\Asset\Packages;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -30,6 +31,11 @@ final class CookieConsentExtension extends AbstractExtension
 
     public const THEME_ROUTE = 'wsc_sulu_orestbida_cookie_consent.website_theme';
 
+    /**
+     * Standardtext des Consent-Links (nur serverseitig genutzt, nicht Teil der Endpunkt-Texte).
+     */
+    public const LINK_LABEL_KEY = 'wsc.consent.preferencesButton.label';
+
     private const ASSET_DIR = 'bundles/wscsuluorestbidacookieconsent/cookieconsent/';
 
     public function __construct(
@@ -37,6 +43,7 @@ final class CookieConsentExtension extends AbstractExtension
         private readonly RouterInterface $router,
         private readonly RequestAnalyzerInterface $requestAnalyzer,
         private readonly Packages $packages,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -47,6 +54,7 @@ final class CookieConsentExtension extends AbstractExtension
     {
         return [
             new TwigFunction('wsc_cookie_consent', $this->renderCookieConsent(...), ['is_safe' => ['html']]),
+            new TwigFunction('wsc_cookie_consent_link', $this->renderConsentLink(...), ['is_safe' => ['html']]),
         ];
     }
 
@@ -62,6 +70,28 @@ final class CookieConsentExtension extends AbstractExtension
                 'bundleJs' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-cookie-consent.js'),
             ],
         ]);
+    }
+
+    /**
+     * Link für beliebige Stellen im Theme (typisch: Footer), der den Einstellungsdialog öffnet.
+     * Die Library bindet beim Start alle Elemente mit data-cc="show-preferencesModal" (inklusive
+     * preventDefault), das Script braucht dafür keinen eigenen Code. Ohne Label erscheint der
+     * übersetzte Standardtext.
+     */
+    public function renderConsentLink(?string $label = null, string $class = 'wsc-consent-preferences-link'): string
+    {
+        $label ??= $this->translator->trans(
+            self::LINK_LABEL_KEY,
+            [],
+            'messages',
+            $this->requestAnalyzer->getCurrentLocalization()?->getLocale(),
+        );
+
+        return \sprintf(
+            '<a href="#" class="%s" data-cc="show-preferencesModal">%s</a>',
+            \htmlspecialchars($class, \ENT_QUOTES),
+            \htmlspecialchars($label, \ENT_QUOTES),
+        );
     }
 
     /**

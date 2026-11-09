@@ -37,6 +37,28 @@ Consent" ein.
 - Es werden nur Farbwerte (Hex, `rgb()`/`rgba()`, `var(--…)`, `transparent`) und Pixelwerte
   ausgegeben, alles andere wird zu `initial` — keine CSS-Injection über die Einstellungen.
 
+## Einstellungen-Button und Consent-Link (#19)
+
+Besucher können ihre Entscheidung jederzeit ändern:
+
+- **Schwebender Button** (Webspace-Tab: ein/aus, Position, Icon `cookie`/`gear`/`shield`).
+  Das Script legt ihn vor dem Start der Library an; Farben kommen aus den CSS-Variablen von
+  Library und Theme, die Position aus einer Klasse (kein Inline-Style). Der Button trägt das
+  übersetzte `aria-label`.
+- **Twig-Funktion** für beliebige Stellen im Theme, typisch den Footer:
+
+```twig
+{{ wsc_cookie_consent_link() }}
+{{ wsc_cookie_consent_link('Cookies verwalten', 'footer__link') }}
+```
+
+  Ohne Label erscheint der übersetzte Standardtext (`wsc.consent.preferencesButton.label`),
+  Label und CSS-Klasse werden escaped. Die Library bindet beim Start alle Elemente mit
+  `data-cc="show-preferencesModal"`, der Link braucht also keinen eigenen Code. Ist der Banner
+  abgeschaltet oder blockiert, tut der Link nichts.
+- Änderungen im Webspace-Tab erscheinen wegen des Konfigurations-Caches (60 s) mit
+  Verzögerung — beim Testen den Cache mit `fetch(url, {cache: 'reload'})` umgehen.
+
 ## Banner-Texte (#18)
 
 Alle Texte sind Symfony-Übersetzungen unter `wsc.consent.*` (Domain `messages`, de/en/fr) in

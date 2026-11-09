@@ -134,6 +134,11 @@
             },
         };
 
+        if (config.settingsButtonEnabled) {
+            // Must exist before run(): the library binds [data-cc] elements only at startup
+            addSettingsButton(config.settingsButtonPosition, config.settingsButtonIcon, t['preferencesButton.ariaLabel']);
+        }
+
         var buttons = {flipButtons: !!config.flipButtons, equalWeightButtons: config.equalWeightButtons !== false};
 
         window.CookieConsent.run({
@@ -166,6 +171,27 @@
         top: 'top center',
         middle: 'middle center',
     };
+
+    // Icons of the floating settings button, keys from settings_button.icon
+    var BUTTON_ICONS = {cookie: '\uD83C\uDF6A', gear: '\u2699\uFE0E', shield: '\uD83D\uDEE1\uFE0E'};
+
+    function addSettingsButton(position, icon, ariaLabel) {
+        if (document.querySelector('.wsc-cc-settings-button')) {
+            return;
+        }
+
+        var button = document.createElement('button');
+        button.type = 'button';
+        // The position only ends up in a class name, never in markup
+        button.className = 'wsc-cc-settings-button wsc-cc-settings-button--'
+            + String(position || 'bottom_left').replace(/[^a-z_]/g, '').replace('_', '-');
+        button.setAttribute('data-cc', 'show-preferencesModal');
+        if (ariaLabel) {
+            button.setAttribute('aria-label', ariaLabel);
+        }
+        button.textContent = BUTTON_ICONS[icon] || BUTTON_ICONS.cookie;
+        document.body.appendChild(button);
+    }
 
     function legalFooter(urls, t) {
         var links = [];

@@ -71,3 +71,61 @@
     border-radius: 3px;
     padding: 2px 4px;
 }
+
+/*
+ * Floating settings button (outside of #cc-main). The colors come from the CSS variables of the
+ * library and the theme stylesheet on :root, the position from a modifier class: no inline style.
+ */
+.wsc-cc-settings-button {
+    align-items: center;
+    background: var(--cc-btn-primary-bg, #30363c);
+    border: 0;
+    border-radius: 50%;
+    bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    color: var(--cc-btn-primary-color, #fff);
+    cursor: pointer;
+    display: flex;
+    font-size: 24px;
+    height: 48px;
+    justify-content: center;
+    position: fixed;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 48px;
+    z-index: 2147483646;
+}
+
+.wsc-cc-settings-button:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    transform: scale(1.1);
+}
+
+.wsc-cc-settings-button:focus-visible,
+.wsc-consent-preferences-link:focus-visible {
+    outline: 3px solid var(--cc-btn-primary-bg, #30363c);
+    outline-offset: 3px;
+}
+
+.wsc-cc-settings-button--bottom-left {
+    left: 20px;
+}
+
+.wsc-cc-settings-button--bottom-right {
+    right: 20px;
+}
+
+.wsc-cc-settings-button--top-left {
+    bottom: auto;
+    left: 20px;
+    top: 20px;
+}
+
+.wsc-cc-settings-button--top-right {
+    bottom: auto;
+    right: 20px;
+    top: 20px;
+}
+
+.wsc-consent-preferences-link {
+    cursor: pointer;
+}

@@ -17,6 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\Loader\YamlFileLoader;
 use WSC\SuluOrestbidaCookieConsentBundle\Frontend\ConsentConfigBuilder;
+use WSC\SuluOrestbidaCookieConsentBundle\Twig\CookieConsentExtension;
 
 /**
  * Jeder Banner-Text, den der Endpunkt ausliefert, ist in jeder Sprache übersetzt — und die
@@ -41,6 +42,8 @@ final class BannerTranslationsTest extends TestCase
     {
         $messages = $this->load($locale);
         $expected = \array_map(static fn (string $key): string => 'wsc.consent.' . $key, ConsentConfigBuilder::TRANSLATION_KEYS);
+        // Used on the server only (Twig link), not part of the endpoint texts
+        $expected[] = CookieConsentExtension::LINK_LABEL_KEY;
 
         $keys = \array_keys($messages);
         \sort($keys);

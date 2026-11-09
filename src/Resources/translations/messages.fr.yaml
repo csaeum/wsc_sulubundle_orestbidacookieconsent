@@ -33,6 +33,7 @@ wsc:
             imprint: "Mentions légales"
         preferencesButton:
             ariaLabel: "Paramètres des cookies"
+            label: "Paramètres des cookies"
         service:
             provider: "Fournisseur"
             dataCollected: "Données collectées"
