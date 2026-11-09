@@ -5,14 +5,15 @@
 
 ## Aktueller Stand — 2026-11-09
 
-**Aktives Issue:** #15 — CookieConsent v3 CSP-konform einbinden (Beginn Phase 3)
-**Erledigt diese Sitzung:** Phase 2 vollständig (#9 bis #14: Kategorien, Datenmodell,
-Admin-Modul, Webspace-Tab, Standard-Cookies, Import/Export), alles im DDEV geprüft. Im DDEV
-liegen die 10 Standard-Cookies, noch keinem Webspace zugeordnet.
-**Nächster Schritt:** Branch `feature/cookieconsent-frontend` von `main`; Library-Version
-unter `Resources/public/cookieconsent/` festlegen und dokumentieren, `wsc-cookie-consent.js`
-und `cookie-consent.html.twig` ohne Inline-Scripts aus `wsc_sulubundle_consentanalytics`
-übernehmen. Für den Banner-Test im DDEV vorher Cookies im Webspace-Tab anhaken.
+**Aktives Issue:** #15 — CookieConsent v3 CSP-konform einbinden
+**Erledigt diese Sitzung:** Phase 2 abgeschlossen (#9–#14); #17 Konfigurations-Endpunkt
+(vor #15 gezogen, weil der Banner ihn braucht). Im DDEV sind `cookieconsent`,
+`googleanalytics4` und `youtube-video` dem Webspace `website` zugeordnet.
+**Nächster Schritt:** Branch `feature/cookieconsent-frontend` von `main`; CookieConsent
+3.1.0 (`cookieconsent.umd.js`/`.css`) und `wsc-cookie-consent.js` aus
+`wsc_sulubundle_consentanalytics` übernehmen, an das neue JSON-Format von
+`/wsc/consent-config.json` anpassen (Texte flach unter `translations`), Twig-Template ohne
+Inline-Script.
 **Blocker / Offene Fragen:** keine.
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
@@ -24,6 +25,8 @@ und `cookie-consent.html.twig` ohne Inline-Scripts aus `wsc_sulubundle_consentan
   (Default-Deny). Das gilt auch für die Standard-Cookies (#13).
 - `sulu:build` führt keine Migrationen aus (nur `schema:update`) — Daten, die von den
   Migrations-Kategorien abhängen, dürfen den Build nicht abbrechen.
+- Website-Routen des Bundles nur als `type: portal` einbinden, sonst fehlen Webspace und
+  Sprache im RequestAnalyzer (Endpunkt liefert dann `enabled: false`).
 - Die Admin-Konfiguration (Endpunkte für das JS) liefert nur `WSCSuluOrestbidaCookieConsentAdmin`
   (Config-Key `wsc_sulu_orestbida_cookie_consent`) — eine zweite Admin-Klasse mit demselben
   Key würde sie überschreiben.

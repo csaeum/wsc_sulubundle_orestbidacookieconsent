@@ -132,7 +132,7 @@ final class CookieTest extends OrmTestCase
         $this->entityManager->flush();
         $this->entityManager->clear();
 
-        $grouped = $this->getRepository()->findActiveGroupedByCategory('de', 'domain-xx');
+        $grouped = $this->getRepository()->findActiveGroupedByCategory('domain-xx');
 
         // Nur aktive und dem Webspace zugeordnete Cookies, gruppiert nach
         // dem Sulu-Kategorie-Key und sortiert nach Baumposition (lft)
@@ -140,14 +140,14 @@ final class CookieTest extends OrmTestCase
         self::assertCount(1, $grouped['analytics']);
         self::assertSame('google-analytics', $grouped['analytics'][0]->getTechnicalName());
         self::assertSame('google-fonts', $grouped['comfort'][0]->getTechnicalName());
-        // Übersetzung der Locale ist direkt verfügbar
+        // Translations are fully loaded, the locale fallback needs every language
         self::assertSame(
             'Google Fonts',
             $grouped['comfort'][0]->findTranslationByLocale('de')?->getTitle()
         );
 
         // Anderer Webspace: andere Cookies, Mehrfach-Zuordnung sichtbar
-        $other = $this->getRepository()->findActiveGroupedByCategory('de', 'kunde-xx');
+        $other = $this->getRepository()->findActiveGroupedByCategory('kunde-xx');
         self::assertSame(
             ['google-fonts', 'comfort-only-cookie'],
             array_map(
@@ -157,21 +157,22 @@ final class CookieTest extends OrmTestCase
         );
 
         // Default-Deny: Unbekannter Webspace liefert nichts
-        self::assertSame([], $this->getRepository()->findActiveGroupedByCategory('de', 'unknown-space'));
+        self::assertSame([], $this->getRepository()->findActiveGroupedByCategory('unknown-space'));
     }
 
-    public function testRepositoryFindOneByTechnicalNameWithLocale(): void
+    public function testRepositoryLoadsAllTranslationsForTheFallback(): void
     {
         $cookie = new Cookie($this->createCategory('marketing'), 'facebook-pixel');
+        $cookie->assignToWebspace('domain-xx');
+        $cookie->addTranslation(new CookieTranslation($cookie, 'de', 'Facebook-Pixel'));
         $cookie->addTranslation(new CookieTranslation($cookie, 'en', 'Facebook Pixel'));
 
         $this->entityManager->persist($cookie);
         $this->entityManager->flush();
         $this->entityManager->clear();
 
-        $found = $this->getRepository()->findOneByTechnicalNameWithLocale('facebook-pixel', 'en');
-        self::assertNotNull($found);
-        self::assertSame('Facebook Pixel', $found->findTranslationByLocale('en')?->getTitle());
+        $found = $this->getRepository()->findActiveGroupedByCategory('domain-xx')['marketing'][0];
+        self::assertCount(2, $found->getTranslations());
         self::assertNull($this->getRepository()->findOneByTechnicalName('does-not-exist'));
     }
 
