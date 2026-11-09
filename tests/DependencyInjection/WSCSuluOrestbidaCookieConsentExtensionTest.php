@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\DependencyInjection;
 
+use Doctrine\Bundle\MigrationsBundle\DependencyInjection\DoctrineMigrationsExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -49,6 +50,27 @@ final class WSCSuluOrestbidaCookieConsentExtensionTest extends TestCase
         $this->expectException(InvalidConfigurationException::class);
 
         $this->load([['unknown_option' => true]]);
+    }
+
+    public function testMigrationsPathIsPrependedForDoctrineMigrations(): void
+    {
+        $container = new ContainerBuilder();
+        $container->registerExtension(new DoctrineMigrationsExtension());
+
+        (new WSCSuluOrestbidaCookieConsentExtension())->prepend($container);
+
+        $paths = $container->getExtensionConfig('doctrine_migrations')[0]['migrations_paths'];
+        self::assertArrayHasKey(WSCSuluOrestbidaCookieConsentExtension::MIGRATIONS_NAMESPACE, $paths);
+        self::assertDirectoryExists($paths[WSCSuluOrestbidaCookieConsentExtension::MIGRATIONS_NAMESPACE]);
+    }
+
+    public function testNothingIsPrependedWithoutDoctrineMigrations(): void
+    {
+        $container = new ContainerBuilder();
+
+        (new WSCSuluOrestbidaCookieConsentExtension())->prepend($container);
+
+        self::assertSame([], $container->getExtensionConfig('doctrine_migrations'));
     }
 
     /**
