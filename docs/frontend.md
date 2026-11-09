@@ -110,6 +110,60 @@ Banner nicht — dann kann sie auch nicht akzeptiert werden, der Iframe bleibt P
 Testen außerdem daran denken, dass Sulu öffentliche Cache-Header sendet: der Browser zeigt nach
 Template-Änderungen per Link-Klick oder `navigate` noch die alte Seite, ein Reload lädt neu.
 
+## Sulu-Analytics consent-aware (#22)
+
+Einträge der Sulu-Analytics-Verwaltung (Webspace → Analytics) werden nur mit passender
+Einwilligung ausgespielt. Das Bundle überschreibt dafür die Templates des SuluWebsiteBundle
+(`@SuluWebsite/Analytics/…`) für die Typen `google`, `google_tag_manager`, `matomo` und
+`custom`. Ein Compiler-Pass reiht den Pfad **hinter** einem Projekt-Override
+(`templates/bundles/SuluWebsiteBundle`) und **vor** das Sulu-Original ein, ein eigenes
+Template im Projekt gewinnt also weiterhin.
+
+**Funktionsweise (CSP-konform):** Die Templates geben keine Scripts aus, sondern einen
+JSON-Datenblock mit den Zugangsdaten:
+
+```html
+<script type="application/json" data-wsc-analytics="matomo" data-wsc-category="analytics">{"url":"…","siteId":"5"}</script>
+```
+
+Ein Datenblock ist nicht ausführbar und braucht keine CSP-Ausnahme. `wsc-consent-analytics.js`
+liest ihn und lädt den Dienst, sobald die Kategorie akzeptiert ist — bei der Erstentscheidung,
+bei einer späteren Änderung ohne Seiten-Reload und bei wiederkehrenden Besuchern direkt beim
+Start, je Dienst genau einmal. Die Werte werden vor dem Einsetzen in eine Script-URL geprüft
+(GTM-ID, numerische Matomo-Site-ID, `http(s)`-URL). Das Script macht sonst nichts: ohne
+Einwilligung gibt es weder einen Request noch ein Objekt (`_paq`, `ga`) auf der Seite.
+
+**Zuordnung Typ → Kategorie** (Bundle-Konfiguration, Defaults unten; ungültige Kategorien
+lehnt der Container-Build ab):
+
+```yaml
+# config/packages/wsc_sulu_orestbida_cookie_consent.yaml
+wsc_sulu_orestbida_cookie_consent:
+    analytics:
+        consent_mapping:
+            google: analytics
+            matomo: analytics
+            google_tag_manager: marketing
+            custom: marketing
+```
+
+Ein Typ, den du hier nicht aufführst, fällt auf den Default seines Typs zurück, unbekannte
+Typen laufen unter `marketing`. **Wichtig:** Die Kategorie muss im Webspace im Banner
+existieren (mindestens ein zugeordneter Cookie), sonst kann sie nie akzeptiert werden und der
+Dienst bleibt dauerhaft blockiert (Default-Deny).
+
+**Eigene Inhalte (`custom`):** `<script>`-Tags werden an die Kategorie gebunden
+(`type="text/plain"`, `data-category`), ein vorhandenes `type` oder `data-category` wird ersetzt.
+Datenblöcke (JSON-LD, Import-Maps) bleiben unverändert. Anderes HTML, etwa ein Zählpixel,
+erscheint 1:1 — dafür ist der Typ nicht gedacht. Inline-Code im Inhalt braucht unter einer
+strengen CSP eine eigene Freigabe, externe Scripts (`src`) nicht (Quelle in `script-src`).
+
+**Bewusst entfernt:** Die `noscript`-Varianten von Google Tag Manager und Matomo. Ohne
+JavaScript gibt es keine Möglichkeit zuzustimmen, ein Tracking ohne Zustimmung wäre rechtswidrig.
+
+**CSP:** `script-src` braucht die Hosts der Dienste (`www.googletagmanager.com`,
+`www.google-analytics.com`, die Matomo-Domain), das Bundle selbst nur `'self'`.
+
 ## Banner-Texte (#18)
 
 Alle Texte sind Symfony-Übersetzungen unter `wsc.consent.*` (Domain `messages`, de/en/fr) in

@@ -60,9 +60,19 @@ final class FrontendAssetsTest extends TestCase
         self::assertDoesNotMatchRegularExpression('/\son[a-z]+=/i', $markup);
     }
 
-    public function testFrontendScriptCreatesNoInlineStyles(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function bundleScripts(): iterable
     {
-        $script = (string) \file_get_contents(self::ASSET_DIR . 'wsc-cookie-consent.js');
+        yield 'banner' => ['wsc-cookie-consent.js'];
+        yield 'analytics' => ['wsc-consent-analytics.js'];
+    }
+
+    #[DataProvider('bundleScripts')]
+    public function testFrontendScriptCreatesNoInlineStyles(string $file): void
+    {
+        $script = (string) \file_get_contents(self::ASSET_DIR . $file);
 
         self::assertStringNotContainsString('style=', $script);
         self::assertStringNotContainsString('eval(', $script);
