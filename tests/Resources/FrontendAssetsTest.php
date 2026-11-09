@@ -18,19 +18,19 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Wacht über die ausgelieferten Frontend-Dateien: Die Library ist unverändert
- * CookieConsent 3.1.0, und Template und Script kommen ohne Inline-Code aus (CSP).
+ * CookieConsent 3.3.0, und Template und Script kommen ohne Inline-Code aus (CSP).
  */
 final class FrontendAssetsTest extends TestCase
 {
     private const ASSET_DIR = __DIR__ . '/../../src/Resources/public/cookieconsent/';
 
     /**
-     * SHA256 von vanilla-cookieconsent@3.1.0/dist (npm). Bei einem Update der Library hier und in
+     * SHA256 von vanilla-cookieconsent@3.3.0/dist (npm). Bei einem Update der Library hier und in
      * docs/frontend.md nachziehen.
      */
     private const LIBRARY_CHECKSUMS = [
-        'cookieconsent.umd.js' => 'bc6e2f2e6381fc025b27a6b0afb5a0e1fc689c6f9fc40a78708adb2054ef4575',
-        'cookieconsent.css' => 'ca046b8b1b1094107205988e7096a687b241c8ef5f3fefe5e543ed28d26646c1',
+        'cookieconsent.umd.js' => '713454aea8cf898e9e7ef10d980f75c58bab3086bd372ac811c0c1318d292f1c',
+        'cookieconsent.css' => '1a9c7616ef583089ba3ea79a645a26aff9fd6050a9ec1c6028b91662979bb73d',
     ];
 
     /**

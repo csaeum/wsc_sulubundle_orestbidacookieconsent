@@ -114,15 +114,15 @@ Dienste lösen kein `securitypolicyviolation`-Ereignis aus.
 | | |
 |---|---|
 | Paket | `vanilla-cookieconsent` (Orest Bida, MIT-Lizenz) |
-| Version | **3.1.0** |
+| Version | **3.3.0** |
 | Dateien | `src/Resources/public/cookieconsent/cookieconsent.umd.js`, `cookieconsent.css` (unverändert aus `dist/`) |
-| SHA256 `cookieconsent.umd.js` | `bc6e2f2e6381fc025b27a6b0afb5a0e1fc689c6f9fc40a78708adb2054ef4575` |
-| SHA256 `cookieconsent.css` | `ca046b8b1b1094107205988e7096a687b241c8ef5f3fefe5e543ed28d26646c1` |
+| SHA256 `cookieconsent.umd.js` | `713454aea8cf898e9e7ef10d980f75c58bab3086bd372ac811c0c1318d292f1c` |
+| SHA256 `cookieconsent.css` | `1a9c7616ef583089ba3ea79a645a26aff9fd6050a9ec1c6028b91662979bb73d` |
 
 `FrontendAssetsTest` vergleicht die Prüfsummen. Für ein Update:
 
 ```bash
-V=3.1.0   # neue Version, mindestens zwei Wochen alt
+V=3.3.0   # neue Version
 for f in cookieconsent.umd.js cookieconsent.css; do
     curl -sfL "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@$V/dist/$f" \
         -o "src/Resources/public/cookieconsent/$f"
@@ -130,4 +130,9 @@ done
 sha256sum src/Resources/public/cookieconsent/cookieconsent.*
 ```
 
-Danach Prüfsummen im Test und in dieser Tabelle nachziehen und den Banner im DDEV prüfen.
+Danach Prüfsummen im Test und in dieser Tabelle nachziehen und den Banner im DDEV prüfen
+(Dialog, Dienste, Theme, Einstellungen-Button, CSP). Das Bundle nutzt immer die aktuelle Version;
+auf neue Releases achten (`npm view vanilla-cookieconsent version`).
+
+Seit 3.2.0 gibt es die Option `respectGpc` (Global Privacy Control), die das Bundle noch nicht
+anbietet.

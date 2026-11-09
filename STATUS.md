@@ -6,12 +6,12 @@
 ## Aktueller Stand — 2026-11-09
 
 **Aktives Issue:** #20 — Rechtstext-Links automatisch aus der Navigation
-**Erledigt diese Sitzung:** #16 Theme, #19 Einstellungen-Button und Consent-Link (PR offen).
-Neue Issues: #41 (Datensatz en/fr), #44 (Cache-Busting), #46 (Orestbida 3.3.0).
-**Nächster Schritt:** `composer update` im DDEV-Projekt (vom Nutzer freigegeben, ohne
-Zwei-Wochen-Regel, "alles aktuell machen"), danach Gates und Banner prüfen; Orestbida auf 3.3.0
-(#46, ebenfalls ohne Wartefrist); dann #20 (`LegalUrlResolver` aus dem Quell-Bundle).
-**Blocker / Offene Fragen:** keine.
+**Erledigt diese Sitzung:** #16 Theme, #19 Button/Link (gemergt), #46 Orestbida 3.3.0 (PR offen).
+DDEV-Projekt komplett aktualisiert (Sulu 3.0.11, alle Patch/Minor-Pakete), Schema per
+`doctrine:schema:update` synchronisiert, Admin-JS neu gebaut.
+**Nächster Schritt:** #20 (`LegalUrlResolver` aus dem Quell-Bundle, Auflösung pro Webspace und
+Sprache aus der Sulu-Navigation, Fallback auf manuelle URLs); danach #21 (Script-Blockierung).
+**Blocker / Offene Fragen:** keine. Offene Issues: #41 (Datensatz en/fr), #44 (Cache-Busting).
 **Stolperfallen:**
 - Der Code im Quell-Bundle trägt noch den **GPL-Header** und den alten Namespace
   `WSC\SuluConsentAnalyticsBundle` — beim Übernehmen beides umstellen (`composer cs-fix`
@@ -22,6 +22,9 @@ Zwei-Wochen-Regel, "alles aktuell machen"), danach Gates und Banner prüfen; Ore
   (Default-Deny). Das gilt auch für die Standard-Cookies (#13).
 - `sulu:build` führt keine Migrationen aus (nur `schema:update`) — Daten, die von den
   Migrations-Kategorien abhängen, dürfen den Build nicht abbrechen.
+- `composer update` im DDEV-Projekt bricht am Ende mit "Could not authenticate against github.com"
+  ab (Flex-Rezepte ohne GitHub-Token). Pakete sind dann trotzdem installiert; danach
+  `composer run-script auto-scripts` ausführen.
 - Nach Änderungen am Frontend-JS lädt der Browser im DDEV oft die alte Fassung (keine
   Asset-Version, #44) — mit `fetch(url, {cache: 'reload'})` oder harter Aktualisierung prüfen.
 - `/de` liefert im DDEV 404 (keine deutsche Startseite angelegt) — Banner-Tests auf `/`.
