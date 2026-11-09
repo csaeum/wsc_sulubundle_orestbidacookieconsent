@@ -17,7 +17,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
 use Sulu\Bundle\CategoryBundle\Entity\CategoryInterface;
 use Sulu\Component\Rest\AbstractRestController;
-use Sulu\Component\Rest\Exception\EntityNotFoundException;
 use Sulu\Component\Rest\Exception\MissingParameterException;
 use Sulu\Component\Rest\ListBuilder\Doctrine\DoctrineListBuilderFactoryInterface;
 use Sulu\Component\Rest\ListBuilder\Metadata\FieldDescriptorFactoryInterface;
@@ -26,6 +25,7 @@ use Sulu\Component\Rest\RestHelperInterface;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use WSC\SuluOrestbidaCookieConsentBundle\Admin\WSCSuluOrestbidaCookieConsentAdmin;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\CookieItem;
@@ -159,7 +159,7 @@ final class CookieController extends AbstractRestController implements SecuredCo
     {
         $cookie = $this->getRepository()->find($id);
         if (!$cookie instanceof Cookie) {
-            throw new EntityNotFoundException(Cookie::class, $id);
+            throw new NotFoundHttpException(\sprintf('Cookie %d not found.', $id));
         }
 
         return $cookie;

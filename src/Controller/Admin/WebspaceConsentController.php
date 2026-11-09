@@ -16,13 +16,13 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Controller\Admin;
 use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
 use Sulu\Component\Rest\AbstractRestController;
-use Sulu\Component\Rest\Exception\EntityNotFoundException;
 use Sulu\Component\Rest\Exception\MissingParameterException;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 use Sulu\Component\Webspace\Manager\WebspaceManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use WSC\SuluOrestbidaCookieConsentBundle\Admin\WebspaceConsentAdmin;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\Cookie;
 use WSC\SuluOrestbidaCookieConsentBundle\Entity\WebspaceConsentSettings;
@@ -87,7 +87,7 @@ final class WebspaceConsentController extends AbstractRestController
             throw new MissingParameterException(self::class, 'webspace');
         }
         if (null === $this->webspaceManager->findWebspaceByKey($webspaceKey)) {
-            throw new EntityNotFoundException('webspace', $webspaceKey);
+            throw new NotFoundHttpException(\sprintf('Webspace "%s" not found.', $webspaceKey));
         }
 
         $this->securityChecker->checkPermission(
