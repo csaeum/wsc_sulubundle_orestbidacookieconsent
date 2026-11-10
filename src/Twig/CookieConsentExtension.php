@@ -14,12 +14,12 @@ declare(strict_types=1);
 namespace WSC\SuluOrestbidaCookieConsentBundle\Twig;
 
 use Sulu\Component\Webspace\Analyzer\RequestAnalyzerInterface;
-use Symfony\Component\Asset\Packages;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
+use WSC\SuluOrestbidaCookieConsentBundle\Frontend\AssetUrlGenerator;
 
 /**
  * Twig-Funktion wsc_cookie_consent(): bindet den Banner ein (Stylesheets, Wurzel-Element mit
@@ -40,13 +40,11 @@ final class CookieConsentExtension extends AbstractExtension
 
     public const IFRAME_BUTTON_KEY = 'wsc.consent.iframePlaceholder.button';
 
-    private const ASSET_DIR = 'bundles/wscsuluorestbidacookieconsent/cookieconsent/';
-
     public function __construct(
         private readonly Environment $twig,
         private readonly RouterInterface $router,
         private readonly RequestAnalyzerInterface $requestAnalyzer,
-        private readonly Packages $packages,
+        private readonly AssetUrlGenerator $assetUrls,
         private readonly TranslatorInterface $translator,
     ) {
     }
@@ -70,12 +68,12 @@ final class CookieConsentExtension extends AbstractExtension
             'configUrl' => $this->generatePortalUrl(self::CONFIG_ROUTE),
             'themeCssUrl' => $this->generatePortalUrl(self::THEME_ROUTE),
             'assets' => [
-                'libraryCss' => $this->packages->getUrl(self::ASSET_DIR . 'cookieconsent.css'),
-                'bundleCss' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-cookie-consent.css'),
-                'libraryJs' => $this->packages->getUrl(self::ASSET_DIR . 'cookieconsent.umd.js'),
-                'apiJs' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-consent-api.js'),
-                'analyticsJs' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-consent-analytics.js'),
-                'bundleJs' => $this->packages->getUrl(self::ASSET_DIR . 'wsc-cookie-consent.js'),
+                'libraryCss' => $this->assetUrls->generate('cookieconsent.css'),
+                'bundleCss' => $this->assetUrls->generate('wsc-cookie-consent.css'),
+                'libraryJs' => $this->assetUrls->generate('cookieconsent.umd.js'),
+                'apiJs' => $this->assetUrls->generate('wsc-consent-api.js'),
+                'analyticsJs' => $this->assetUrls->generate('wsc-consent-analytics.js'),
+                'bundleJs' => $this->assetUrls->generate('wsc-cookie-consent.js'),
             ],
         ]);
     }

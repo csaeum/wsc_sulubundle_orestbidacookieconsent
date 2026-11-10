@@ -20,6 +20,7 @@ use Symfony\Component\Asset\VersionStrategy\EmptyVersionStrategy;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\Definition\Processor;
 use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\Configuration;
+use WSC\SuluOrestbidaCookieConsentBundle\Frontend\AssetUrlGenerator;
 use WSC\SuluOrestbidaCookieConsentBundle\Twig\ConsentModeExtension;
 
 /**
@@ -30,6 +31,13 @@ final class ConsentModeExtensionTest extends TestCase
     public function testDisabledByDefaultRendersNothing(): void
     {
         self::assertSame('', $this->createExtension([])->renderHead());
+    }
+
+    public function testScriptUrlCarriesTheContentHash(): void
+    {
+        $html = $this->createExtension(['consent_mode' => ['enabled' => true]], ['wsc-consent-mode.js' => 'abc1234567'])->renderHead();
+
+        self::assertStringContainsString('wsc-consent-mode.js?v=abc1234567" data-mapping="', $html);
     }
 
     public function testEnabledRendersASynchronousExternalScriptWithTheMapping(): void
@@ -89,13 +97,14 @@ final class ConsentModeExtensionTest extends TestCase
 
     /**
      * @param array<string, mixed> $bundleConfig
+     * @param array<string, string> $assetVersions
      */
-    private function createExtension(array $bundleConfig): ConsentModeExtension
+    private function createExtension(array $bundleConfig, array $assetVersions = []): ConsentModeExtension
     {
         /** @var array<string, mixed> $config */
         $config = (new Processor())->processConfiguration(new Configuration(), [$bundleConfig]);
 
-        return new ConsentModeExtension(new Packages(new PathPackage('/', new EmptyVersionStrategy())), $config);
+        return new ConsentModeExtension(new AssetUrlGenerator(new Packages(new PathPackage('/', new EmptyVersionStrategy())), $assetVersions), $config);
     }
 
     /**

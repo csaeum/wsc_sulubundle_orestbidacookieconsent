@@ -13,24 +13,24 @@ declare(strict_types=1);
 
 namespace WSC\SuluOrestbidaCookieConsentBundle\Twig;
 
-use Symfony\Component\Asset\Packages;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\Configuration;
+use WSC\SuluOrestbidaCookieConsentBundle\Frontend\AssetUrlGenerator;
 
 /**
  * Twig-Funktion für das frühe Head-Script des Google Consent Mode v2.
  */
 final class ConsentModeExtension extends AbstractExtension
 {
-    private const SCRIPT = 'bundles/wscsuluorestbidacookieconsent/cookieconsent/wsc-consent-mode.js';
+    private const SCRIPT = 'wsc-consent-mode.js';
 
     /**
      * @param array<string, mixed> $config
      */
     public function __construct(
-        private readonly Packages $packages,
+        private readonly AssetUrlGenerator $assetUrls,
         #[Autowire(param: 'wsc_sulu_orestbida_cookie_consent.config')]
         private readonly array $config,
     ) {
@@ -62,7 +62,7 @@ final class ConsentModeExtension extends AbstractExtension
 
         return \sprintf(
             '<script src="%s" data-mapping="%s"></script>',
-            \htmlspecialchars($this->packages->getUrl(self::SCRIPT), \ENT_QUOTES),
+            \htmlspecialchars($this->assetUrls->generate(self::SCRIPT), \ENT_QUOTES),
             \htmlspecialchars(\json_encode($this->getMapping(), \JSON_THROW_ON_ERROR), \ENT_QUOTES),
         );
     }

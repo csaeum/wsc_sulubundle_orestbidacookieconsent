@@ -26,6 +26,7 @@ use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use WSC\SuluOrestbidaCookieConsentBundle\Frontend\AssetUrlGenerator;
 use WSC\SuluOrestbidaCookieConsentBundle\Twig\CookieConsentExtension;
 
 /**
@@ -121,7 +122,20 @@ final class CookieConsentExtensionTest extends TestCase
         );
     }
 
-    private function createExtension(string $prefix): CookieConsentExtension
+    public function testAssetUrlsCarryTheContentHash(): void
+    {
+        $html = $this->createExtension('', ['wsc-cookie-consent.js' => 'abc1234567', 'cookieconsent.css' => 'def7654321'])->renderCookieConsent();
+
+        self::assertStringContainsString('/cookieconsent/wsc-cookie-consent.js?v=abc1234567"', $html);
+        self::assertStringContainsString('/cookieconsent/cookieconsent.css?v=def7654321"', $html);
+        // Files without a known hash keep their plain URL
+        self::assertStringContainsString('/cookieconsent/wsc-consent-api.js"', $html);
+    }
+
+    /**
+     * @param array<string, string> $assetVersions
+     */
+    private function createExtension(string $prefix, array $assetVersions = []): CookieConsentExtension
     {
         $loader = new FilesystemLoader();
         $loader->addPath(\dirname(__DIR__, 2) . '/src/Resources/views', 'WSCSuluOrestbidaCookieConsent');
@@ -151,7 +165,7 @@ final class CookieConsentExtensionTest extends TestCase
             new Environment($loader, ['strict_variables' => true]),
             $router,
             $requestAnalyzer,
-            new Packages(new PathPackage('/', new EmptyVersionStrategy())),
+            new AssetUrlGenerator(new Packages(new PathPackage('/', new EmptyVersionStrategy())), $assetVersions),
             $translator,
         );
     }
