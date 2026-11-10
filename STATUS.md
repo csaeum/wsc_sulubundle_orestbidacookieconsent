@@ -5,11 +5,10 @@
 
 ## Aktueller Stand — 2026-11-10 (nach Release v2026-11-2)
 
-**Aktives Issue:** keins; offen ist nur die Roadmap #1 (wird nach der GitHub-Prüfung unten geschlossen).
-Neueste Version: `v2026-11-2`.
-**Nächster Schritt:** Christian prüft in GitHub → Actions, ob `Release-Checks` für `v2026-11-1` und `v2026-11-2` gestartet ist
-(per MCP nicht lesbar; im privaten Repo wird CodeQL übersprungen, der Lauf endet dann nach Sekunden als „übersprungen“).
-Danach Roadmap #1 schließen. Neue Arbeit nur über neue Issues.
+**Aktives Issue:** keins, alle Issues einschließlich der Roadmap #1 sind geschlossen. Neueste Version: `v2026-11-2`.
+GitHub → Actions zeigt `Release-Checks` für beide Tags (übersprungen, weil das Repo privat ist), für normale Pushes läuft kein Release-Lauf.
+**Nächster Schritt:** keiner. Neue Arbeit nur über neue Issues. Die Dependabot-Läufe `composer` enden auf GitHub mit
+„Internal server error“ (Fehler auf GitHub-Seite); falls das bleibt, gezielt untersuchen.
 Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und noch nicht fachlich gegengelesen.
 **Blocker / Offene Fragen:** keine. Beim ersten Prod-Deployment einmal prüfen: Admin-Speichern entwertet den
 HTTP-Cache wirklich (Listener `ConsentCacheInvalidator`, im DDEV nur per `PURGETAGS` belegt).
