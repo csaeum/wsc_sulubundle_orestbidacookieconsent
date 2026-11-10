@@ -9,7 +9,8 @@
 GitHub → Actions zeigt `Release-Checks` für beide Tags (übersprungen, weil das Repo privat ist), für normale Pushes läuft kein Release-Lauf.
 **Nächster Schritt:** keiner. Neue Arbeit nur über neue Issues. Die Dependabot-Läufe `composer` enden auf GitHub mit
 „Internal server error“ (Fehler auf GitHub-Seite); falls das bleibt, gezielt untersuchen.
-Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und noch nicht fachlich gegengelesen.
+Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und am 2026-11-10 von Claude gegengelesen (alle 10 Cookies,
+keine inhaltlichen Fehler). Nur kosmetisch: Im Französischen stehen `’` und `'` als Apostroph gemischt.
 **Blocker / Offene Fragen:** keine. Beim ersten Prod-Deployment einmal prüfen: Admin-Speichern entwertet den
 HTTP-Cache wirklich (Listener `ConsentCacheInvalidator`, im DDEV nur per `PURGETAGS` belegt).
 Nicht per Klick getestet: die React-Formulare (Webspace-Tab, Kategorie-Modul), geprüft nur über die Admin-API.

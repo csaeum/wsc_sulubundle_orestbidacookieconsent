@@ -10,9 +10,6 @@ Zwei Stufen, wie in den globalen Git-Regeln festgelegt:
 Der Mirror nach GitHub ist **kein CI-Job**, sondern ein Push-Mirror in den
 Forgejo-Repo-Einstellungen (Einrichtung siehe globale `git.md`). Codeberg wird nicht genutzt.
 
-> **Stand:** Stufe 1 umgesetzt (#5), der Release-Job ist scharf geschaltet (#28): Er prüft
-> den Paketinhalt und hängt das Paket an das Forgejo-Release. Stufe 2 siehe unten (#6).
-
 ---
 
 ## Stufe 1: Forgejo-Jobs
@@ -63,8 +60,7 @@ gemeinsam nachziehen.
   git fetch -q --depth 1 origin "${GITHUB_REF}"
   git checkout -q FETCH_HEAD
   ```
-  Das alte Muster aus `wsc_sulubundle_consentanalytics` mit `http.sslVerify=false` wird
-  nicht mehr verwendet.
+  Die Zertifikatsprüfung bleibt aktiv (kein `http.sslVerify=false`).
 - **phpstan braucht das Framework:** Ohne Sulu- und Symfony-Klassen meldet phpstan
   hunderte `class.notFound`. `sulu/sulu` steht in der `composer.json` des Bundles, ein
   normales Install reicht:
@@ -92,8 +88,7 @@ gemeinsam nachziehen.
       -o "${BUNDLE_DIR}-${GITHUB_REF_NAME}.zip" HEAD
   ```
 - **Lokal 1:1 nachstellen:** Die Jobs lassen sich mit `docker run` in denselben Images
-  (`php:8.4-cli`, `python:3.13`) gegen einen frischen `git clone` des Repos nachspielen —
-  so geschehen vor dem ersten Push von #5.
+  (`php:8.4-cli`, `python:3.13`) gegen einen frischen `git clone` des Repos nachspielen.
 
 ---
 
@@ -144,8 +139,7 @@ gemeinsam nachziehen.
   ```
   Eine neue Datei ohne Header lässt `cs-check` rot werden. (Folge:
   `declare(strict_types=1);` steht auf eigener Zeile, nicht hinter `<?php`.)
-  **Achtung beim Übernehmen aus dem Quell-Bundle:** Dort steht noch der alte
-  GPL-Header — `composer cs-fix` ersetzt ihn automatisch.
+  `composer cs-fix` setzt den Header automatisch.
 - `phpstan.neon`: `level: 8`, `paths: [src, tests]`, mit der phpstan-phpunit-Erweiterung.
   Einzige Ausnahme: `property.unusedType` unter `src/Entity/*` — Doctrine setzt die IDs per
   Reflection, PHPStan sieht die Zuweisung nicht.

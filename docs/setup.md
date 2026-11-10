@@ -211,9 +211,8 @@ ddev exec sh -c "cd /var/www/html/assets/admin && npm install --no-audit --no-fu
 
 ## Deinstallation
 
-Beim Entfernen des Vorgänger-Bundles hat sich gezeigt: `composer remove` entfernt
-**nicht** die Einträge in `doctrine_migration_versions` und lässt Tabellen und
-Projekt-Konfiguration stehen. Vollständig entfernen in dieser Reihenfolge:
+`composer remove` entfernt **nicht** die Einträge in `doctrine_migration_versions` und
+lässt Tabellen und Projekt-Konfiguration stehen. Vollständig entfernen in dieser Reihenfolge:
 
 1. Twig-Aufrufe des Bundles aus den Projekt-Templates entfernen (sonst Twig-Fehler)
 2. Projekt-Konfiguration: `config/packages/wsc_sulu_orestbida_cookie_consent.yaml`,
