@@ -3,15 +3,15 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-11-10 (Abend)
+## Aktueller Stand — 2026-11-10 (nach Release v2026-11-2)
 
 **Aktives Issue:** keins. Alle Issues (#2–#29, #41, #44, #46) sind geschlossen und mit Beleg abgehakt; offen ist nur die
-Roadmap #1 (Checkliste ist abgehakt, schließen nach der GitHub-Prüfung unten).
-**Erledigt:** Erstes Release `v2026-11-1` (Tag auf `767817b`, Forgejo-Release mit ZIP, Tag auf GitHub gespiegelt). Danach auf
-`main` (noch **ohne Tag**): #41 (en/fr-Übersetzung des Standard-Datensatzes, PR #60) und #44 (Cache-Busting der Asset-URLs, PR #61).
-**Nächster Schritt:** Christian entscheidet, ob `v2026-11-2` mit #41 und #44 getaggt wird
-(`git tag -a v2026-11-2 -m "Release v2026-11-2"`, `git push origin v2026-11-2`; der Tag-Lauf braucht rund 15 Minuten).
-Außerdem prüft Christian in GitHub → Actions, ob `Release-Checks` für `v2026-11-1` gestartet ist (per MCP nicht lesbar).
+Roadmap #1 (Checkliste abgehakt, wird nach der GitHub-Prüfung unten geschlossen).
+**Erledigt:** Zwei Releases: `v2026-11-1` (Tag auf `767817b`) und `v2026-11-2` (Tag auf `3f8e87d`, enthält #41 und #44).
+Beide haben ein Forgejo-Release mit ZIP-Asset und sind auf GitHub gespiegelt, die Tag-Läufe waren grün.
+**Nächster Schritt:** Christian prüft in GitHub → Actions, ob `Release-Checks` für `v2026-11-1` und `v2026-11-2` gestartet ist
+(per MCP nicht lesbar; im privaten Repo wird CodeQL übersprungen, der Lauf endet dann nach Sekunden als „übersprungen“).
+Danach Roadmap #1 schließen. Neue Arbeit nur über neue Issues.
 Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und noch nicht fachlich gegengelesen.
 **Blocker / Offene Fragen:** keine. Beim ersten Prod-Deployment einmal prüfen: Admin-Speichern entwertet den
 HTTP-Cache wirklich (Listener `ConsentCacheInvalidator`, im DDEV nur per `PURGETAGS` belegt).
