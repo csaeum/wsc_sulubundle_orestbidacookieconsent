@@ -3,15 +3,16 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-11-10 (nach dem ersten Release)
+## Aktueller Stand — 2026-11-10 (Abend)
 
-**Aktives Issue:** #41 — Standard-Datensatz: Laufzeiten und Zwecke in en/fr übersetzen, danach #44 (Cache-Busting der
-Frontend-Assets). Beide sind Bugs für das nächste Release `v2026-11-2`.
-**Erledigt:** Phasen 1 bis 5 und #27 (Gesamt-Verifikation) sind belegt und geschlossen. Release-Job (#28) und Doku/Release (#29)
-sind fertig: Das erste Release `v2026-11-1` (Tag auf `767817b`) liegt in Forgejo mit ZIP-Asset, der Tag ist auf GitHub gespiegelt.
-Die Installationsprobe in einem frischen DDEV-Projekt fand einen Fehler (Migrationen nach `sulu:build`), behoben in PR #57.
-**Nächster Schritt:** #41 umsetzen (`src/Resources/data/default-cookies.json`), dann #44. Christian prüft in GitHub → Actions,
-ob `Release-Checks` für `v2026-11-1` gestartet ist (per MCP nicht lesbar).
+**Aktives Issue:** keins. Alle Issues (#2–#29, #41, #44, #46) sind geschlossen und mit Beleg abgehakt; offen ist nur die
+Roadmap #1 (Checkliste ist abgehakt, schließen nach der GitHub-Prüfung unten).
+**Erledigt:** Erstes Release `v2026-11-1` (Tag auf `767817b`, Forgejo-Release mit ZIP, Tag auf GitHub gespiegelt). Danach auf
+`main` (noch **ohne Tag**): #41 (en/fr-Übersetzung des Standard-Datensatzes, PR #60) und #44 (Cache-Busting der Asset-URLs, PR #61).
+**Nächster Schritt:** Christian entscheidet, ob `v2026-11-2` mit #41 und #44 getaggt wird
+(`git tag -a v2026-11-2 -m "Release v2026-11-2"`, `git push origin v2026-11-2`; der Tag-Lauf braucht rund 15 Minuten).
+Außerdem prüft Christian in GitHub → Actions, ob `Release-Checks` für `v2026-11-1` gestartet ist (per MCP nicht lesbar).
+Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und noch nicht fachlich gegengelesen.
 **Blocker / Offene Fragen:** keine. Beim ersten Prod-Deployment einmal prüfen: Admin-Speichern entwertet den
 HTTP-Cache wirklich (Listener `ConsentCacheInvalidator`, im DDEV nur per `PURGETAGS` belegt).
 Nicht per Klick getestet: die React-Formulare (Webspace-Tab, Kategorie-Modul), geprüft nur über die Admin-API.
