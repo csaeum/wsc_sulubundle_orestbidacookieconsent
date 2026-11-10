@@ -112,6 +112,48 @@ final class DefaultCookieImporterTest extends OrmTestCase
         self::assertStringNotContainsStringIgnoringCase('shopware', (string) \file_get_contents(DefaultCookieImporter::DEFAULT_DATA_FILE));
     }
 
+    public function testDurationsOfEnglishAndFrenchHaveNoGermanTimeWords(): void
+    {
+        foreach ($this->loadFullDataFile()['cookies'] as $cookie) {
+            foreach ($cookie['items'] as $item) {
+                foreach (['en', 'fr'] as $locale) {
+                    $duration = $item['translations'][$locale]['duration'] ?? '';
+                    // German nouns are capitalised, so the check is case sensitive
+                    self::assertSame(
+                        0,
+                        \preg_match('/\b(Sekunden?|Minuten?|Stunden?|Tage?|Monate?|Jahre?|Sitzung|Sofort|Unbekannt|Keine)\b/', $duration),
+                        \sprintf('%s / %s / %s: "%s"', $cookie['technicalName'], $item['name'], $locale, $duration),
+                    );
+                }
+            }
+        }
+    }
+
+    public function testEveryCookieHasPurposeAndTranslatedTextsInAllLanguages(): void
+    {
+        foreach ($this->loadFullDataFile()['cookies'] as $cookie) {
+            $translations = $cookie['translations'];
+            foreach (['de', 'en', 'fr'] as $locale) {
+                self::assertNotSame('', \trim($translations[$locale]['purpose'] ?? ''), $cookie['technicalName'] . ' purpose ' . $locale);
+            }
+
+            foreach (['en', 'fr'] as $locale) {
+                // Texts that exist in German must not stay empty or be copied unchanged
+                foreach (['purpose', 'collectedData', 'provider'] as $field) {
+                    $german = $translations['de'][$field] ?? null;
+                    if ($german === null || $german === '') {
+                        continue;
+                    }
+                    $value = $translations[$locale][$field] ?? null;
+                    self::assertNotEmpty($value, $cookie['technicalName'] . ' ' . $field . ' ' . $locale);
+                    if ($field !== 'provider' || $german === 'Webseiten Betreiber') {
+                        self::assertNotSame($german, $value, $cookie['technicalName'] . ' ' . $field . ' ' . $locale);
+                    }
+                }
+            }
+        }
+    }
+
     private function createConsentCategories(): void
     {
         foreach (Configuration::CONSENT_CATEGORIES as $index => $key) {
@@ -126,6 +168,17 @@ final class DefaultCookieImporterTest extends OrmTestCase
     private function loadDataFile(): array
     {
         /** @var array{cookies: list<array{technicalName: string, category: string, translations: array<string, array{title?: string}>}>} $data */
+        $data = \json_decode((string) \file_get_contents(DefaultCookieImporter::DEFAULT_DATA_FILE), true, 512, \JSON_THROW_ON_ERROR);
+
+        return $data;
+    }
+
+    /**
+     * @return array{cookies: list<array{technicalName: string, translations: array<string, array<string, string|null>>, items: list<array{name: string, translations: array<string, array<string, string|null>>}>}>}
+     */
+    private function loadFullDataFile(): array
+    {
+        /** @var array{cookies: list<array{technicalName: string, translations: array<string, array<string, string|null>>, items: list<array{name: string, translations: array<string, array<string, string|null>>}>}>} $data */
         $data = \json_decode((string) \file_get_contents(DefaultCookieImporter::DEFAULT_DATA_FILE), true, 512, \JSON_THROW_ON_ERROR);
 
         return $data;

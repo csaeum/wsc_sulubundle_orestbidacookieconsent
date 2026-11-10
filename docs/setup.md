@@ -144,6 +144,10 @@ ddev exec bin/console wsc:cookie-consent:import-defaults
 ```
 
 - Der Import läuft **nur bei leerer Cookie-Tabelle**, ein zweiter Aufruf ändert nichts.
+- Korrekturen am Standard-Datensatz (zuletzt die en/fr-Übersetzung von Laufzeiten, Zwecken und
+  erhobenen Daten) erreichen **bestehende Installationen nicht**, weil der Import nur auf leere
+  Tabellen läuft. Dort die Texte im Admin anpassen oder die Cookies löschen und neu importieren
+  (Webspace-Zuordnung danach erneut setzen).
 - Importierte Cookies sind **keinem Webspace zugeordnet**. Erst die Auswahl im Webspace-Tab
   „Cookie Consent" bringt sie in den Banner — so erscheinen nur Dienste, die die Seite
   wirklich nutzt.
