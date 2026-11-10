@@ -84,6 +84,12 @@ bin/console assets:install public
 Die Migrationen legen die Tabellen `wsc_consent_*` und die fünf Consent-Kategorien an.
 Der Import der Standard-Cookies läuft nur bei leerer Cookie-Tabelle.
 
+Bei einem **frischen Projekt** zuerst `bin/adminconsole sulu:build dev` ausführen. Das
+legt das Schema inklusive der Bundle-Tabellen an; die Migrationen überspringen dann die
+Tabellen mit einem Hinweis und legen nur die Kategorien an. Die beiden übersprungenen
+Migrationen bleiben in `migrations:status` als „New“ stehen, ein erneuter Lauf überspringt
+sie wieder.
+
 ### 4. Admin-Build
 
 ```js
