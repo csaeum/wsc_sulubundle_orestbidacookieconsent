@@ -90,6 +90,28 @@ final class WSCSuluOrestbidaCookieConsentExtensionTest extends TestCase
         self::assertSame([], $container->getExtensionConfig('doctrine_migrations'));
     }
 
+    public function testAssetVersionsAreContentHashesOfAllFrontendAssets(): void
+    {
+        $container = new ContainerBuilder();
+        (new WSCSuluOrestbidaCookieConsentExtension())->load([], $container);
+
+        $versions = $container->getParameter('wsc_sulu_orestbida_cookie_consent.asset_versions');
+        self::assertIsArray($versions);
+
+        $directory = \dirname(__DIR__, 2) . '/src/Resources/public/cookieconsent';
+        $files = \array_map('basename', \glob($directory . '/*.{js,css}', \GLOB_BRACE) ?: []);
+        \sort($files);
+        $names = \array_keys($versions);
+        \sort($names);
+
+        self::assertSame($files, $names);
+        foreach ($versions as $file => $version) {
+            self::assertSame(\substr((string) \hash_file('sha256', $directory . '/' . $file), 0, 10), $version, (string) $file);
+        }
+        // The container is rebuilt in debug mode when an asset changes
+        self::assertNotSame([], $container->getResources());
+    }
+
     /**
      * Lädt die Extension mit der übergebenen Konfiguration und liefert das Ergebnis.
      *

@@ -16,6 +16,12 @@ Voraussetzungen:
 - Mindestens ein Cookie im Webspace-Tab „Cookie Consent" angehakt — ohne Zuordnung bleibt
   der Banner leer (Default-Deny)
 
+Alle Asset-URLs tragen einen Inhalts-Hash (`…/wsc-cookie-consent.js?v=fb218bc2c7`, die ersten 10 Zeichen
+des SHA256). Nach einem Bundle-Update laden Besucher so sofort die neue Fassung, eine unveränderte Datei
+behält ihre URL und bleibt im Browser-Cache. Die Hashes entstehen einmal beim Container-Build (nach einem
+Update `cache:clear`, im Debug-Modus erneuert eine geänderte Datei den Cache selbst) und funktionieren
+unabhängig von `framework.assets.version` des Projekts.
+
 Ausgegeben werden nur zwei Stylesheets, ein leeres Wurzel-Element mit der
 Konfigurations-URL und zwei Scripts mit `defer`. Der Banner wird erst im Browser aus der
 Antwort von `/wsc/consent-config.json` aufgebaut.
