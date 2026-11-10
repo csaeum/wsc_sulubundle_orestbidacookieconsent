@@ -28,6 +28,9 @@ final class Version20261109200000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // A fresh project builds the schema with sulu:build before the migrations run
+        $this->skipIf($schema->hasTable('wsc_consent_webspace_settings'), 'The webspace settings table already exists.');
+
         $this->addSql(<<<'SQL'
             CREATE TABLE wsc_consent_webspace_settings (
               id INT AUTO_INCREMENT NOT NULL,

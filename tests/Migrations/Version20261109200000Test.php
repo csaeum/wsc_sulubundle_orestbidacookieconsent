@@ -15,6 +15,7 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Migrations;
 
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\Migrations\Exception\SkipMigration;
 use Doctrine\Migrations\Query\Query;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
@@ -37,6 +38,17 @@ final class Version20261109200000Test extends TestCase
     public function testDownDropsTable(): void
     {
         self::assertSame(['DROP TABLE wsc_consent_webspace_settings'], $this->getPlannedSql('down'));
+    }
+
+    public function testUpIsSkippedWhenTableAlreadyExists(): void
+    {
+        $schema = new Schema();
+        $schema->createTable('wsc_consent_webspace_settings')->addColumn('id', 'integer');
+
+        $migration = $this->createMigration();
+
+        $this->expectException(SkipMigration::class);
+        $migration->up($schema);
     }
 
     public function testDescriptionIsSet(): void

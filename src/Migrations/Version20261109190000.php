@@ -33,6 +33,9 @@ final class Version20261109190000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // A fresh project builds the schema with sulu:build before the migrations run
+        $this->skipIf($schema->hasTable('wsc_consent_cookie'), 'The cookie tables already exist.');
+
         $this->addSql(<<<'SQL'
             CREATE TABLE wsc_consent_cookie (
               technical_name VARCHAR(191) NOT NULL,
