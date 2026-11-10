@@ -13,35 +13,39 @@ DSGVO-konformer Cookie-Consent für **Sulu 3** auf Basis der
 Das Bundle macht **nur Consent**. Tracking, DataLayer und Tool-Anbindungen (z. B. Matomo,
 OpenPanel, WalkerOS) gehören in eigene Bundles, die sich an die JS-Schnittstelle hängen.
 
----
-
-## Projektstand
-
-**Phase 1 (Grundgerüst) — in Arbeit.** Fahrplan: Issue #1 (Roadmap) im Forgejo-Repository.
-Der Funktionsumfang wird schrittweise aus dem Vorgänger-Bundle
-`wsc_sulubundle_consentanalytics` übernommen.
-
 | Bereich | Umfang |
 |---|---|
-| Datenmodell und Admin | Sulu-Kategorien, Cookies mit Sub-Cookies, Einstellungen pro Webspace, Standard-Datensatz, JSON-Import/-Export |
-| Frontend | Banner (Position, Layout, Theme, Farben), mehrsprachiger Konfigurations-Endpunkt, Einstellungen-Button, Rechtstext-Links, Script- und Iframe-Blockierung |
-| Analytics | Consent-aware Sulu-Analytics-Templates, Google Consent Mode v2, konfigurierbares Kategorie-Mapping |
+| Datenmodell und Admin | Sulu-Kategorien, Cookies mit Sub-Cookies, Einstellungen pro Webspace, Standard-Datensatz (10 Cookies), JSON-Import/-Export |
+| Frontend | Banner (Position, Layout, Theme, Farben), mehrsprachiger und HTTP-cachefähiger Konfigurations-Endpunkt, Einstellungen-Button, Rechtstext-Links aus der Sulu-Navigation, Script- und Iframe-Blockierung |
+| Analytics | Consent-aware Sulu-Analytics-Templates (`google`, `google_tag_manager`, `matomo`, `custom`), Google Consent Mode v2, konfigurierbares Kategorie-Mapping |
 
 ---
 
 ## Anforderungen
 
 - PHP >= 8.4
-- Sulu ^3.0 (Symfony 7, Doctrine, Twig)
+- Sulu ^3.0 (Symfony 7, Doctrine, Twig, `SuluCategoryBundle`)
 - MariaDB oder MySQL, wie vom Sulu-Projekt vorgegeben
+- Node.js/npm für den Sulu-Admin-Build des Projekts
 
 ## Installation
 
+Die Schritte gelten für ein bestehendes Sulu-3-Projekt. Details zu jedem Schritt stehen in
+[docs/setup.md](docs/setup.md) und [docs/frontend.md](docs/frontend.md).
+
+### 1. Paket einbinden
+
+Das Paket liegt im Forgejo-Repository und wird als VCS-Repository eingetragen
+(`git.domain.xx` durch die eigene Forgejo-Adresse ersetzen):
+
 ```bash
-composer require wsc/sulu-orestbida-cookie-consent-bundle
+composer config repositories.wsc-orestbida-cookie-consent vcs \
+    https://git.domain.xx/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent.git
+composer require wsc/sulu-orestbida-cookie-consent-bundle:^2026.11
 ```
 
-Symfony Flex registriert das Bundle in `config/bundles.php`. Ohne Flex von Hand eintragen:
+Welche Versionsangabe passt, steht unter [Versionen](#versionen).
+Symfony Flex trägt das Bundle in `config/bundles.php` ein. Ohne Flex von Hand ergänzen:
 
 ```php
 // config/bundles.php
@@ -51,8 +55,75 @@ return [
 ];
 ```
 
-Weitere Schritte (Migrationen, Admin-Build, Twig-Einbindung) folgen mit den jeweiligen
-Issues und werden hier ergänzt.
+### 2. Routen einbinden
+
+```yaml
+# config/routes/wsc_orestbida_cookie_consent.yaml
+wsc_orestbida_cookie_consent_admin_api:
+    resource: "@WSCSuluOrestbidaCookieConsentBundle/Resources/config/routing_admin_api.yaml"
+    prefix: /admin/api/wsc
+```
+
+```yaml
+# config/routes/wsc_orestbida_cookie_consent_website.yaml
+wsc_orestbida_cookie_consent_website:
+    resource: "@WSCSuluOrestbidaCookieConsentBundle/Resources/config/routing_website.yaml"
+    type: portal
+```
+
+Die Website-Route muss vom Typ `portal` sein, sonst fehlen Webspace und Sprache.
+
+### 3. Datenbank und Standard-Cookies
+
+```bash
+bin/console doctrine:migrations:migrate
+bin/console wsc:cookie-consent:import-defaults
+bin/console assets:install public
+```
+
+Die Migrationen legen die Tabellen `wsc_consent_*` und die fünf Consent-Kategorien an.
+Der Import der Standard-Cookies läuft nur bei leerer Cookie-Tabelle.
+
+### 4. Admin-Build
+
+```js
+// assets/admin/app.js
+import 'sulu-wsc-orestbida-cookie-consent-bundle';
+```
+
+```json
+// assets/admin/package.json → "dependencies"
+"sulu-wsc-orestbida-cookie-consent-bundle": "file:../../vendor/wsc/sulu-orestbida-cookie-consent-bundle/src/Resources/js"
+```
+
+```bash
+cd assets/admin && npm install && npm run build
+```
+
+### 5. Berechtigungen
+
+Im Sulu-Admin unter Einstellungen → Benutzerrollen der Rolle die Kontexte
+„Cookie Consent" (Cookies) und je Webspace „Cookie Consent" geben. Danach erscheinen der
+Navigationspunkt und der Webspace-Tab.
+
+### 6. Banner im Theme ausgeben
+
+```twig
+{# templates/base.html.twig #}
+<head>
+    {{ wsc_consent_head() }}   {# nur nötig, wenn der Consent Mode v2 an ist #}
+    …
+</head>
+<body>
+    …
+    {{ wsc_cookie_consent() }}
+</body>
+```
+
+### 7. Cookies dem Webspace zuordnen
+
+Unter Webspaces → Webspace → „Cookie Consent" die Cookies anhaken, die auf der Website
+wirklich genutzt werden. **Ohne Häkchen erscheint ein Cookie nicht im Banner** (Default-Deny).
 
 ## Konfiguration
 
@@ -62,26 +133,42 @@ wsc_sulu_orestbida_cookie_consent:
     enabled: true   # Banner-Ausgabe auf der Website
 ```
 
-Aktuelle Optionen mit Standardwerten:
+Darstellung, Button-Texte und Rechtstext-Links pflegt der Webspace-Tab, den Google Consent
+Mode v2 schaltet die Bundle-Konfiguration ein ([docs/consent-mode.md](docs/consent-mode.md)).
+Alle Optionen mit Standardwerten:
 
 ```bash
 bin/console config:dump-reference wsc_sulu_orestbida_cookie_consent
 ```
 
+Banner-Texte kommen aus den Symfony-Translations (`wsc.consent.*`) und lassen sich im
+Projekt überschreiben ([docs/frontend.md](docs/frontend.md)).
+
 ## Versionen
 
 Releases folgen dem Format **`vYYYY-MM-X`** (Jahr, Monat, laufende Nummer im Monat,
-z. B. `v2026-11-1`). Die empfohlene Composer-Versionsangabe wird mit dem ersten Release
-dokumentiert.
+z. B. `v2026-11-1`). Composer liest das Format als Datumsversion (`v2026-11-1` wird zu
+`2026.11.1`). Die Versionsnummer sagt nichts über die Art der Änderung, Hinweise auf
+Änderungen stehen in den Release-Notizen des jeweiligen Releases.
+
+| Angabe | Wirkung |
+|---|---|
+| `^2026.11` (empfohlen) | alle Releases ab November 2026 bis Ende 2026; ins nächste Jahr wechselt man bewusst |
+| `2026.11.*` | nur Releases des Monats November 2026 |
+| `>=2026.11` | jedes spätere Release, auch über Jahresgrenzen |
 
 ## Dokumentation
 
-- [docs/setup.md](docs/setup.md) — DDEV-Testprojekt und Arbeitsablauf
+- [docs/setup.md](docs/setup.md) — Einbindung, Admin-Build, Import/Export, Deinstallation
+- [docs/frontend.md](docs/frontend.md) — Banner im Theme, CSP, Script-Blockierung, Analytics, Cache
+- [docs/consent-mode.md](docs/consent-mode.md) — Google Consent Mode v2
+- [docs/js-api.md](docs/js-api.md) — JS-Schnittstelle für Folge-Bundles
 - [docs/architecture.md](docs/architecture.md) — Aufbau und Entscheidungen
-- [CICD-Actions.md](CICD-Actions.md) — Pipeline und lokale Prüfung
 
 ## Lizenz
 
 GNU Affero General Public License v3 (AGPL-3.0-or-later), siehe [LICENSE](LICENSE).
+Die gebündelte CookieConsent-Library steht unter MIT-Lizenz (siehe
+[docs/frontend.md](docs/frontend.md)).
 
 (c) Christian Säum — Web-SEO-Consulting.eu
