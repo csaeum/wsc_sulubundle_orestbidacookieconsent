@@ -151,10 +151,10 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Werkzeuge (git, unzip)
+      - name: Werkzeuge (git, unzip, curl)
         run: |
           timeout 300 apt-get update -qq
-          timeout 300 apt-get install -y -qq --no-install-recommends git unzip ca-certificates >/dev/null
+          timeout 300 apt-get install -y -qq --no-install-recommends git unzip curl ca-certificates >/dev/null
 
       - name: Checkout (ohne externe Action)
         env:
@@ -174,5 +174,47 @@ jobs:
           git archive --format=zip --prefix="${BUNDLE_DIR}/" -o "${ZIP_NAME}" HEAD
           echo "Inhalt von ${ZIP_NAME}:"
           unzip -l "${ZIP_NAME}"
-          echo "Paket gebaut, aber noch nicht veröffentlicht (folgt mit #28)."
+
+          # Das Paket darf nur composer.json, LICENSE, README.md und src/ enthalten.
+          ENTRIES="$(unzip -Z1 "${ZIP_NAME}" | sed "s#^${BUNDLE_DIR}/##" | grep -v '^$')"
+          UNEXPECTED="$(printf '%s\n' "${ENTRIES}" | grep -vE '^(composer\.json|LICENSE|README\.md|src/.*)$' || true)"
+          if [ -n "${UNEXPECTED}" ]; then
+            echo "Unerwartete Dateien im Paket:"
+            printf '%s\n' "${UNEXPECTED}"
+            exit 1
+          fi
+          for REQUIRED in composer.json LICENSE README.md src/; do
+            printf '%s\n' "${ENTRIES}" | grep -qx "${REQUIRED}" || { echo "Fehlt im Paket: ${REQUIRED}"; exit 1; }
+          done
+
+          echo "ZIP_NAME=${ZIP_NAME}" >> "${GITHUB_ENV}"
+
+      - name: Forgejo-Release anlegen und Paket anhängen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          API="${GITHUB_SERVER_URL}/api/v1/repos/${GITHUB_REPOSITORY}"
+          AUTH="Authorization: token ${GITHUB_TOKEN}"
+
+          # Neues Release anlegen; existiert es schon (erneuter Lauf), das vorhandene verwenden.
+          BODY="$(printf '{"tag_name":"%s","name":"%s","body":"Composer-Paket (git archive des Tags). Installation und Versions-Constraints: siehe README.md."}' "${GITHUB_REF_NAME}" "${GITHUB_REF_NAME}")"
+          CODE="$(curl -sS -o release.json -w '%{http_code}' -X POST "${API}/releases" -H "${AUTH}" -H 'Content-Type: application/json' -d "${BODY}")"
+          if [ "${CODE}" = "409" ] || [ "${CODE}" = "422" ]; then
+            curl -sS -f -o release.json "${API}/releases/tags/${GITHUB_REF_NAME}" -H "${AUTH}"
+          elif [ "${CODE}" != "201" ]; then
+            echo "Release konnte nicht angelegt werden (HTTP ${CODE}):"
+            cat release.json
+            exit 1
+          fi
+          RELEASE_ID="$(php -r 'echo json_decode(file_get_contents("release.json"), true)["id"];')"
+          test -n "${RELEASE_ID}"
+
+          # Gleichnamiges Asset eines früheren Laufs entfernen, dann das Paket hochladen.
+          curl -sS -f "${API}/releases/${RELEASE_ID}/assets" -H "${AUTH}" -o assets.json
+          OLD_ID="$(php -r '$n = getenv("ZIP_NAME"); foreach (json_decode(file_get_contents("assets.json"), true) as $a) { if ($a["name"] === $n) { echo $a["id"]; } }')"
+          if [ -n "${OLD_ID}" ]; then
+            curl -sS -f -X DELETE "${API}/releases/${RELEASE_ID}/assets/${OLD_ID}" -H "${AUTH}"
+          fi
+          curl -sS -f -X POST "${API}/releases/${RELEASE_ID}/assets?name=${ZIP_NAME}" -H "${AUTH}" -F "attachment=@${ZIP_NAME}" -o /dev/null
+          echo "Release ${GITHUB_REF_NAME} mit Asset ${ZIP_NAME} angelegt."
 # ci.yml - WSC Sulu Orestbida Cookie Consent Bundle - END

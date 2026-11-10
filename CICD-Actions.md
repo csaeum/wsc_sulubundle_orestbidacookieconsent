@@ -10,8 +10,8 @@ Zwei Stufen, wie in den globalen Git-Regeln festgelegt:
 Der Mirror nach GitHub ist **kein CI-Job**, sondern ein Push-Mirror in den
 Forgejo-Repo-Einstellungen (Einrichtung siehe globale `git.md`). Codeberg wird nicht genutzt.
 
-> **Stand:** Stufe 1 umgesetzt (#5). Der Release-Job baut das Paket zunächst nur zur
-> Kontrolle; scharf geschaltet wird er mit #28. Stufe 2 folgt mit #6.
+> **Stand:** Stufe 1 umgesetzt (#5), der Release-Job ist scharf geschaltet (#28): Er prüft
+> den Paketinhalt und hängt das Paket an das Forgejo-Release. Stufe 2 siehe unten (#6).
 
 ---
 
@@ -21,7 +21,7 @@ Forgejo-Repo-Einstellungen (Einrichtung siehe globale `git.md`). Codeberg wird n
 |---|---|---|
 | `php` | jeder Push | `composer audit`, php-cs-fixer Dry-Run (`@PSR12` **und AGPL-Header**), PHPStan **Level 8**, PHPUnit |
 | `sicherheit` | jeder Push | Gitleaks (komplette Historie), Trivy, Semgrep |
-| `build-release` | nur Tags `v*`, nur wenn beide Gates grün | Paket per `git archive` bauen; Veröffentlichung ab #28 |
+| `build-release` | nur Tags `v*`, nur wenn beide Gates grün | Paket per `git archive` bauen, Inhalt prüfen, Forgejo-Release anlegen und das ZIP als Asset anhängen |
 
 `php` läuft im Container `php:8.4-cli` und löst die Abhängigkeiten **einmal** auf; jeder
 Prüfschritt hat `if: ${{ !cancelled() }}`, damit alle Befunde in einem Lauf sichtbar sind.
@@ -219,6 +219,8 @@ git tag -a v2026-11-1 -m "Release v2026-11-1"
 git push origin v2026-11-1
 ```
 
-`build-release` baut das Paket und zeigt den Inhalt; ab #28 wird es zusätzlich als
-Asset an das Forgejo-Release gehängt. Der Push-Mirror überträgt Code und Tag nach GitHub,
-dort startet die Release-Prüfung (Stufe 2).
+`build-release` baut das Paket, bricht ab, wenn es etwas anderes enthält als `composer.json`,
+`LICENSE`, `README.md` und `src/`, legt über die Forgejo-API das Release zum Tag an und hängt das
+ZIP als Asset an (`curl` mit `GITHUB_TOKEN`). Bei einem erneuten Lauf für denselben Tag wird das
+vorhandene Release verwendet und das gleichnamige Asset ersetzt. Der Push-Mirror überträgt Code
+und Tag nach GitHub, dort startet die Release-Prüfung (Stufe 2).
