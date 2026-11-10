@@ -15,6 +15,7 @@ namespace WSC\SuluOrestbidaCookieConsentBundle\Tests\Migrations;
 
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\Migrations\Exception\SkipMigration;
 use Doctrine\Migrations\Query\Query;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
@@ -81,6 +82,17 @@ final class Version20261109190000Test extends TestCase
             ],
             $statements,
         );
+    }
+
+    public function testUpIsSkippedWhenTableAlreadyExists(): void
+    {
+        $schema = new Schema();
+        $schema->createTable('wsc_consent_cookie')->addColumn('id', 'integer');
+
+        $migration = $this->createMigration();
+
+        $this->expectException(SkipMigration::class);
+        $migration->up($schema);
     }
 
     public function testDescriptionIsSet(): void
