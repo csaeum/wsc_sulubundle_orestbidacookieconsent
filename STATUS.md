@@ -3,26 +3,18 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-11-10
+## Aktueller Stand — 2026-11-10 (nach dem ersten Release)
 
-**Aktives Issue:** #27 — Gesamt-Verifikation im DDEV (Phase 5), bis auf #6 belegt. `main` enthält jetzt auch den
-scharfen Release-Job (#28, PR #56). Dieser Branch `docs/status-2026-11-10` enthält nur diese Datei.
-**Erledigt diese Sitzung:** Akzeptanzkriterien fast aller Issues im DDEV belegt, Clean-Install bestanden, Test-Webspace
-um `fr` und Datenschutz-Seiten erweitert, #28 umgesetzt und mit Wegwerf-Tag getestet (Release mit Asset entstand,
-danach Release und Tag gelöscht, auch auf GitHub).
-**Nächster Schritt:** Christian prüft in GitHub → Actions: (a) für normale Pushes läuft kein Release-Workflow (#6),
-(b) der Wegwerf-Tag `v2026-11-test` hat `Release-Checks` gestartet (#28, zweites Kriterium). Danach #27 schließen,
-dann #29 (Doku und erstes Release), #41, #44. Stand der Haken:
-- vollständig abgehakt: #3, #4, #5, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #46
-- offen nur noch #6 "Release-Workflow startet nicht bei Pushes" (Christian: GitHub → Actions ansehen, per MCP
-  nicht lesbar). #17 und #20 sind seit dem Nachtrag belegt: Test-Webspace hat jetzt `fr` und eine Datenschutz-Seite
-  je Sprache (en `/privacy`, de `/datenschutzerklaerung`, fr `/confidentialite`).
-- Clean-Install im DDEV am 2026-11-10 bestanden (Details im Kommentar zu #27). Snapshot `vor-clean-install-2026-11-10`
-  liegt im DDEV-Projekt; im Test-Webspace sind jetzt alle 10 Standard-Cookies zugeordnet.
-- Geprüft wurde über die Admin-API aus der angemeldeten Browser-Sitzung; die React-Formulare selbst
-  (Webspace-Tab, Kategorie-Modul) wurden nicht per Klick getestet.
+**Aktives Issue:** #41 — Standard-Datensatz: Laufzeiten und Zwecke in en/fr übersetzen, danach #44 (Cache-Busting der
+Frontend-Assets). Beide sind Bugs für das nächste Release `v2026-11-2`.
+**Erledigt:** Phasen 1 bis 5 und #27 (Gesamt-Verifikation) sind belegt und geschlossen. Release-Job (#28) und Doku/Release (#29)
+sind fertig: Das erste Release `v2026-11-1` (Tag auf `767817b`) liegt in Forgejo mit ZIP-Asset, der Tag ist auf GitHub gespiegelt.
+Die Installationsprobe in einem frischen DDEV-Projekt fand einen Fehler (Migrationen nach `sulu:build`), behoben in PR #57.
+**Nächster Schritt:** #41 umsetzen (`src/Resources/data/default-cookies.json`), dann #44. Christian prüft in GitHub → Actions,
+ob `Release-Checks` für `v2026-11-1` gestartet ist (per MCP nicht lesbar).
 **Blocker / Offene Fragen:** keine. Beim ersten Prod-Deployment einmal prüfen: Admin-Speichern entwertet den
 HTTP-Cache wirklich (Listener `ConsentCacheInvalidator`, im DDEV nur per `PURGETAGS` belegt).
+Nicht per Klick getestet: die React-Formulare (Webspace-Tab, Kategorie-Modul), geprüft nur über die Admin-API.
 Bekannt, nicht im Bundle behebbar: `/admin/api/wsc/webspace-consent?webspace=<unbekannt>` liefert 500
 ("getLocalization() on null"), der Fehler entsteht in Sulus Webspace-Behandlung vor dem Controller.
 Möglicher Folge-Issue: Option `respectGpc` der Library wird noch nicht angeboten.
@@ -51,6 +43,11 @@ Möglicher Folge-Issue: Option `respectGpc` der Library wird noch nicht angebote
   aufruft (Prod-Cache vorher mit `APP_ENV=prod APP_DEBUG=1 bin/websiteconsole cache:clear`).
   Treffer erst im **zweiten Prozess** sichtbar. Entwertung per Request-Methode `PURGETAGS` mit
   Header `X-Cache-Tags` von `REMOTE_ADDR` 127.0.0.1. Danach Skripte und `var/cache/*/prod` löschen.
+- Die CI braucht mit Tag-Lauf rund 15 Minuten: Der Trivy-Download vom Release dauert zeitweise knapp 10 Minuten,
+  Läufe stehen nacheinander in der Warteschlange des einen Runners (Branch-Lauf, `main`-Lauf, Tag-Lauf).
+- Frisches Sulu-Projekt: `sulu:build dev` legt die Bundle-Tabellen schon an. Die Tabellen-Migrationen überspringen sich
+  deshalb (`skipIf`) und bleiben in `migrations:status` als „New“ stehen — das ist gewollt.
+- Composer liest `vYYYY-MM-X` als Datumsversion (`2026.11.1`); empfohlene Angabe `^2026.11`.
 - Nach Änderungen am Frontend-JS lädt der Browser im DDEV oft die alte Fassung (keine
   Asset-Version, #44) — mit `fetch(url, {cache: 'reload'})` oder harter Aktualisierung prüfen.
 - `/de` liefert im DDEV 404 (keine deutsche Startseite angelegt) — Banner-Tests auf `/`.
