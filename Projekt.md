@@ -3,7 +3,6 @@
 **Repository:** `Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` (Forgejo: git.domain.xx)
 **Autor:** Christian Säum – Christian.Saeum@Web-SEO-Consulting.eu
 **Lizenz:** AGPL-3.0-or-later (GNU Affero General Public License v3)
-**Herkunft:** Ausgegliedert aus `Sulu-Bundles/wsc_sulubundle_consentanalytics`
 
 ---
 
@@ -16,11 +15,6 @@ die Consent-Kategorien über die **Sulu-eigene Kategorieverwaltung**.
 Das Bundle macht **nur Consent**. Es entscheidet, *ob* ein Script oder Analytics-Eintrag
 geladen werden darf, erzeugt aber selbst keine Tracking-Events. Tracking, DataLayer und
 Tool-Anbindungen sind Aufgabe eines separaten Bundles (siehe „Abgrenzung").
-
-| Herkunft | Funktion |
-|---|---|
-| `SW-Plugins/wsc_swplugin_cookieorestbida` (Shopware 6) | Fachliche Vorlage: Cookie-Consent mit Orestbida v3, Standard-Datensatz |
-| `Sulu-Bundles/wsc_sulubundle_consentanalytics` | Bereits umgesetzter Sulu-Code der Consent-Säule, wird übernommen |
 
 ---
 
@@ -111,35 +105,11 @@ vorhandenen Einträge der Sulu-Analytics-Verwaltung consent-aware aus.
 
 | Thema | Wohin |
 |---|---|
-| GA4-DataLayer, Event-Konfiguration (`EventConfig`/`EventField`), Platzhalter, Hashing, CMS-Events | Späteres eigenes Bundle (DataLayer oder WalkerOS) |
+| GA4-DataLayer, Event-Konfiguration, Platzhalter, Hashing, CMS-Events | Späteres eigenes Bundle (DataLayer oder WalkerOS) |
 | Dispatcher (Matomo, OpenPanel, OpenReplay) | Späteres eigenes Bundle (DataLayer oder WalkerOS) |
 | E-Commerce-/Sylius-Adapter | Nicht Teil dieses Bundles |
 | Eigene GTM-/Matomo-ID-Felder | Nicht nötig, Sulu-Analytics-Verwaltung wird genutzt |
 | Eigene Kategorie-Tabellen | Nicht nötig, Sulu-Kategorieverwaltung wird genutzt |
-
-Die DataLayer-Teile im Quell-Bundle (`EventConfig`, `EventField`, `EventConfigController`,
-`DatalayerEventDetail`, zugehörige Migration und Tests) werden **nicht** übernommen.
-
----
-
-## Phasen
-
-Jede Phase wird ein Forgejo-Milestone, jede Aufgabe ein Issue. Die Phasen tragen **keine**
-festen Versionsnummern — die Version ergibt sich aus dem Release-Datum (siehe
-„Versionierung").
-
-| Phase | Inhalt |
-|---|---|
-| 1 – Grundgerüst | Bundle-Skeleton, Doku-Grundgerüst, Code-Qualität, CI, DDEV-Testprojekt, Admin-JS-Build-Kette |
-| 2 – Datenmodell und Admin | Sulu-Kategorien per Migration, Cookie-Entities, Admin-Modul, Webspace-Einstellungen, Standarddaten, Import/Export |
-| 3 – Consent-Frontend | CookieConsent v3, Darstellung, Endpunkt, Übersetzungen, Rechtstext-Links, Script-Blockierung |
-| 4 – Sulu-Analytics und Consent Mode v2 | Analytics-Templates, Consent Mode v2, Kategorie-Mapping |
-| 5 – Schnittstelle und QA | JS-Consent-Schnittstelle, HTTP-Cache, Gesamt-Verifikation im DDEV |
-| 6 – Release | Release-Job scharf schalten, GitHub-Release-Workflow, Doku-Finalisierung |
-
-Da der Grossteil des Codes aus dem Quell-Bundle stammt, besteht die Arbeit in den Phasen
-2–4 überwiegend aus **Übernehmen, Umbenennen (Namespace, Lizenz-Header) und Verifizieren**,
-nicht aus Neuentwicklung.
 
 ---
 
@@ -150,9 +120,8 @@ nicht aus Neuentwicklung.
 - Nach jedem abgeschlossenen Bugfix oder Feature wird `X` um eins erhöht; im neuen Monat
   beginnt `X` wieder bei `1`
 - Ersetzt für dieses Projekt das globale Schema `x.x.PATCH`
-- Composer akzeptiert das Format als Tag-Version (geprüft mit `composer validate`); welche
-  Versions-Constraints Projekte zum Einbinden nutzen, wird beim ersten Release festgelegt
-  und in der `README.md` dokumentiert
+- Composer liest das Format als Datumsversion (`v2026-11-1` wird zu `2026.11.1`); die
+  empfohlenen Versions-Constraints stehen in der `README.md`
 
 ---
 
@@ -182,7 +151,7 @@ nicht aus Neuentwicklung.
 
 ---
 
-## Projektstruktur (Soll-Zustand nach Phase 1)
+## Projektstruktur
 
 ```
 ~/Entwicklungsumgebung/Forgejo/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent/  ← Bundle-Quellcode
@@ -204,7 +173,7 @@ src/
   Resources/translations/      # wsc.consent.* (de, en, fr)
   Resources/views/             # Twig-Templates (Analytics-Overrides, Banner)
 tests/
-docs/                          # setup.md, architecture.md, consent-mode.md, js-api.md
+docs/                          # setup.md, architecture.md, frontend.md, consent-mode.md, js-api.md
 .forgejo/workflows/            # CI-Pipeline (Stufe 1)
 .github/workflows/             # Release-Prüfung (Stufe 2, nur Tags)
 ```
@@ -213,16 +182,18 @@ docs/                          # setup.md, architecture.md, consent-mode.md, js-
 
 ## Dokumentation im Repository
 
-| Datei | Inhalt | Status |
-|---|---|---|
-| `README.md` | Zweck, Voraussetzungen, Installation, Konfiguration | geplant (Phase 1) |
-| `Projekt.md` | diese Datei — Zweck, Eckdaten, Funktionsumfang, Phasen, Regeln | **vorhanden** |
-| `AGENTS.md` / `CLAUDE.md` | Verweis auf die globalen Regeln und die Projektdateien | **vorhanden** |
-| `STATUS.md` | Übergabe-Mechanismus: aktueller Stand, nächster Schritt, Stolperfallen | **vorhanden** |
-| `CICD-Actions.md` | CI/CD-Pipeline (Forgejo Stufe 1, GitHub Stufe 2) | **vorhanden** (Pipeline selbst folgt in Phase 1) |
-| `docs/setup.md` | DDEV-Testprojekt und Einbindung des Bundles | geplant (Phase 1) |
-| `docs/architecture.md` | Aufbau, Sulu-Kategorien, Sulu-Analytics-Integration | geplant (Phase 1) |
-| `docs/js-api.md` | JS-Consent-Schnittstelle für Folge-Bundles | geplant (Phase 5) |
+| Datei | Inhalt |
+|---|---|
+| `README.md` | Zweck, Voraussetzungen, Installation, Konfiguration, Versionsangabe |
+| `Projekt.md` | diese Datei — Zweck, Eckdaten, Funktionsumfang, Abgrenzung, Regeln |
+| `AGENTS.md` / `CLAUDE.md` | Verweis auf die globalen Regeln und die Projektdateien |
+| `STATUS.md` | Übergabe: aktueller Stand, nächster Schritt, Stolperfallen, Regeln ohne Test |
+| `CICD-Actions.md` | CI/CD-Pipeline (Forgejo Stufe 1, GitHub Stufe 2) |
+| `docs/setup.md` | Einbindung, Arbeitsablauf im DDEV, Admin-Build, Import/Export, Deinstallation |
+| `docs/architecture.md` | Aufbau, Abgrenzung, Datenfluss, getroffene Entscheidungen |
+| `docs/frontend.md` | Banner im Theme, CSP, Script-Blockierung, Analytics, Cache, Library |
+| `docs/consent-mode.md` | Google Consent Mode v2 |
+| `docs/js-api.md` | JS-Consent-Schnittstelle für Folge-Bundles |
 
 Entscheidungen werden **mit Begründung** festgehalten, offene Schritte im jeweiligen
 Issue — nicht in dieser Datei. Den lebenden Projektstand liefert immer `STATUS.md`.
