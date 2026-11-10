@@ -100,7 +100,7 @@
                     "legalBasis": null,
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://business.safety.google/privacy/",
-                    "collectedData": "Informations sur le navigateur; Parcours de clics; Date et heure de la visite; Informations de localisation; Fournisseur d’accès à Internet; Informations sur l’appareil; URL de provenance (referrer); Résolution d’écran; Mouvements de la souris; Adresse IP anonymisée; Durée de la visite; Données du compte; Taux de rebond; Téléchargements; Données comportementales; Mises à jour de l’application",
+                    "collectedData": "Informations sur le navigateur; Parcours de clics; Date et heure de la visite; Informations de localisation; Fournisseur d'accès à Internet; Informations sur l'appareil; URL de provenance (referrer); Résolution d'écran; Mouvements de la souris; Adresse IP anonymisée; Durée de la visite; Données du compte; Taux de rebond; Téléchargements; Données comportementales; Mises à jour de l'application",
                     "purpose": "Analyse; Marketing; Personnalisation; Remarketing; Diffusion efficace des annonces publicitaires"
                 }
             },
@@ -252,8 +252,8 @@
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://business.safety.google/privacy/",
-                    "collectedData": "Informations sur le navigateur; Date et heure de la visite; Adresse IP; Informations sur l’appareil; URL de provenance (referrer); Pages visitées; Identifiant publicitaire; Durée de la visite; Contenu qui intéresse l’utilisateur; Utilisation du site web; Autres informations sur l’utilisation des sites web",
-                    "purpose": "Publicité; Diffusion de contenus; Amélioration du service; Paiement; Cloud computing; Remarketing; Suivi des actions de l’utilisateur; Retours d’information; Analyse du parcours utilisateur; Exécution du contrat; Mise à disposition de solutions logicielles; Mise à disposition d’une place de marché pour des données étiquetées"
+                    "collectedData": "Informations sur le navigateur; Date et heure de la visite; Adresse IP; Informations sur l'appareil; URL de provenance (referrer); Pages visitées; Identifiant publicitaire; Durée de la visite; Contenu qui intéresse l'utilisateur; Utilisation du site web; Autres informations sur l'utilisation des sites web",
+                    "purpose": "Publicité; Diffusion de contenus; Amélioration du service; Paiement; Cloud computing; Remarketing; Suivi des actions de l'utilisateur; Retours d'information; Analyse du parcours utilisateur; Exécution du contrat; Mise à disposition de solutions logicielles; Mise à disposition d'une place de marché pour des données étiquetées"
                 }
             },
             "items": [
@@ -440,7 +440,7 @@
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://business.safety.google/privacy/",
-                    "collectedData": "Date et heure de la visite; Adresse IP; URL de provenance (referrer); Type de navigateur; Langue du navigateur; Identifiant du cookie; Comportement de l’utilisateur; Annonces cliquées; Requête web",
+                    "collectedData": "Date et heure de la visite; Adresse IP; URL de provenance (referrer); Type de navigateur; Langue du navigateur; Identifiant du cookie; Comportement de l'utilisateur; Annonces cliquées; Requête web",
                     "purpose": "Analyse; Diffusion de contenus; Amélioration du service; Cloud computing; Protection contre les robots; Mesure du succès des campagnes marketing; Suivi des conversions; Gestion des données clients; Analyse du comportement des clients; Contenus publicitaires personnalisés; Optimisation des conversions"
                 }
             },
@@ -575,7 +575,7 @@
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://business.safety.google/privacy/",
                     "collectedData": "Données agrégées sur le déclenchement des balises; Aucune donnée collectée",
-                    "purpose": "Gestion des balises; Fonctionnalité; Génération de leads; Gestion des balises du site web; Analyse du réseau; Gestion des balises et scripts de ce site web; Garantie d’une utilisation confortable de notre site web"
+                    "purpose": "Gestion des balises; Fonctionnalité; Génération de leads; Gestion des balises du site web; Analyse du réseau; Gestion des balises et scripts de ce site web; Garantie d'une utilisation confortable de notre site web"
                 }
             },
             "items": [
@@ -726,8 +726,8 @@
                     "legalBasis": "consent",
                     "processingLocation": "germany",
                     "privacyPolicyUrl": null,
-                    "collectedData": "Adresse IP; Données d’utilisation; Système d’exploitation de l’appareil; URL de provenance (referrer); Type de navigateur; Localisation géographique; Langue du navigateur; Résolution d’écran; Type d’appareil; Nombre de visites; Sous-pages visitées",
-                    "purpose": "Analyse; Optimisation; Amélioration du service; Personnalisation; Gestion des balises; Cloud computing; Protection contre les robots; Sécurité du site web; Suivi des conversions; Distribution audio en ligne; Activation des téléchargements; Hébergement web; Analyse web; Mise à disposition d’une place de marché pour des données étiquetées"
+                    "collectedData": "Adresse IP; Données d'utilisation; Système d'exploitation de l'appareil; URL de provenance (referrer); Type de navigateur; Localisation géographique; Langue du navigateur; Résolution d'écran; Type d'appareil; Nombre de visites; Sous-pages visitées",
+                    "purpose": "Analyse; Optimisation; Amélioration du service; Personnalisation; Gestion des balises; Cloud computing; Protection contre les robots; Sécurité du site web; Suivi des conversions; Distribution audio en ligne; Activation des téléchargements; Hébergement web; Analyse web; Mise à disposition d'une place de marché pour des données étiquetées"
                 }
             },
             "items": [
@@ -806,8 +806,8 @@
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://www.facebook.com/privacy/explanation",
-                    "collectedData": "Informations sur le navigateur; Informations de localisation; Adresse IP; Données d’utilisation; Système d’exploitation de l’appareil; Informations sur l’appareil; URL de provenance (referrer); Type de navigateur; User-Agent; Localisation géographique; Identifiant d’utilisateur Facebook; En-têtes HTTP; Pages visitées; Interactions avec la publicité, les services et les produits; Comportement de l’utilisateur; Annonces consultées; Contenu consulté; Éléments cliqués; Informations marketing; Identifiant du pixel; Données spécifiques au pixel; Informations sur les cookies Facebook; Comportement d’utilisation et de clic; Identifiant de l’appareil; Données personnalisées non confidentielles; Succès des campagnes marketing; Objectifs de conversion; Identifiant du visiteur",
-                    "purpose": "Publicité; Analyse; Mise à disposition de polices; Amélioration du service; Marketing; Personnalisation; Gestion des balises; Paiement; Cloud computing; Protection contre les robots; Fonctionnalité; Retargeting; Sécurité du site web; Suivi des conversions; Recommandations; Protection des acheteurs; Retours d’information; Suivi; Géolocalisation; Acceptation du suivi; Analyse du comportement des clients; Analytique; Résultats de recherche; Mesure du succès; Mesure des accès; Mesure de la portée; Gestion des balises et scripts de ce site web; Recherche; Identification de la localisation; Génération de leads; Gestion des avis clients; Surveillance du site web; Mise à disposition de chats en ligne; Identifiant de suivi; Facilitation des paiements; Mise à disposition d’une place de marché pour des données étiquetées; Analyse des tendances; Affichage de publicités; Traitement des candidatures; Mise à disposition de solutions logicielles; Publicité numérique; Nouveautés produits; Actualités de l’entreprise; Messages de parrainage; Conception du site web; Création de visuels publicitaires ciblés"
+                    "collectedData": "Informations sur le navigateur; Informations de localisation; Adresse IP; Données d'utilisation; Système d'exploitation de l'appareil; Informations sur l'appareil; URL de provenance (referrer); Type de navigateur; User-Agent; Localisation géographique; Identifiant d'utilisateur Facebook; En-têtes HTTP; Pages visitées; Interactions avec la publicité, les services et les produits; Comportement de l'utilisateur; Annonces consultées; Contenu consulté; Éléments cliqués; Informations marketing; Identifiant du pixel; Données spécifiques au pixel; Informations sur les cookies Facebook; Comportement d'utilisation et de clic; Identifiant de l'appareil; Données personnalisées non confidentielles; Succès des campagnes marketing; Objectifs de conversion; Identifiant du visiteur",
+                    "purpose": "Publicité; Analyse; Mise à disposition de polices; Amélioration du service; Marketing; Personnalisation; Gestion des balises; Paiement; Cloud computing; Protection contre les robots; Fonctionnalité; Retargeting; Sécurité du site web; Suivi des conversions; Recommandations; Protection des acheteurs; Retours d'information; Suivi; Géolocalisation; Acceptation du suivi; Analyse du comportement des clients; Analytique; Résultats de recherche; Mesure du succès; Mesure des accès; Mesure de la portée; Gestion des balises et scripts de ce site web; Recherche; Identification de la localisation; Génération de leads; Gestion des avis clients; Surveillance du site web; Mise à disposition de chats en ligne; Identifiant de suivi; Facilitation des paiements; Mise à disposition d'une place de marché pour des données étiquetées; Analyse des tendances; Affichage de publicités; Traitement des candidatures; Mise à disposition de solutions logicielles; Publicité numérique; Nouveautés produits; Actualités de l'entreprise; Messages de parrainage; Conception du site web; Création de visuels publicitaires ciblés"
                 }
             },
             "items": [
@@ -1102,7 +1102,7 @@
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://policy.pinterest.com/en/privacy-policy",
-                    "collectedData": "Informations sur le navigateur; Parcours de clics; Informations sur les cookies; Date et heure de la visite; Adresse IP; Données d’utilisation; Informations sur l’appareil; Termes de recherche; Localisation géographique; Sites web visités",
+                    "collectedData": "Informations sur le navigateur; Parcours de clics; Informations sur les cookies; Date et heure de la visite; Adresse IP; Données d'utilisation; Informations sur l'appareil; Termes de recherche; Localisation géographique; Sites web visités",
                     "purpose": "Publicité; Analyse; Optimisation; Diffusion de contenus; Amélioration du service; Marketing; Personnalisation; Paiement; Retargeting; Réseaux sociaux; Sécurité du site web; Suivi des conversions"
                 }
             },
@@ -1345,7 +1345,7 @@
                         },
                         "fr": {
                             "duration": "2 ans",
-                            "description": "Enregistre un identifiant de visiteur du lecteur Vimeo pour les statistiques d’utilisation."
+                            "description": "Enregistre un identifiant de visiteur du lecteur Vimeo pour les statistiques d'utilisation."
                         }
                     }
                 }
@@ -1388,8 +1388,8 @@
                     "legalBasis": null,
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://policies.google.com/privacy?hl=en",
-                    "collectedData": "Adresse IP; Informations sur l’appareil; URL de provenance (referrer); Vidéos regardées",
-                    "purpose": "Affichage de vidéos; Amélioration du service; Paiement; Cloud computing; Gestion des sessions; Mise à disposition d’une place de marché pour des données étiquetées"
+                    "collectedData": "Adresse IP; Informations sur l'appareil; URL de provenance (referrer); Vidéos regardées",
+                    "purpose": "Affichage de vidéos; Amélioration du service; Paiement; Cloud computing; Gestion des sessions; Mise à disposition d'une place de marché pour des données étiquetées"
                 }
             },
             "items": [
