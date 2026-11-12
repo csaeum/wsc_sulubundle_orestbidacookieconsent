@@ -173,6 +173,15 @@ gemeinsam nachziehen.
   restart).
 - **Docker-Socket-Rechte:** GID ermitteln (`stat -c '%g' /var/run/docker.sock`) und im
   Compose-Service ergänzen: `group_add: ["<GID>"]`.
+- **apt-Cache (#67):** `apt-cacher-ng` läuft im Runner-LXC als eigenes Compose-Projekt
+  (`/opt/apt-cacher-ng`, Port nur auf der Docker-Bridge `172.17.0.1:3142`). Debian-Anfragen an
+  `deb.debian.org` leitet er auf `ftp.de.debian.org` um (`conf/backends_debian`). Der Runner
+  bindet `/opt/forgejo/data/runner/apt-proxy.conf` schreibgeschützt als
+  `/etc/apt/apt.conf.d/01-wsc-proxy` in jeden Job-Container ein (`container.options` und
+  `valid_volumes` in der Runner-`config.yml`). Damit nutzen alle Repos den Cache ohne
+  Änderung am Workflow; https-Quellen gehen direkt. Aufräumen nachts per
+  `/etc/cron.d/apt-cacher-ng-maint` (`acngtool maint`). Fällt der Cache aus, scheitert
+  `apt-get` in allen Jobs: dann `docker compose up -d` in `/opt/apt-cacher-ng`.
 - Zugangsdaten (z. B. Mirror-Token) nie im Repository — der Mirror-Token wird von
   Christian direkt in den Forgejo-Mirror-Einstellungen hinterlegt.
 
