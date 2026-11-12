@@ -197,11 +197,20 @@ wsc_sulu_orestbida_cookie_consent:
   `openstreetmap` und `carto` dort im Admin selbst anlegen (Angaben siehe
   `src/Resources/data/default-cookies.json`) und dem Webspace zuordnen.
 
-**Geprüft (DDEV `sulu-bundles`, echter `consent_controller` des Themes):** Erstbesuch ohne Freigabe,
-Platzhalter-Event öffnet die Einstellungen, „Alle akzeptieren" gibt `youtube`/`vimeo` frei, nur
-YouTube abwählen nimmt nur `youtube` zurück, alles ablehnen nimmt alles zurück, Neuladen gibt
-sofort aus dem Cookie frei (`reason: init`), Footer-Event, Fallback ohne laufenden Banner (Event
-nicht abgebrochen), Konsolenwarnung für unbekannte Keys.
+**Geprüft (DDEV `sulu-bundles`, Theme `feat/3.0.0@b06d581`, `consent.mode: delegated`):** Testseite mit
+den echten Video-Widgets des Themes (YouTube, Vimeo) und dem Footer-Button „Cookies verwalten":
+
+- Erstbesuch: beide iframes ohne `src`, Klick auf den Platzhalter öffnet die Einstellungen
+- „Alle akzeptieren" im Dialog: beide Videos laden ohne Neuladen der Seite
+- Neuladen: Das YouTube-iframe wird vor `DOMContentLoaded` und vor der Antwort des
+  Konfigurations-Endpunkts angefragt, kein Aufblitzen des Platzhalters (`reason: init`)
+- Footer-Button öffnet die Einstellungen, kein Hinweis „Manager blockiert"
+- Nur YouTube abwählen: nur YouTube zeigt wieder den Platzhalter, danach Vimeo ebenso
+- Banner nicht bereit: Klick auf den Platzhalter wird nicht abgebrochen, das Theme lädt selbst
+- Konsolenwarnung für Theme-Keys ohne Cookie im Webspace, keine Fehler in der Konsole
+
+Hinweis zum Testen: Die Library meldet eine Änderung im Dialog erst nach dem Schließen (rund eine
+Sekunde später). Wer direkt nach dem Klick auf „Speichern" prüft, sieht noch den alten Stand.
 
 ## Sulu-Analytics consent-aware (#22)
 

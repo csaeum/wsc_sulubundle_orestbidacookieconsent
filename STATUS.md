@@ -6,11 +6,11 @@
 ## Aktueller Stand — 2026-11-12 (Arbeit an #65)
 
 **Aktives Issue:** #65 (Adapter für `window.iwConsent` des Tailwind-Theme-Bundles), Branch `feat/iw-consent-adapter`.
-Umgesetzt und im DDEV `sulu-bundles` gegen den echten `consent_controller` des Themes geprüft (siehe `docs/frontend.md`).
+Umgesetzt und im DDEV `sulu-bundles` Ende zu Ende geprüft: echte Video-Widgets des Themes, Modus `delegated` (siehe `docs/frontend.md`). PR #66.
 Die JS-Schnittstelle liefert jetzt zusätzlich `services` (additiv, bleibt Version 1). Neue Standard-Cookies: `openstreetmap`, `carto`.
-**Nächster Schritt:** Ende-zu-Ende-Test in `SuluProjekt_Vorlage` (DDEV `sulu-vorlage`) mit einem echten YouTube-Block:
-Dort gibt das Theme den Banner noch nicht aus, die Bundle-Migrationen fehlen (nur mit Bestätigung ausführen),
-`consent.mode: delegated` und `integrations.tailwind_theme: true` sind noch zu setzen. Danach PR und Release.
+**Nächster Schritt:** PR #66 nach grüner CI mergen, Release `v2026-11-3`. Reihenfolge laut Christian: erst dieses Bundle fertig,
+dann das nächste Bundle (WalkerOS) mit seinen Issues, **erst danach** `SuluProjekt_Vorlage` aktualisieren. Aus diesem Bundle heraus
+nichts in der Vorlage testen oder ändern.
 Neueste Version weiterhin `v2026-11-2`.
 Die Dependabot-Läufe `composer` enden auf GitHub mit
 „Internal server error“ (Fehler auf GitHub-Seite); falls das bleibt, gezielt untersuchen.
@@ -23,6 +23,12 @@ Bekannt, nicht im Bundle behebbar: `/admin/api/wsc/webspace-consent?webspace=<un
 ("getLocalization() on null"), der Fehler entsteht in Sulus Webspace-Behandlung vor dem Controller.
 Möglicher Folge-Issue: Option `respectGpc` der Library wird noch nicht angeboten.
 **Stolperfallen:**
+- Ende-zu-Ende-Test mit dem Tailwind-Theme im DDEV `sulu-bundles`: keine Admin-Sitzung nötig. Temporäre Route mit
+  `TemplateController` auf ein Template, das `@ItechWorldSuluTailwindTheme/blocks/common/widgets/_video.html.twig` und
+  `footer/_footer_copyright.html.twig` (`config: {displayConsentLink: true}`) einbindet, dazu `consent.mode: delegated` und
+  `integrations.tailwind_theme: true` als temporäre Konfiguration. Danach alles wieder löschen.
+- Orestbida meldet eine Änderung im Einstellungsdialog erst nach dem Schließen (ca. 1 s). Direkt nach „Speichern" geprüft
+  sieht man noch den alten Stand.
 - Das DDEV `sulu-bundles` hat das Tailwind-Theme-Bundle unter `packages/SuluTailwindThemeBundle`, dort ersetzt der
   `consent_controller` `window.iwConsentQueue` durch ein Objekt mit `push` (kein Array). Adapter-Tests: `iwConsent.isGranted()` abfragen.
 - `composer update` im DDEV-Projekt bricht am Ende mit "Could not authenticate against github.com"
