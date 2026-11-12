@@ -7,8 +7,13 @@
 <link rel="stylesheet" href="{{ assets.bundleCss }}">
 {# Theme of the webspace as its own file, loaded last so it wins over the library defaults #}
 <link rel="stylesheet" href="{{ themeCssUrl }}">
-<div data-wsc-cookie-consent data-config-url="{{ configUrl }}" hidden></div>
+{# The service mapping of the Tailwind theme adapter travels as JSON in an attribute, no inline code #}
+<div data-wsc-cookie-consent data-config-url="{{ configUrl }}"{% if tailwindThemeServices is not null %} data-wsc-iw-services="{{ tailwindThemeServices }}"{% endif %} hidden></div>
 <script defer src="{{ assets.libraryJs }}"></script>
 <script defer src="{{ assets.apiJs }}"></script>
 <script defer src="{{ assets.analyticsJs }}"></script>
+{% if tailwindThemeServices is not null %}
+{# Before the banner script: it has to listen before the banner reports that it is ready #}
+<script defer src="{{ assets.iwAdapterJs }}"></script>
+{% endif %}
 <script defer src="{{ assets.bundleJs }}"></script>

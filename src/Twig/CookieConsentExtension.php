@@ -14,11 +14,13 @@ declare(strict_types=1);
 namespace WSC\SuluOrestbidaCookieConsentBundle\Twig;
 
 use Sulu\Component\Webspace\Analyzer\RequestAnalyzerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
+use WSC\SuluOrestbidaCookieConsentBundle\DependencyInjection\Configuration;
 use WSC\SuluOrestbidaCookieConsentBundle\Frontend\AssetUrlGenerator;
 
 /**
@@ -40,12 +42,17 @@ final class CookieConsentExtension extends AbstractExtension
 
     public const IFRAME_BUTTON_KEY = 'wsc.consent.iframePlaceholder.button';
 
+    /**
+     * @param array<string, mixed> $config
+     */
     public function __construct(
         private readonly Environment $twig,
         private readonly RouterInterface $router,
         private readonly RequestAnalyzerInterface $requestAnalyzer,
         private readonly AssetUrlGenerator $assetUrls,
         private readonly TranslatorInterface $translator,
+        #[Autowire(param: 'wsc_sulu_orestbida_cookie_consent.config')]
+        private readonly array $config = [],
     ) {
     }
 
@@ -64,18 +71,46 @@ final class CookieConsentExtension extends AbstractExtension
 
     public function renderCookieConsent(): string
     {
+        $tailwindServices = $this->getTailwindThemeServices();
+
         return $this->twig->render('@WSCSuluOrestbidaCookieConsent/cookie-consent.html.twig', [
             'configUrl' => $this->generatePortalUrl(self::CONFIG_ROUTE),
             'themeCssUrl' => $this->generatePortalUrl(self::THEME_ROUTE),
+            'tailwindThemeServices' => null === $tailwindServices ? null : \json_encode($tailwindServices, \JSON_THROW_ON_ERROR | \JSON_FORCE_OBJECT),
             'assets' => [
                 'libraryCss' => $this->assetUrls->generate('cookieconsent.css'),
                 'bundleCss' => $this->assetUrls->generate('wsc-cookie-consent.css'),
                 'libraryJs' => $this->assetUrls->generate('cookieconsent.umd.js'),
                 'apiJs' => $this->assetUrls->generate('wsc-consent-api.js'),
                 'analyticsJs' => $this->assetUrls->generate('wsc-consent-analytics.js'),
+                'iwAdapterJs' => $this->assetUrls->generate('wsc-consent-iw-adapter.js'),
                 'bundleJs' => $this->assetUrls->generate('wsc-cookie-consent.js'),
             ],
         ]);
+    }
+
+    /**
+     * Zuordnung Theme-Dienst → technischer Cookie-Name für den Adapter des Tailwind-Themes; eigene
+     * Einträge ergänzen bzw. ersetzen die Standardwerte. null, wenn die Integration aus ist.
+     *
+     * @return array<string, string>|null
+     */
+    public function getTailwindThemeServices(): ?array
+    {
+        $integrations = \is_array($this->config['integrations'] ?? null) ? $this->config['integrations'] : [];
+        $theme = \is_array($integrations['tailwind_theme'] ?? null) ? $integrations['tailwind_theme'] : [];
+        if (true !== ($theme['enabled'] ?? false)) {
+            return null;
+        }
+
+        $services = Configuration::DEFAULT_TAILWIND_THEME_SERVICES;
+        foreach (\is_array($theme['services'] ?? null) ? $theme['services'] : [] as $key => $name) {
+            if (\is_scalar($name)) {
+                $services[(string) $key] = (string) $name;
+            }
+        }
+
+        return $services;
     }
 
     /**

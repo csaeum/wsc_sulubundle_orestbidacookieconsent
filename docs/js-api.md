@@ -17,11 +17,20 @@ eingebunden (`defer`, in der Reihenfolge des Dokuments).
         analytics: true,
         marketing: false,
         socialmedia: false
+    },
+    services: {               // seit #65
+        cookieconsent: true,
+        'youtube-video': false,
+        googleanalytics4: true
     }
 }
 ```
 
 - Immer alle fünf Kategorie-Keys, jeweils `true` oder `false`.
+- `services`: jeder Dienst (technischer Cookie-Name), der im Banner des Webspaces steht, mit
+  seiner Einwilligung. Der Besucher kann einzelne Dienste einer akzeptierten Kategorie abwählen.
+  Wer einen bestimmten Dienst steuert, fragt deshalb `services` ab und nicht die Kategorie. Ein
+  Dienst, der im Banner nicht steht, fehlt im Objekt.
 - `reason`: `first` = erste Entscheidung des Besuchers, `change` = spätere Änderung,
   `init` = gespeicherte Entscheidung eines wiederkehrenden Besuchers beim Seitenaufruf.
 - Eine Kategorie, die im Banner nicht existiert (kein zugeordneter Cookie), ist immer `false`.
@@ -49,7 +58,8 @@ window.wscConsent.subscribe(function (state) {
 
 ## Garantien
 
-- Ein identischer Zustand wird nie zweimal gesendet.
+- Ein identischer Zustand (Kategorien und Dienste) wird nie zweimal gesendet. Ändert der
+  Besucher nur einzelne Dienste, kommt ein neuer Zustand mit `reason: 'change'`.
 - Vor dem Event ist das Google-Consent-Mode-`update` (falls aktiv) bereits gesendet, siehe
   [consent-mode.md](consent-mode.md).
 - Ein Fehler in einem Listener stoppt die anderen nicht.

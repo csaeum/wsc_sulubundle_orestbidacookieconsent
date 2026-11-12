@@ -15,8 +15,8 @@ OpenPanel, WalkerOS) gehören in eigene Bundles, die sich an die JS-Schnittstell
 
 | Bereich | Umfang |
 |---|---|
-| Datenmodell und Admin | Sulu-Kategorien, Cookies mit Sub-Cookies, Einstellungen pro Webspace, Standard-Datensatz (10 Cookies), JSON-Import/-Export |
-| Frontend | Banner (Position, Layout, Theme, Farben), mehrsprachiger und HTTP-cachefähiger Konfigurations-Endpunkt, Einstellungen-Button, Rechtstext-Links aus der Sulu-Navigation, Script- und Iframe-Blockierung |
+| Datenmodell und Admin | Sulu-Kategorien, Cookies mit Sub-Cookies, Einstellungen pro Webspace, Standard-Datensatz (12 Cookies), JSON-Import/-Export |
+| Frontend | Banner (Position, Layout, Theme, Farben), mehrsprachiger und HTTP-cachefähiger Konfigurations-Endpunkt, Einstellungen-Button, Rechtstext-Links aus der Sulu-Navigation, Script- und Iframe-Blockierung, optionaler Adapter für die Einbettungen des Tailwind-Themes (`window.iwConsent`) |
 | Analytics | Consent-aware Sulu-Analytics-Templates (`google`, `google_tag_manager`, `matomo`, `custom`), Google Consent Mode v2, konfigurierbares Kategorie-Mapping |
 
 ---
@@ -141,6 +141,8 @@ wsc_sulu_orestbida_cookie_consent:
 
 Darstellung, Button-Texte und Rechtstext-Links pflegt der Webspace-Tab, den Google Consent
 Mode v2 schaltet die Bundle-Konfiguration ein ([docs/consent-mode.md](docs/consent-mode.md)).
+Die Einbettungen des Tailwind-Themes (YouTube, Vimeo, Karten, iframe- und Code-Blöcke) steuert
+`integrations.tailwind_theme: true` ([docs/frontend.md](docs/frontend.md#tailwind-theme-einbettungen-des-themes-steuern-65)).
 Alle Optionen mit Standardwerten:
 
 ```bash

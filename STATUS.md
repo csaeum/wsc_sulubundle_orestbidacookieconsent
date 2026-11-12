@@ -3,14 +3,19 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-11-10 (nach Release v2026-11-2)
+## Aktueller Stand — 2026-11-12 (Arbeit an #65)
 
-**Aktives Issue:** keins, alle Issues einschließlich der Roadmap #1 sind geschlossen. Neueste Version: `v2026-11-2`.
-GitHub → Actions zeigt `Release-Checks` für beide Tags (übersprungen, weil das Repo privat ist), für normale Pushes läuft kein Release-Lauf.
-**Nächster Schritt:** keiner. Neue Arbeit nur über neue Issues. Die Dependabot-Läufe `composer` enden auf GitHub mit
+**Aktives Issue:** #65 (Adapter für `window.iwConsent` des Tailwind-Theme-Bundles), Branch `feat/iw-consent-adapter`.
+Umgesetzt und im DDEV `sulu-bundles` gegen den echten `consent_controller` des Themes geprüft (siehe `docs/frontend.md`).
+Die JS-Schnittstelle liefert jetzt zusätzlich `services` (additiv, bleibt Version 1). Neue Standard-Cookies: `openstreetmap`, `carto`.
+**Nächster Schritt:** Ende-zu-Ende-Test in `SuluProjekt_Vorlage` (DDEV `sulu-vorlage`) mit einem echten YouTube-Block:
+Dort gibt das Theme den Banner noch nicht aus, die Bundle-Migrationen fehlen (nur mit Bestätigung ausführen),
+`consent.mode: delegated` und `integrations.tailwind_theme: true` sind noch zu setzen. Danach PR und Release.
+Neueste Version weiterhin `v2026-11-2`.
+Die Dependabot-Läufe `composer` enden auf GitHub mit
 „Internal server error“ (Fehler auf GitHub-Seite); falls das bleibt, gezielt untersuchen.
-Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und am 2026-11-10 von Claude gegengelesen (alle 10 Cookies,
-keine inhaltlichen Fehler). Nur kosmetisch: Im Französischen stehen `’` und `'` als Apostroph gemischt.
+Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und am 2026-11-10 von Claude gegengelesen (die 10 alten
+Cookies). Die Texte von `openstreetmap` und `carto` (#65, alle drei Sprachen) hat noch niemand gegengelesen.
 **Blocker / Offene Fragen:** keine. Beim ersten Prod-Deployment einmal prüfen: Admin-Speichern entwertet den
 HTTP-Cache wirklich (Listener `ConsentCacheInvalidator`, im DDEV nur per `PURGETAGS` belegt).
 Nicht per Klick getestet: die React-Formulare (Webspace-Tab, Kategorie-Modul), geprüft nur über die Admin-API.
@@ -18,6 +23,8 @@ Bekannt, nicht im Bundle behebbar: `/admin/api/wsc/webspace-consent?webspace=<un
 ("getLocalization() on null"), der Fehler entsteht in Sulus Webspace-Behandlung vor dem Controller.
 Möglicher Folge-Issue: Option `respectGpc` der Library wird noch nicht angeboten.
 **Stolperfallen:**
+- Das DDEV `sulu-bundles` hat das Tailwind-Theme-Bundle unter `packages/SuluTailwindThemeBundle`, dort ersetzt der
+  `consent_controller` `window.iwConsentQueue` durch ein Objekt mit `push` (kein Array). Adapter-Tests: `iwConsent.isGranted()` abfragen.
 - `composer update` im DDEV-Projekt bricht am Ende mit "Could not authenticate against github.com"
   ab (Flex-Rezepte ohne GitHub-Token). Pakete sind dann trotzdem installiert; danach
   `composer run-script auto-scripts` ausführen.

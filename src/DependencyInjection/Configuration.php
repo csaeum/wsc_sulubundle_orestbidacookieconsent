@@ -74,6 +74,15 @@ final class Configuration implements ConfigurationInterface
         'socialmedia' => ['personalization_storage'],
     ];
 
+    /**
+     * Dienst-Key des Tailwind-Themes zu technischem Cookie-Namen, passend zum Standard-Datensatz.
+     * Nicht aufgeführte Keys gelten unverändert als technischer Name.
+     */
+    public const DEFAULT_TAILWIND_THEME_SERVICES = [
+        'youtube' => 'youtube-video',
+        'vimeo' => 'vimeo-video',
+    ];
+
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder(WSCSuluOrestbidaCookieConsentExtension::ALIAS);
@@ -134,6 +143,24 @@ final class Configuration implements ConfigurationInterface
                                 ->thenInvalid('Unknown consent category in consent_mode.mapping, allowed: necessary, comfort, analytics, marketing, socialmedia.')
                             ->end()
                             ->defaultValue(self::DEFAULT_CONSENT_MODE_MAPPING)
+                        ->end()
+                    ->end()
+                ->end()
+                ->arrayNode('integrations')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->arrayNode('tailwind_theme')
+                            ->info('Adapter for the consent system of itech-world/sulu-tailwind-theme-bundle (window.iwConsent), needs consent.mode "delegated" in the theme.')
+                            ->canBeEnabled()
+                            ->children()
+                                ->arrayNode('services')
+                                    ->info('Maps a service key of the theme to the technical name of a cookie. Added to the defaults (youtube: youtube-video, vimeo: vimeo-video), unlisted keys are the technical name itself.')
+                                    // The theme matches keys character for character, "my-tool" must not become "my_tool"
+                                    ->normalizeKeys(false)
+                                    ->useAttributeAsKey('key')
+                                    ->scalarPrototype()->cannotBeEmpty()->end()
+                                ->end()
+                            ->end()
                         ->end()
                     ->end()
                 ->end()

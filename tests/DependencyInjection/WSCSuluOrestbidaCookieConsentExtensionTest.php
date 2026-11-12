@@ -49,6 +49,30 @@ final class WSCSuluOrestbidaCookieConsentExtensionTest extends TestCase
         self::assertFalse($config['enabled']);
     }
 
+    public function testTailwindThemeIntegrationIsOffByDefault(): void
+    {
+        $config = $this->load([]);
+
+        self::assertSame(['tailwind_theme' => ['enabled' => false, 'services' => []]], $config['integrations']);
+    }
+
+    public function testTailwindThemeIntegrationAcceptsTheShortForm(): void
+    {
+        $config = $this->load([['integrations' => ['tailwind_theme' => true]]]);
+
+        self::assertSame(['tailwind_theme' => ['enabled' => true, 'services' => []]], $config['integrations']);
+    }
+
+    public function testTailwindThemeServicesKeepTheirKeys(): void
+    {
+        $config = $this->load([['integrations' => ['tailwind_theme' => ['services' => ['maps' => 'mapbox', 'my-tool' => 'my-tool']]]]]);
+
+        self::assertSame(
+            ['tailwind_theme' => ['services' => ['maps' => 'mapbox', 'my-tool' => 'my-tool'], 'enabled' => true]],
+            $config['integrations'],
+        );
+    }
+
     public function testUnknownOptionIsRejected(): void
     {
         $this->expectException(InvalidConfigurationException::class);

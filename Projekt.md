@@ -77,6 +77,8 @@ Tool-Anbindungen sind Aufgabe eines separaten Bundles (siehe „Abgrenzung").
 - **Automatische Script-Blockierung:** Scripts mit hinterlegter Cookie-URL werden blockiert
   und nach Zustimmung nachgeladen; Twig-Helper für eigene Theme-Scripts und Iframes
   (`type="text/plain"`)
+- **Tailwind-Theme-Adapter** (optional, `integrations.tailwind_theme`): steuert die Platzhalter
+  von `itech-world/sulu-tailwind-theme-bundle` (`window.iwConsent`) je Dienst
 
 ### 4. Sulu-Analytics und Google Consent Mode v2
 
