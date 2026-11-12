@@ -29,6 +29,9 @@
     // Why the next consent state is published: "init" (stored decision), "first" or "change"
     var reason = 'init';
 
+    // Technical name of every service in the banner => its consent category
+    var serviceCategories = {};
+
     function escapeHtml(value) {
         return String(value)
             .replace(/&/g, '&amp;')
@@ -103,6 +106,7 @@
                     };
                 }
                 services[cookie.technicalName] = service;
+                serviceCategories[cookie.technicalName] = category.key;
             });
 
             categories[category.key] = {
@@ -181,7 +185,19 @@
         }).then(function () {
             initIframes();
             applyConsent();
+            // Internal signal for the optional adapters: the preferences can be opened from now on
+            root.setAttribute('data-wsc-cookie-consent-ready', '');
+            document.dispatchEvent(new CustomEvent('wsc:consent-ready', {detail: {services: Object.keys(serviceCategories)}}));
         });
+    }
+
+    function acceptedServices() {
+        var services = {};
+        Object.keys(serviceCategories).forEach(function (name) {
+            services[name] = window.CookieConsent.acceptedService(name, serviceCategories[name]);
+        });
+
+        return services;
     }
 
     // Everything that reacts to the accepted categories: Google consent mode, iframes and analytics services
@@ -193,7 +209,7 @@
         }
         // Publish the state for other scripts, they should see it after the consent mode update
         if (window.wscConsent && window.CookieConsent.validConsent()) {
-            window.wscConsent.publish(window.CookieConsent.getUserPreferences().acceptedCategories, reason);
+            window.wscConsent.publish(window.CookieConsent.getUserPreferences().acceptedCategories, reason, acceptedServices());
         }
         updateIframes();
         if (window.wscConsentAnalytics) {

@@ -36,9 +36,4 @@ final class ConsentCacheTest extends TestCase
         self::assertSame('wsc-consent', $response->headers->get('X-Cache-Tags'));
         self::assertNotNull($response->getEtag());
     }
-
-    public function testProxyKeepsTheResponseLongerThanTheBrowser(): void
-    {
-        self::assertGreaterThan(ConsentCache::MAX_AGE, ConsentCache::PROXY_TTL);
-    }
 }

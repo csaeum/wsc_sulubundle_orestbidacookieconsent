@@ -116,6 +116,102 @@ Banner nicht — dann kann sie auch nicht akzeptiert werden, der Iframe bleibt P
 Testen außerdem daran denken, dass Sulu öffentliche Cache-Header sendet: der Browser zeigt nach
 Template-Änderungen per Link-Klick oder `navigate` noch die alte Seite, ein Reload lädt neu.
 
+## Tailwind-Theme: Einbettungen des Themes steuern (#65)
+
+`itech-world/sulu-tailwind-theme-bundle` (ab `feat/3.0.0@b06d581`) bringt eigene Platzhalter für
+YouTube, Vimeo, Karten sowie iframe- und Code-Blöcke mit und steuert sie über `window.iwConsent`
+(Vertrag: `vendor/itech-world/sulu-tailwind-theme-bundle/doc/consent.md`). Der optionale Adapter
+`wsc-consent-iw-adapter.js` verbindet diese Platzhalter mit dem Banner. Eingeschaltet wird er im
+Projekt, zusammen mit dem Modus `delegated` des Themes:
+
+```yaml
+# config/packages/wsc_sulu_orestbida_cookie_consent.yaml
+wsc_sulu_orestbida_cookie_consent:
+    integrations:
+        tailwind_theme: true
+
+# config/packages/itech_world_sulu_tailwind_theme.yaml
+itech_world_sulu_tailwind_theme:
+    consent:
+        mode: delegated
+```
+
+Beides gehört in denselben Commit: Im Modus `delegated` lädt das Theme nichts, bis jemand
+`grant()` aufruft. Ohne Adapter bleiben die Einbettungen dauerhaft Platzhalter. Umgekehrt hat der
+Adapter im Modus `placeholder` keine Wirkung auf die Platzhalter. Der `consent`-Controller des
+Themes muss in `assets/controllers.json` auf `"fetch": "eager"` stehen.
+
+**Was der Adapter macht:**
+
+- **Zustand weiterreichen:** Bei jedem Seitenaufruf und jeder Änderung bekommt jeder Dienst des
+  Banners `grant` oder `revoke`, über die Warteschlange `window.iwConsentQueue`. Die
+  Ladereihenfolge von Theme und Banner spielt dadurch keine Rolle. Maßgeblich ist der einzelne
+  Dienst, nicht nur die Kategorie: Schaltet der Besucher in den Einstellungen nur YouTube ab,
+  bekommt nur YouTube ein `revoke` und das Theme zeigt dort wieder den Platzhalter.
+- **Ohne Flackern für wiederkehrende Besucher:** Der Adapter liest die gespeicherten Dienste beim
+  Start direkt aus dem Consent-Cookie (`cc_cookie`) und gibt sie sofort frei, ohne auf den
+  Konfigurations-Endpunkt zu warten. Der Banner bestätigt oder korrigiert danach. Ist die
+  Entscheidung nicht mehr gültig (z. B. neue Revision), nimmt der Adapter die vorläufigen
+  Freigaben zurück, sobald der Banner läuft.
+- **Platzhalter-Klick und „Cookies verwalten":** Die Events `iw:consent-request` und
+  `iw:consent-preferences` öffnen die Orestbida-Einstellungen und werden abgebrochen. Das gilt
+  **nur, wenn der Banner tatsächlich läuft**. Ist er blockiert (Adblocker) oder liefert der
+  Endpunkt keine Konfiguration, bleibt das Event unberührt und der Fallback des Themes greift.
+- **Einrichtungshilfe:** Wartet ein Platzhalter auf einen Dienst, den der Banner im Webspace nicht
+  kennt, steht eine Warnung in der Konsole (`WSC Cookie Consent: the theme waits on the service …`).
+  Solcher Inhalt bleibt blockiert, egal was der Besucher wählt.
+
+**Zuordnung Theme-Dienst → Cookie:** Der Dienst-Key des Themes wird mit dem technischen Namen
+eines Cookies verglichen. Abweichende Namen ordnet die Konfiguration zu. Eigene Einträge ergänzen
+die Standardwerte bzw. ersetzen einzelne davon, Keys bleiben Zeichen für Zeichen erhalten:
+
+```yaml
+wsc_sulu_orestbida_cookie_consent:
+    integrations:
+        tailwind_theme:
+            services:
+                # Standard, muss nicht angegeben werden
+                youtube: youtube-video
+                vimeo: vimeo-video
+                # Beispiel: eigener Kacheldienst des Projekts
+                maps: mapbox
+```
+
+| Theme-Key | Cookie (technischer Name) | Im Standard-Datensatz |
+|---|---|---|
+| `youtube` | `youtube-video` | ja |
+| `vimeo` | `vimeo-video` | ja |
+| `openstreetmap` | `openstreetmap` | ja |
+| `carto` | `carto` | ja |
+| `maps` | `maps` (oder per Zuordnung) | nein, siehe unten |
+| `embed`, eigene Keys | gleicher Name | nein |
+
+- **`maps`** ist im Theme die eigene Kachel-URL (Mapbox, MapTiler, eigener Server), nicht
+  Google Maps. Welcher Anbieter dahintersteht, weiß nur das Projekt. Deshalb gibt es dafür
+  keinen Standard-Cookie. Den Cookie mit den Angaben des tatsächlichen Anbieters anlegen und ggf.
+  per `services` zuordnen.
+- **`embed`** ist der Sammel-Key für iframe- und Code-Blöcke ohne Dienstnamen. Besser im Block
+  einen konkreten Dienst wählen. Wird `embed` doch gebraucht, einen Cookie `embed` anlegen. Der
+  Banner kann dem Besucher dann aber keinen Anbieter nennen.
+- **Bestehende Installationen:** Der Standard-Datensatz wird nur in leere Tabellen importiert.
+  `openstreetmap` und `carto` dort im Admin selbst anlegen (Angaben siehe
+  `src/Resources/data/default-cookies.json`) und dem Webspace zuordnen.
+
+**Geprüft (DDEV `sulu-bundles`, Theme `feat/3.0.0@b06d581`, `consent.mode: delegated`):** Testseite mit
+den echten Video-Widgets des Themes (YouTube, Vimeo) und dem Footer-Button „Cookies verwalten":
+
+- Erstbesuch: beide iframes ohne `src`, Klick auf den Platzhalter öffnet die Einstellungen
+- „Alle akzeptieren" im Dialog: beide Videos laden ohne Neuladen der Seite
+- Neuladen: Das YouTube-iframe wird vor `DOMContentLoaded` und vor der Antwort des
+  Konfigurations-Endpunkts angefragt, kein Aufblitzen des Platzhalters (`reason: init`)
+- Footer-Button öffnet die Einstellungen, kein Hinweis „Manager blockiert"
+- Nur YouTube abwählen: nur YouTube zeigt wieder den Platzhalter, danach Vimeo ebenso
+- Banner nicht bereit: Klick auf den Platzhalter wird nicht abgebrochen, das Theme lädt selbst
+- Konsolenwarnung für Theme-Keys ohne Cookie im Webspace, keine Fehler in der Konsole
+
+Hinweis zum Testen: Die Library meldet eine Änderung im Dialog erst nach dem Schließen (rund eine
+Sekunde später). Wer direkt nach dem Klick auf „Speichern" prüft, sieht noch den alten Stand.
+
 ## Sulu-Analytics consent-aware (#22)
 
 Einträge der Sulu-Analytics-Verwaltung (Webspace → Analytics) werden nur mit passender

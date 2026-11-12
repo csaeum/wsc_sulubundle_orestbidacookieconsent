@@ -1682,6 +1682,92 @@
                     }
                 }
             ]
+        },
+        {
+            "technicalName": "openstreetmap",
+            "category": "comfort",
+            "active": true,
+            "position": 28,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "OpenStreetMap-Karte",
+                    "description": "Lädt die Kartenkacheln von den Servern der OpenStreetMap Foundation. Es werden keine Cookies gesetzt, der Server erhält aber die IP-Adresse des Besuchers.",
+                    "provider": "OpenStreetMap Foundation",
+                    "legalBasis": "consent",
+                    "processingLocation": "worldwide",
+                    "privacyPolicyUrl": "https://osmfoundation.org/wiki/Privacy_Policy",
+                    "collectedData": "IP-Adresse; Browser-Informationen; Referrer URL; Angezeigter Kartenausschnitt",
+                    "purpose": "Karten anzeigen"
+                },
+                "en": {
+                    "title": "OpenStreetMap map",
+                    "description": "Loads the map tiles from the servers of the OpenStreetMap Foundation. No cookies are set, but the server receives the IP address of the visitor.",
+                    "provider": "OpenStreetMap Foundation",
+                    "legalBasis": "consent",
+                    "processingLocation": "worldwide",
+                    "privacyPolicyUrl": "https://osmfoundation.org/wiki/Privacy_Policy",
+                    "collectedData": "IP address; Browser information; Referrer URL; Displayed map section",
+                    "purpose": "Displaying maps"
+                },
+                "fr": {
+                    "title": "Carte OpenStreetMap",
+                    "description": "Charge les tuiles de la carte depuis les serveurs de l'OpenStreetMap Foundation. Aucun cookie n'est déposé, mais le serveur reçoit l'adresse IP du visiteur.",
+                    "provider": "OpenStreetMap Foundation",
+                    "legalBasis": "consent",
+                    "processingLocation": "worldwide",
+                    "privacyPolicyUrl": "https://osmfoundation.org/wiki/Privacy_Policy",
+                    "collectedData": "Adresse IP; Informations sur le navigateur; URL de provenance; Partie de la carte affichée",
+                    "purpose": "Affichage de cartes"
+                }
+            },
+            "items": []
+        },
+        {
+            "technicalName": "carto",
+            "category": "comfort",
+            "active": true,
+            "position": 29,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "CARTO-Karte",
+                    "description": "Lädt die Kartenkacheln (Voyager, Positron, Dark Matter) von den Servern von CARTO. Es werden keine Cookies gesetzt, der Server erhält aber die IP-Adresse des Besuchers.",
+                    "provider": "CartoDB Inc.",
+                    "legalBasis": "consent",
+                    "processingLocation": "usa",
+                    "privacyPolicyUrl": "https://carto.com/privacy",
+                    "collectedData": "IP-Adresse; Browser-Informationen; Referrer URL; Angezeigter Kartenausschnitt",
+                    "purpose": "Karten anzeigen"
+                },
+                "en": {
+                    "title": "CARTO map",
+                    "description": "Loads the map tiles (Voyager, Positron, Dark Matter) from the servers of CARTO. No cookies are set, but the server receives the IP address of the visitor.",
+                    "provider": "CartoDB Inc.",
+                    "legalBasis": "consent",
+                    "processingLocation": "usa",
+                    "privacyPolicyUrl": "https://carto.com/privacy",
+                    "collectedData": "IP address; Browser information; Referrer URL; Displayed map section",
+                    "purpose": "Displaying maps"
+                },
+                "fr": {
+                    "title": "Carte CARTO",
+                    "description": "Charge les tuiles de la carte (Voyager, Positron, Dark Matter) depuis les serveurs de CARTO. Aucun cookie n'est déposé, mais le serveur reçoit l'adresse IP du visiteur.",
+                    "provider": "CartoDB Inc.",
+                    "legalBasis": "consent",
+                    "processingLocation": "usa",
+                    "privacyPolicyUrl": "https://carto.com/privacy",
+                    "collectedData": "Adresse IP; Informations sur le navigateur; URL de provenance; Partie de la carte affichée",
+                    "purpose": "Affichage de cartes"
+                }
+            },
+            "items": []
         }
     ]
 }

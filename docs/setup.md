@@ -134,9 +134,9 @@ wsc_sulu_orestbida_cookie_consent:
 
 ## Standard-Cookies (#13)
 
-Das Bundle bringt einen Grundstock von 10 Cookies mit (`Resources/data/default-cookies.json`,
+Das Bundle bringt einen Grundstock von 12 Cookies mit (`Resources/data/default-cookies.json`,
 de/en/fr: Cookie-Consent, Google Analytics 4, Google Tag Manager, Matomo, Google Ads
-Remarketing/Conversion, Meta Pixel, Pinterest, YouTube, Vimeo).
+Remarketing/Conversion, Meta Pixel, Pinterest, YouTube, Vimeo, OpenStreetMap, CARTO).
 
 ```bash
 ddev exec bin/console doctrine:migrations:migrate   # legt zuerst die Consent-Kategorien an

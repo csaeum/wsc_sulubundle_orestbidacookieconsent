@@ -132,10 +132,53 @@ final class CookieConsentExtensionTest extends TestCase
         self::assertStringContainsString('/cookieconsent/wsc-consent-api.js"', $html);
     }
 
+    public function testTailwindThemeAdapterIsOffByDefault(): void
+    {
+        $html = $this->createExtension('', [], ['integrations' => ['tailwind_theme' => ['enabled' => false, 'services' => []]]])
+            ->renderCookieConsent();
+
+        self::assertStringNotContainsString('wsc-consent-iw-adapter.js', $html);
+        self::assertStringNotContainsString('data-wsc-iw-services', $html);
+    }
+
+    public function testTailwindThemeAdapterComesWithTheServiceMapping(): void
+    {
+        $html = $this->createExtension('', [], ['integrations' => ['tailwind_theme' => ['enabled' => true, 'services' => []]]])
+            ->renderCookieConsent();
+
+        self::assertStringContainsString(
+            'data-wsc-iw-services="{&quot;youtube&quot;:&quot;youtube-video&quot;,&quot;vimeo&quot;:&quot;vimeo-video&quot;}"',
+            $html,
+        );
+        self::assertStringContainsString('<script defer src="/bundles/wscsuluorestbidacookieconsent/cookieconsent/wsc-consent-iw-adapter.js"></script>', $html);
+        // The adapter listens before the banner script reports that it is ready
+        self::assertLessThan(\strpos($html, 'wsc-cookie-consent.js'), \strpos($html, 'wsc-consent-iw-adapter.js'));
+        self::assertGreaterThan(\strpos($html, 'wsc-consent-api.js'), \strpos($html, 'wsc-consent-iw-adapter.js'));
+    }
+
+    public function testOwnTailwindThemeServicesExtendAndOverrideTheDefaults(): void
+    {
+        $extension = $this->createExtension('', [], ['integrations' => ['tailwind_theme' => [
+            'enabled' => true,
+            'services' => ['youtube' => 'youtube-nocookie', 'maps' => 'mapbox'],
+        ]]]);
+
+        self::assertSame(
+            ['youtube' => 'youtube-nocookie', 'vimeo' => 'vimeo-video', 'maps' => 'mapbox'],
+            $extension->getTailwindThemeServices(),
+        );
+    }
+
+    public function testTailwindThemeServicesAreNullWithoutIntegration(): void
+    {
+        self::assertNull($this->createExtension('')->getTailwindThemeServices());
+    }
+
     /**
      * @param array<string, string> $assetVersions
+     * @param array<string, mixed>  $config
      */
-    private function createExtension(string $prefix, array $assetVersions = []): CookieConsentExtension
+    private function createExtension(string $prefix, array $assetVersions = [], array $config = []): CookieConsentExtension
     {
         $loader = new FilesystemLoader();
         $loader->addPath(\dirname(__DIR__, 2) . '/src/Resources/views', 'WSCSuluOrestbidaCookieConsent');
@@ -167,6 +210,7 @@ final class CookieConsentExtensionTest extends TestCase
             $requestAnalyzer,
             new AssetUrlGenerator(new Packages(new PathPackage('/', new EmptyVersionStrategy())), $assetVersions),
             $translator,
+            $config,
         );
     }
 }

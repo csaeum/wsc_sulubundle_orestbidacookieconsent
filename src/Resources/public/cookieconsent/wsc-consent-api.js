@@ -29,24 +29,38 @@
             categories[key] = state.categories[key] === true;
         });
 
-        return {version: 1, reason: state.reason, categories: categories};
+        var services = {};
+        Object.keys(state.services || {}).forEach(function (name) {
+            services[name] = state.services[name] === true;
+        });
+
+        return {version: 1, reason: state.reason, categories: categories, services: services};
     }
 
-    function sameCategories(a, b) {
+    function sameState(a, b) {
+        var names = Object.keys(a.services);
+
         return CATEGORIES.every(function (key) {
             return a.categories[key] === b.categories[key];
+        }) && names.length === Object.keys(b.services).length && names.every(function (name) {
+            return a.services[name] === b.services[name];
         });
     }
 
     function copy(state) {
-        return {version: state.version, reason: state.reason, categories: Object.assign({}, state.categories)};
+        return {
+            version: state.version,
+            reason: state.reason,
+            categories: Object.assign({}, state.categories),
+            services: Object.assign({}, state.services),
+        };
     }
 
     window.wscConsent = {
         version: 1,
 
         /**
-         * @returns {{version: number, reason: string, categories: Object<string, boolean>}|null}
+         * @returns {{version: number, reason: string, categories: Object<string, boolean>, services: Object<string, boolean>}|null}
          *          null as long as there is no decision
          */
         get: function () {
@@ -85,15 +99,16 @@
          *
          * @param {string[]} accepted accepted category keys
          * @param {string} reason
+         * @param {Object<string, boolean>} [services] every service of the banner (technical name) and its consent
          */
-        publish: function (accepted, reason) {
+        publish: function (accepted, reason, services) {
             var categories = {};
             (accepted || []).forEach(function (key) {
                 categories[key] = true;
             });
 
-            var next = snapshot({reason: reason, categories: categories});
-            if (current && sameCategories(current, next)) {
+            var next = snapshot({reason: reason, categories: categories, services: services});
+            if (current && sameState(current, next)) {
                 return;
             }
 

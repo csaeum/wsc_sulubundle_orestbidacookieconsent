@@ -69,6 +69,7 @@ final class FrontendAssetsTest extends TestCase
         yield 'analytics' => ['wsc-consent-analytics.js'];
         yield 'api' => ['wsc-consent-api.js'];
         yield 'consent mode' => ['wsc-consent-mode.js'];
+        yield 'tailwind theme adapter' => ['wsc-consent-iw-adapter.js'];
     }
 
     #[DataProvider('bundleScripts')]

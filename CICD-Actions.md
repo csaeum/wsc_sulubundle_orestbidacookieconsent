@@ -71,6 +71,12 @@ gemeinsam nachziehen.
 - **`composer update` statt `install`:** Das Bundle ist eine Bibliothek und committet keine
   `composer.lock`. Die CI prüft damit laufend gegen aktuelle Fassungen von Sulu ^3.0 und
   Symfony ^7.0.
+- **Debian-Spiegel `ftp.de.debian.org` statt `deb.debian.org`:** Der Standard-Spiegel (CDN
+  Fastly) liefert vom Runner (LXC 400) aus kaum Daten, `apt-get` lief deshalb in das
+  300-s-Timeout (Exit 124). Der deutsche Spiegel braucht für Update und Install etwa 25 s
+  (gemessen 2026-11-12). Die Jobs schreiben deshalb vor `apt-get update` die URIs in
+  `/etc/apt/sources.list.d/debian.sources` um. Später ersetzbar durch einen apt-Cache
+  oder ein fertiges CI-Image.
 - **PHP-Erweiterungen:** Nur `zip` wird nachinstalliert, alles andere ist in
   `php:8.4-cli` enthalten — insbesondere wird **kein** `intl` gebraucht.
 - **PHPStan Level 8:** zwingt dazu, `null` aus Konfiguration und Datenbank explizit zu
