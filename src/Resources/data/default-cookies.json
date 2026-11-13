@@ -781,7 +781,7 @@
             "translations": {
                 "de": {
                     "title": "walkerOS (self-hosted)",
-                    "description": "walkerOS erfasst Seitenaufrufe und Interaktionen auf dieser Website und sendet sie an einen selbst gehosteten Collector des Website-Betreibers. Die Kennungen liegen im Speicher Ihres Browsers und werden nur mit Ihrer Einwilligung angelegt. Wenn Sie „Marketing“ zustimmen, wird walkerOS auch geladen, wenn Sie den Dienst hier unter „Analyse“ abwählen. Die Ereignisse gehen dann nur an Marketing-Dienste, nicht an Analyse-Dienste.",
+                    "description": "walkerOS erfasst Seitenaufrufe und Interaktionen auf dieser Website und sendet sie an einen selbst gehosteten Collector des Website-Betreibers. Die Geräte-Kennung liegt als Cookie, die Sitzungs-Kennung im lokalen Speicher Ihres Browsers; beide werden nur mit Ihrer Einwilligung angelegt. Wenn Sie „Marketing“ zustimmen, wird walkerOS auch geladen, wenn Sie den Dienst hier unter „Analyse“ abwählen. Die Ereignisse gehen dann nur an Marketing-Dienste, nicht an Analyse-Dienste.",
                     "provider": "Webseiten Betreiber",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
@@ -791,7 +791,7 @@
                 },
                 "en": {
                     "title": "walkerOS (self-hosted)",
-                    "description": "walkerOS records page views and interactions on this website and sends them to a collector self-hosted by the website operator. The identifiers are kept in your browser's storage and are only created with your consent. If you consent to “Marketing”, walkerOS is also loaded when you deselect the service here under “Analytics”. The events then only go to marketing services, not to analytics services.",
+                    "description": "walkerOS records page views and interactions on this website and sends them to a collector self-hosted by the website operator. The device identifier is kept as a cookie and the session identifier in your browser's local storage; both are only created with your consent. If you consent to “Marketing”, walkerOS is also loaded when you deselect the service here under “Analytics”. The events then only go to marketing services, not to analytics services.",
                     "provider": "Website operator",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
@@ -801,7 +801,7 @@
                 },
                 "fr": {
                     "title": "walkerOS (auto-hébergé)",
-                    "description": "walkerOS enregistre les pages vues et les interactions sur ce site web et les envoie à un collecteur auto-hébergé par l'exploitant du site. Les identifiants sont conservés dans le stockage de votre navigateur et ne sont créés qu'avec votre consentement. Si vous acceptez « Marketing », walkerOS est également chargé lorsque vous désélectionnez le service ici sous « Analyse ». Les événements ne sont alors transmis qu'aux services marketing, pas aux services d'analyse.",
+                    "description": "walkerOS enregistre les pages vues et les interactions sur ce site web et les envoie à un collecteur auto-hébergé par l'exploitant du site. L'identifiant de l'appareil est conservé dans un cookie et l'identifiant de session dans le stockage local de votre navigateur ; tous deux ne sont créés qu'avec votre consentement. Si vous acceptez « Marketing », walkerOS est également chargé lorsque vous désélectionnez le service ici sous « Analyse ». Les événements ne sont alors transmis qu'aux services marketing, pas aux services d'analyse.",
                     "provider": "Exploitant du site web",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
@@ -817,15 +817,15 @@
                     "translations": {
                         "de": {
                             "duration": "30 Tage",
-                            "description": "Geräte-Kennung von walkerOS (lokaler Speicher des Browsers). Erkennt einen wiederkehrenden Browser bei späteren Besuchen wieder."
+                            "description": "Geräte-Kennung von walkerOS (Cookie der Website, nur für diese Domain). Erkennt einen wiederkehrenden Browser bei späteren Besuchen wieder."
                         },
                         "en": {
                             "duration": "30 days",
-                            "description": "walkerOS device identifier (browser local storage). Recognises a returning browser on later visits."
+                            "description": "walkerOS device identifier (cookie of the website, for this domain only). Recognises a returning browser on later visits."
                         },
                         "fr": {
                             "duration": "30 jours",
-                            "description": "Identifiant d'appareil de walkerOS (stockage local du navigateur). Reconnaît un navigateur qui revient lors de visites ultérieures."
+                            "description": "Identifiant d'appareil de walkerOS (cookie du site web, uniquement pour ce domaine). Reconnaît un navigateur qui revient lors de visites ultérieures."
                         }
                     }
                 },

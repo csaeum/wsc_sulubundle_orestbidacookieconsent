@@ -152,10 +152,14 @@ ddev exec bin/console wsc:cookie-consent:import-defaults
   Folge-Bundles fragen ihn über `state.services.walkeros` ab (siehe
   [js-api.md](js-api.md)). `scriptUrl` bleibt leer: `walker.js` lädt das walkerOS-Bundle
   selbst, weil es bei `analytics` **oder** `marketing` lädt und auch den Widerruf an walkerOS
-  weitergibt. Die Einträge `elbDeviceId` (30 Tage) und `elbSessionId` (60 Minuten nach der
-  letzten Aktivität) sind die Standardwerte von `@walkeros/web-source-session` 4.9.0 im
-  lokalen Speicher. Ändert der Web-Flow des Stacks Speicherart oder Laufzeit
-  (`deviceStorage`, `deviceAge`, `length`), die Angaben im Admin nachziehen.
+  weitergibt. Die Einträge `elbDeviceId` und `elbSessionId` folgen dem Web-Flow des Stacks
+  (`web/flow.web.json`, Stack #11): `elbDeviceId` ist ein **Cookie** (30 Tage über `deviceAge`,
+  `path=/`, `SameSite=Lax`, `secure`, ohne `domain`), damit der Server die Kennung beim Wechsel in den
+  Shop lesen kann (`wsc_sulubundle_walkeros` #24). `elbSessionId` (60 Minuten nach der letzten
+  Aktivität, `length`) bleibt im lokalen Speicher. Ändert der Web-Flow Speicherart oder Laufzeit
+  (`deviceStorage`, `deviceAge`, `sessionStorage`, `length`), die Angaben im Admin nachziehen. Bestehende
+  Installationen pflegen `elbDeviceId` im Admin nach (Beschreibung „Cookie“), der Standard-Import läuft nur auf
+  leere Tabellen.
   **Bei reiner Marketing-Zustimmung (#73):** Das walkerOS-Bundle lädt `walker.js` bei „Analyse“
   **oder** „Marketing“ (Entscheidung in `wsc_sulubundle_walkeros` #27). Wer nur „Marketing“
   erteilt, wird von walkerOS erfasst, die Ereignisse gehen dann nur an Marketing-Ziele. Wer

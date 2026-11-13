@@ -5,7 +5,7 @@
 
 ## Aktueller Stand — 2026-11-13 (Release v2026-11-5)
 
-**Aktives Issue:** #74 wartet auf `Docker-Stacks/analytics-walkeros` #11 (Geräte-Kennung als Cookie), vorher nichts eintragen.
+**Aktives Issue:** #74 (Eintrag `elbDeviceId` als Cookie, Branch `feat/walkeros-device-cookie`, cs-check, PHPStan und 204 Tests im DDEV grün). Der Stack liefert das Cookie seit `Docker-Stacks/analytics-walkeros` #11 aus.
 #73 (Hinweis auf walkerOS bei reiner Marketing-Zustimmung) ist als `v2026-11-5` veröffentlicht. #71 (Dienst `walkeros` im Standard-Datensatz, angefragt aus
 `wsc_sulubundle_walkeros` #23) ist umgesetzt, im DDEV geprüft und als `v2026-11-4` veröffentlicht. Die CI nutzt seit #67/#69
 den apt-Cache und den Werkzeug-Cache am Runner (`CICD-Actions.md`).

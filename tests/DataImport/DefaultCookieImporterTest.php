@@ -66,6 +66,26 @@ final class DefaultCookieImporterTest extends OrmTestCase
         }
     }
 
+    public function testWalkerOsDeviceIdIsDescribedAsCookie(): void
+    {
+        $this->createConsentCategories();
+
+        (new DefaultCookieImporter($this->entityManager))->import();
+
+        $this->entityManager->clear();
+        $cookie = $this->entityManager->getRepository(Cookie::class)->findOneBy(['technicalName' => 'walkeros']);
+        self::assertInstanceOf(Cookie::class, $cookie);
+        $device = $cookie->getItems()->first();
+        self::assertInstanceOf(CookieItem::class, $device);
+        self::assertSame('elbDeviceId', $device->getName());
+        // the stack stores the device id in a cookie so the server can read it (Stack #11), not in local storage
+        foreach (['de' => 'Cookie', 'en' => 'cookie', 'fr' => 'cookie'] as $locale => $word) {
+            $description = (string) $device->findTranslationByLocale($locale)?->getDescription();
+            self::assertStringContainsString($word, $description, $locale);
+            self::assertStringNotContainsStringIgnoringCase('local', $description, $locale);
+        }
+    }
+
     public function testImportedCookiesAreAssignedToNoWebspace(): void
     {
         $this->createConsentCategories();
