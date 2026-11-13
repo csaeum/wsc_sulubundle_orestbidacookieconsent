@@ -156,6 +156,19 @@ ddev exec bin/console wsc:cookie-consent:import-defaults
   letzten Aktivität) sind die Standardwerte von `@walkeros/web-source-session` 4.9.0 im
   lokalen Speicher. Ändert der Web-Flow des Stacks Speicherart oder Laufzeit
   (`deviceStorage`, `deviceAge`, `length`), die Angaben im Admin nachziehen.
+  **Bei reiner Marketing-Zustimmung (#73):** Das walkerOS-Bundle lädt `walker.js` bei „Analyse“
+  **oder** „Marketing“ (Entscheidung in `wsc_sulubundle_walkeros` #27). Wer nur „Marketing“
+  erteilt, wird von walkerOS erfasst, die Ereignisse gehen dann nur an Marketing-Ziele. Wer
+  „Marketing“ erteilt und `walkeros` unter „Analyse“ abwählt, ebenfalls. Der Dienst steht bewusst
+  nur unter „Analyse“, die Beschreibung des Dienstes sagt das offen. Zusätzlich gehört ein Hinweis
+  in die **Beschreibung der Kategorie „Marketing“** (Sulu-Kategorieverwaltung, das Bundle ändert
+  bestehende Kategorien nicht):
+  - de: „Umfasst auch walkerOS (siehe „Analyse“): Mit Ihrer Zustimmung zu Marketing gehen erfasste
+    Ereignisse an Marketing-Dienste.“
+  - en: “Also covers walkerOS (see “Analytics”): with your consent to marketing, recorded events are
+    sent to marketing services.”
+  - fr : « Couvre aussi walkerOS (voir « Analyse ») : avec votre consentement au marketing, les
+    événements enregistrés sont transmis aux services marketing. »
   Bestehende Installationen bekommen den Dienst nicht automatisch, und auch der JSON-Import
   (#14) läuft nur in eine leere Installation: den Dienst im Admin mit dem technischen Namen
   `walkeros` anlegen (Texte aus `default-cookies.json`) und dem Webspace zuordnen.
