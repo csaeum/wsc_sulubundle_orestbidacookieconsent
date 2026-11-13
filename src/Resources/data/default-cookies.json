@@ -770,6 +770,86 @@
             ]
         },
         {
+            "technicalName": "walkeros",
+            "category": "analytics",
+            "active": true,
+            "position": 14,
+            "regexPattern": null,
+            "type": null,
+            "scriptUrl": null,
+            "cookieDuration": null,
+            "translations": {
+                "de": {
+                    "title": "walkerOS (self-hosted)",
+                    "description": "walkerOS erfasst Seitenaufrufe und Interaktionen auf dieser Website und sendet sie an einen selbst gehosteten Collector des Website-Betreibers. Die Kennungen liegen im Speicher Ihres Browsers und werden nur mit Ihrer Einwilligung angelegt.",
+                    "provider": "Webseiten Betreiber",
+                    "legalBasis": "consent",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": "Geräte-Kennung; Sitzungs-Kennung; IP-Adresse; Seitenaufrufe; Interaktionen (z. B. Klicks, Downloads, abgesendete Formulare ohne Inhalte); Seiten-URL; Referrer URL; Browser-Sprache; Bildschirmauflösung",
+                    "purpose": "Analyse; Web-Analytik; Optimierung; Verbesserung des Dienstes; Weitergabe an die vom Betreiber angebundenen Analyse- und Marketing-Dienste"
+                },
+                "en": {
+                    "title": "walkerOS (self-hosted)",
+                    "description": "walkerOS records page views and interactions on this website and sends them to a collector self-hosted by the website operator. The identifiers are kept in your browser's storage and are only created with your consent.",
+                    "provider": "Website operator",
+                    "legalBasis": "consent",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": "Device identifier; Session identifier; IP address; Page views; Interactions (e.g. clicks, downloads, submitted forms without their content); Page URL; Referrer URL; Browser language; Screen resolution",
+                    "purpose": "Analytics; Web analytics; Optimisation; Improving the service; Forwarding to the analytics and marketing services connected by the operator"
+                },
+                "fr": {
+                    "title": "walkerOS (auto-hébergé)",
+                    "description": "walkerOS enregistre les pages vues et les interactions sur ce site web et les envoie à un collecteur auto-hébergé par l'exploitant du site. Les identifiants sont conservés dans le stockage de votre navigateur et ne sont créés qu'avec votre consentement.",
+                    "provider": "Exploitant du site web",
+                    "legalBasis": "consent",
+                    "processingLocation": "germany",
+                    "privacyPolicyUrl": null,
+                    "collectedData": "Identifiant de l'appareil; Identifiant de session; Adresse IP; Pages vues; Interactions (p. ex. clics, téléchargements, formulaires envoyés sans leur contenu); URL de la page; URL de provenance (referrer); Langue du navigateur; Résolution d'écran",
+                    "purpose": "Analyse; Analyse web; Optimisation; Amélioration du service; Transmission aux services d'analyse et de marketing connectés par l'exploitant"
+                }
+            },
+            "items": [
+                {
+                    "name": "elbDeviceId",
+                    "position": 0,
+                    "translations": {
+                        "de": {
+                            "duration": "30 Tage",
+                            "description": "Geräte-Kennung von walkerOS (lokaler Speicher des Browsers). Erkennt einen wiederkehrenden Browser bei späteren Besuchen wieder."
+                        },
+                        "en": {
+                            "duration": "30 days",
+                            "description": "walkerOS device identifier (browser local storage). Recognises a returning browser on later visits."
+                        },
+                        "fr": {
+                            "duration": "30 jours",
+                            "description": "Identifiant d'appareil de walkerOS (stockage local du navigateur). Reconnaît un navigateur qui revient lors de visites ultérieures."
+                        }
+                    }
+                },
+                {
+                    "name": "elbSessionId",
+                    "position": 1,
+                    "translations": {
+                        "de": {
+                            "duration": "60 Minuten nach der letzten Aktivität",
+                            "description": "Sitzungs-Kennung von walkerOS (lokaler Speicher des Browsers). Fasst die Seitenaufrufe eines Besuchs zusammen."
+                        },
+                        "en": {
+                            "duration": "60 minutes after the last activity",
+                            "description": "walkerOS session identifier (browser local storage). Groups the page views of one visit."
+                        },
+                        "fr": {
+                            "duration": "60 minutes après la dernière activité",
+                            "description": "Identifiant de session de walkerOS (stockage local du navigateur). Regroupe les pages vues d'une visite."
+                        }
+                    }
+                }
+            ]
+        },
+        {
             "technicalName": "metapixel",
             "category": "marketing",
             "active": true,

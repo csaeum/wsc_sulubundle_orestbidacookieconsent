@@ -15,7 +15,7 @@ OpenPanel, WalkerOS) gehören in eigene Bundles, die sich an die JS-Schnittstell
 
 | Bereich | Umfang |
 |---|---|
-| Datenmodell und Admin | Sulu-Kategorien, Cookies mit Sub-Cookies, Einstellungen pro Webspace, Standard-Datensatz (12 Cookies), JSON-Import/-Export |
+| Datenmodell und Admin | Sulu-Kategorien, Cookies mit Sub-Cookies, Einstellungen pro Webspace, Standard-Datensatz (13 Cookies), JSON-Import/-Export |
 | Frontend | Banner (Position, Layout, Theme, Farben), mehrsprachiger und HTTP-cachefähiger Konfigurations-Endpunkt, Einstellungen-Button, Rechtstext-Links aus der Sulu-Navigation, Script- und Iframe-Blockierung, optionaler Adapter für die Einbettungen des Tailwind-Themes (`window.iwConsent`) |
 | Analytics | Consent-aware Sulu-Analytics-Templates (`google`, `google_tag_manager`, `matomo`, `custom`), Google Consent Mode v2, konfigurierbares Kategorie-Mapping |
 
