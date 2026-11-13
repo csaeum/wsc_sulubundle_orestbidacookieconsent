@@ -35,6 +35,13 @@ gemeinsam nachziehen.
 - **Gitleaks und Trivy** als Binärdatei vom Release laden und gegen eine **fest im Workflow
   eingetragene SHA256-Prüfsumme** prüfen (`sha256sum -c`).
 - **Semgrep** per `pip install semgrep==<version>`.
+- **Download-Cache (#69):** Der Runner bindet das Volume `forgejo-tools-cache` als
+  `/root/.cache/werkzeuge` ein (`WERKZEUG_CACHE`). Release-Tarballs liegen dort unter ihrem
+  Originalnamen, dazu `pip/` (pip-Cache für Semgrep) und `trivy/` (Schwachstellen-DB und
+  Prüfregeln, `--cache-dir`). Dasselbe Schema nutzen andere Repos auf dem Runner mit.
+  Eine Datei aus dem Cache wird nur genommen, wenn ihre Prüfsumme stimmt, sonst wird sie neu
+  geladen und erneut geprüft. Eine falsche Prüfsumme im Workflow macht den Job rot. Ohne
+  beschreibbares Volume lädt der Job alles in ein temporäres Verzeichnis.
 - **Gitleaks prüft die komplette Historie** (`gitleaks git`) — der Checkout in diesem Job
   läuft deshalb **ohne** `--depth 1`.
 - Jeder Scan-Schritt bekommt `if: ${{ !cancelled() }}`, damit alle Befunde in einem Lauf
