@@ -60,6 +60,10 @@ final class DefaultCookieImporterTest extends OrmTestCase
             ['elbDeviceId', 'elbSessionId'],
             \array_map(static fn (CookieItem $item): string => $item->getName(), $cookie->getItems()->toArray()),
         );
+        // walker.js also loads with marketing consent only (#73), the visitor must read that
+        foreach (['de', 'en', 'fr'] as $locale) {
+            self::assertStringContainsStringIgnoringCase('marketing', (string) $cookie->findTranslationByLocale($locale)?->getDescription(), $locale);
+        }
     }
 
     public function testImportedCookiesAreAssignedToNoWebspace(): void

@@ -3,14 +3,15 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-11-13 (Release v2026-11-4)
+## Aktueller Stand — 2026-11-13 (Release v2026-11-5)
 
-**Aktives Issue:** keins in diesem Bundle. #71 (Dienst `walkeros` im Standard-Datensatz, angefragt aus
+**Aktives Issue:** #74 wartet auf `Docker-Stacks/analytics-walkeros` #11 (Geräte-Kennung als Cookie), vorher nichts eintragen.
+#73 (Hinweis auf walkerOS bei reiner Marketing-Zustimmung) ist als `v2026-11-5` veröffentlicht. #71 (Dienst `walkeros` im Standard-Datensatz, angefragt aus
 `wsc_sulubundle_walkeros` #23) ist umgesetzt, im DDEV geprüft und als `v2026-11-4` veröffentlicht. Die CI nutzt seit #67/#69
 den apt-Cache und den Werkzeug-Cache am Runner (`CICD-Actions.md`).
 **Nächster Schritt:** Das WalkerOS-Bundle arbeitet seine Issues ab (dort #25 fasst die Änderungen von hier zusammen),
 **erst danach** `SuluProjekt_Vorlage` aktualisieren. Aus diesem Bundle heraus nichts in der Vorlage testen oder ändern.
-Neueste Version `v2026-11-4`.
+Neueste Version `v2026-11-5`.
 Die Dependabot-Läufe `composer` enden auf GitHub mit
 „Internal server error“ (Fehler auf GitHub-Seite); falls das bleibt, gezielt untersuchen.
 Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und am 2026-11-10 von Claude gegengelesen (die 10 alten
@@ -22,6 +23,8 @@ Bekannt, nicht im Bundle behebbar: `/admin/api/wsc/webspace-consent?webspace=<un
 ("getLocalization() on null"), der Fehler entsteht in Sulus Webspace-Behandlung vor dem Controller.
 Möglicher Folge-Issue: Option `respectGpc` der Library wird noch nicht angeboten.
 **Stolperfallen:**
+- Fehlen in der DDEV-Kopie `packages/wsc_sulubundle_orestbidacookieconsent` plötzlich `vendor/` und `composer.lock` (am 2026-11-13
+  zwischen zwei Läufen passiert, `rsync` nimmt beide aus), dort `composer install` ausführen. Nichts am DDEV-Projekt selbst ändern.
 - Ende-zu-Ende-Test mit dem Tailwind-Theme im DDEV `sulu-bundles`: keine Admin-Sitzung nötig. Temporäre Route mit
   `TemplateController` auf ein Template, das `@ItechWorldSuluTailwindTheme/blocks/common/widgets/_video.html.twig` und
   `footer/_footer_copyright.html.twig` (`config: {displayConsentLink: true}`) einbindet, dazu `consent.mode: delegated` und
