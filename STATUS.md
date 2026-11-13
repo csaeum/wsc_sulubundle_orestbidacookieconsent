@@ -3,17 +3,18 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-11-12 (nach Release v2026-11-3)
+## Aktueller Stand — 2026-11-13 (Release v2026-11-4)
 
-**Aktives Issue:** keins in diesem Bundle. #65 (Adapter für `window.iwConsent` des Tailwind-Theme-Bundles) ist mit PR #66
-gemergt und als `v2026-11-3` veröffentlicht. #67 (apt-Cache für den Runner) ist im Runner-LXC umgesetzt, Doku per PR.
-**Nächster Schritt:** Reihenfolge laut Christian: als Nächstes das WalkerOS-Bundle mit seinen Issues, **erst danach**
-`SuluProjekt_Vorlage` aktualisieren. Aus diesem Bundle heraus nichts in der Vorlage testen oder ändern.
-Neueste Version `v2026-11-3`.
+**Aktives Issue:** keins in diesem Bundle. #71 (Dienst `walkeros` im Standard-Datensatz, angefragt aus
+`wsc_sulubundle_walkeros` #23) ist umgesetzt, im DDEV geprüft und als `v2026-11-4` veröffentlicht. Die CI nutzt seit #67/#69
+den apt-Cache und den Werkzeug-Cache am Runner (`CICD-Actions.md`).
+**Nächster Schritt:** Das WalkerOS-Bundle arbeitet seine Issues ab (dort #25 fasst die Änderungen von hier zusammen),
+**erst danach** `SuluProjekt_Vorlage` aktualisieren. Aus diesem Bundle heraus nichts in der Vorlage testen oder ändern.
+Neueste Version `v2026-11-4`.
 Die Dependabot-Läufe `composer` enden auf GitHub mit
 „Internal server error“ (Fehler auf GitHub-Seite); falls das bleibt, gezielt untersuchen.
 Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und am 2026-11-10 von Claude gegengelesen (die 10 alten
-Cookies). Die Texte von `openstreetmap` und `carto` (#65, alle drei Sprachen) hat noch niemand gegengelesen.
+Cookies). Die Texte von `openstreetmap`, `carto` (#65) und `walkeros` (#71, alle drei Sprachen) hat noch niemand gegengelesen.
 **Blocker / Offene Fragen:** keine. Beim ersten Prod-Deployment einmal prüfen: Admin-Speichern entwertet den
 HTTP-Cache wirklich (Listener `ConsentCacheInvalidator`, im DDEV nur per `PURGETAGS` belegt).
 Nicht per Klick getestet: die React-Formulare (Webspace-Tab, Kategorie-Modul), geprüft nur über die Admin-API.

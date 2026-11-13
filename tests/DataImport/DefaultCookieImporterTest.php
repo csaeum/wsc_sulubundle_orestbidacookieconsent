@@ -44,6 +44,24 @@ final class DefaultCookieImporterTest extends OrmTestCase
         self::assertGreaterThan(0, $this->entityManager->getRepository(CookieItem::class)->count([]));
     }
 
+    public function testWalkerOsServiceKeepsTheNameFollowUpBundlesAskFor(): void
+    {
+        $this->createConsentCategories();
+
+        (new DefaultCookieImporter($this->entityManager))->import();
+
+        $this->entityManager->clear();
+        $cookie = $this->entityManager->getRepository(Cookie::class)->findOneBy(['technicalName' => 'walkeros']);
+        self::assertInstanceOf(Cookie::class, $cookie);
+        self::assertSame('analytics', $cookie->getCategory()->getKey());
+        // walker.js is loaded by the walkerOS bundle itself (analytics or marketing), not by scriptUrl
+        self::assertNull($cookie->getScriptUrl());
+        self::assertSame(
+            ['elbDeviceId', 'elbSessionId'],
+            \array_map(static fn (CookieItem $item): string => $item->getName(), $cookie->getItems()->toArray()),
+        );
+    }
+
     public function testImportedCookiesAreAssignedToNoWebspace(): void
     {
         $this->createConsentCategories();

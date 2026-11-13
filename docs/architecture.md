@@ -76,7 +76,7 @@ Consent-Stand (Cookie der Library) ──▶ Consent Mode v2 default/update
 
 | Entscheidung | Begründung |
 |---|---|
-| Ausgliederung aus `wsc_sulubundle_consentanalytics`, nur Consent | Consent ist unabhängig vom Tracking-Ansatz nutzbar; ob später ein DataLayer- oder ein WalkerOS-Bundle folgt, bleibt offen |
+| Ausgliederung aus `wsc_sulubundle_consentanalytics`, nur Consent | Consent ist unabhängig vom Tracking-Ansatz nutzbar. Folge-Bundle für das Tracking ist `wsc_sulubundle_walkeros`; `wsc_sulubundle_consentanalytics` wird nicht weiterentwickelt (Archivierung geplant) |
 | Sulu-Kategorieverwaltung statt eigener Kategorie-Tabellen | Pflege am gewohnten Ort, keine doppelte Verwaltung |
 | Sulu-Analytics-Verwaltung statt eigener ID-Felder | Pflege bleibt im Sulu-Admin, das Bundle macht sie nur consent-aware |
 | Kein Inline-JavaScript | Strenge CSP ohne `unsafe-inline` muss möglich sein |

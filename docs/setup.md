@@ -134,8 +134,8 @@ wsc_sulu_orestbida_cookie_consent:
 
 ## Standard-Cookies (#13)
 
-Das Bundle bringt einen Grundstock von 12 Cookies mit (`Resources/data/default-cookies.json`,
-de/en/fr: Cookie-Consent, Google Analytics 4, Google Tag Manager, Matomo, Google Ads
+Das Bundle bringt einen Grundstock von 13 Cookies mit (`Resources/data/default-cookies.json`,
+de/en/fr: Cookie-Consent, Google Analytics 4, Google Tag Manager, Matomo, walkerOS, Google Ads
 Remarketing/Conversion, Meta Pixel, Pinterest, YouTube, Vimeo, OpenStreetMap, CARTO).
 
 ```bash
@@ -148,6 +148,17 @@ ddev exec bin/console wsc:cookie-consent:import-defaults
   erhobenen Daten) erreichen **bestehende Installationen nicht**, weil der Import nur auf leere
   Tabellen läuft. Dort die Texte im Admin anpassen oder die Cookies löschen und neu importieren
   (Webspace-Zuordnung danach erneut setzen).
+- **walkerOS (`walkeros`, #71):** Dienst für `wsc_sulubundle_walkeros`, Kategorie „Analyse“.
+  Folge-Bundles fragen ihn über `state.services.walkeros` ab (siehe
+  [js-api.md](js-api.md)). `scriptUrl` bleibt leer: `walker.js` lädt das walkerOS-Bundle
+  selbst, weil es bei `analytics` **oder** `marketing` lädt und auch den Widerruf an walkerOS
+  weitergibt. Die Einträge `elbDeviceId` (30 Tage) und `elbSessionId` (60 Minuten nach der
+  letzten Aktivität) sind die Standardwerte von `@walkeros/web-source-session` 4.9.0 im
+  lokalen Speicher. Ändert der Web-Flow des Stacks Speicherart oder Laufzeit
+  (`deviceStorage`, `deviceAge`, `length`), die Angaben im Admin nachziehen.
+  Bestehende Installationen bekommen den Dienst nicht automatisch, und auch der JSON-Import
+  (#14) läuft nur in eine leere Installation: den Dienst im Admin mit dem technischen Namen
+  `walkeros` anlegen (Texte aus `default-cookies.json`) und dem Webspace zuordnen.
 - Importierte Cookies sind **keinem Webspace zugeordnet**. Erst die Auswahl im Webspace-Tab
   „Cookie Consent" bringt sie in den Banner — so erscheinen nur Dienste, die die Seite
   wirklich nutzt.

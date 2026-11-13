@@ -21,7 +21,8 @@ eingebunden (`defer`, in der Reihenfolge des Dokuments).
     services: {               // seit #65
         cookieconsent: true,
         'youtube-video': false,
-        googleanalytics4: true
+        googleanalytics4: true,
+        walkeros: false        // Analyse akzeptiert, walkerOS abgewählt
     }
 }
 ```
@@ -30,7 +31,8 @@ eingebunden (`defer`, in der Reihenfolge des Dokuments).
 - `services`: jeder Dienst (technischer Cookie-Name), der im Banner des Webspaces steht, mit
   seiner Einwilligung. Der Besucher kann einzelne Dienste einer akzeptierten Kategorie abwählen.
   Wer einen bestimmten Dienst steuert, fragt deshalb `services` ab und nicht die Kategorie. Ein
-  Dienst, der im Banner nicht steht, fehlt im Objekt.
+  Dienst, der im Banner nicht steht, fehlt im Objekt. Der Standard-Datensatz bringt dafür u. a.
+  `walkeros` mit (#71), den `wsc_sulubundle_walkeros` abfragt.
 - `reason`: `first` = erste Entscheidung des Besuchers, `change` = spätere Änderung,
   `init` = gespeicherte Entscheidung eines wiederkehrenden Besuchers beim Seitenaufruf.
 - Eine Kategorie, die im Banner nicht existiert (kein zugeordneter Cookie), ist immer `false`.
