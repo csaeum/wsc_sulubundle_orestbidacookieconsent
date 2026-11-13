@@ -3,15 +3,13 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-11-12 (Arbeit an #65)
+## Aktueller Stand — 2026-11-12 (nach Release v2026-11-3)
 
-**Aktives Issue:** #65 (Adapter für `window.iwConsent` des Tailwind-Theme-Bundles), Branch `feat/iw-consent-adapter`.
-Umgesetzt und im DDEV `sulu-bundles` Ende zu Ende geprüft: echte Video-Widgets des Themes, Modus `delegated` (siehe `docs/frontend.md`). PR #66.
-Die JS-Schnittstelle liefert jetzt zusätzlich `services` (additiv, bleibt Version 1). Neue Standard-Cookies: `openstreetmap`, `carto`.
-**Nächster Schritt:** PR #66 nach grüner CI mergen, Release `v2026-11-3`. Reihenfolge laut Christian: erst dieses Bundle fertig,
-dann das nächste Bundle (WalkerOS) mit seinen Issues, **erst danach** `SuluProjekt_Vorlage` aktualisieren. Aus diesem Bundle heraus
-nichts in der Vorlage testen oder ändern.
-Neueste Version weiterhin `v2026-11-2`.
+**Aktives Issue:** keins in diesem Bundle. #65 (Adapter für `window.iwConsent` des Tailwind-Theme-Bundles) ist mit PR #66
+gemergt und als `v2026-11-3` veröffentlicht. #67 (apt-Cache für den Runner) ist im Runner-LXC umgesetzt, Doku per PR.
+**Nächster Schritt:** Reihenfolge laut Christian: als Nächstes das WalkerOS-Bundle mit seinen Issues, **erst danach**
+`SuluProjekt_Vorlage` aktualisieren. Aus diesem Bundle heraus nichts in der Vorlage testen oder ändern.
+Neueste Version `v2026-11-3`.
 Die Dependabot-Läufe `composer` enden auf GitHub mit
 „Internal server error“ (Fehler auf GitHub-Seite); falls das bleibt, gezielt untersuchen.
 Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und am 2026-11-10 von Claude gegengelesen (die 10 alten
@@ -46,6 +44,8 @@ Möglicher Folge-Issue: Option `respectGpc` der Library wird noch nicht angebote
   aufruft (Prod-Cache vorher mit `APP_ENV=prod APP_DEBUG=1 bin/websiteconsole cache:clear`).
   Treffer erst im **zweiten Prozess** sichtbar. Entwertung per Request-Methode `PURGETAGS` mit
   Header `X-Cache-Tags` von `REMOTE_ADDR` 127.0.0.1. Danach Skripte und `var/cache/*/prod` löschen.
+- `deb.debian.org` (Fastly) ist vom Runner aus kaum erreichbar: Die Workflows nutzen `ftp.de.debian.org`, der Runner
+  zusätzlich den apt-Cache (#67, `CICD-Actions.md`). Hängt `apt-get` wieder mit Exit 124, zuerst `apt-cacher-ng` im LXC prüfen.
 - Die CI braucht mit Tag-Lauf rund 15 Minuten: Der Trivy-Download vom Release dauert zeitweise knapp 10 Minuten,
   Läufe stehen nacheinander in der Warteschlange des einen Runners (Branch-Lauf, `main`-Lauf, Tag-Lauf).
 - `/de` liefert im DDEV 404 (keine deutsche Startseite angelegt) — Banner-Tests auf `/`.
