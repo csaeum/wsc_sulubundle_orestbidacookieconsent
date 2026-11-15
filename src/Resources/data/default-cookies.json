@@ -701,32 +701,32 @@
             "translations": {
                 "de": {
                     "title": "Matomo (self-hosted)",
-                    "description": "Es ist eine selbst gehostete Webanalyseplattform.",
+                    "description": "Es ist eine selbst gehostete Webanalyseplattform. Käufe im Shop werden als Ecommerce-Bestellung erfasst, mit IP-Adresse und User-Agent der Bestellung.",
                     "provider": "Webseiten Betreiber",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
                     "privacyPolicyUrl": null,
-                    "collectedData": "IP-Adresse; Nutzungsdaten; Gerätebetriebssystem; Referrer URL; Browser-Typ; Geografischer Standort; Browser-Sprache; Bildschirmauflösung; Gerätetyp; Anzahl der Besuche; Besuchte Unterseiten",
+                    "collectedData": "IP-Adresse; Nutzungsdaten; Gerätebetriebssystem; Referrer URL; Browser-Typ; Geografischer Standort; Browser-Sprache; Bildschirmauflösung; Gerätetyp; Anzahl der Besuche; Besuchte Unterseiten; User-Agent; Bestelldaten (Bestellnummer, Warenwert, Steuer, Versand, Produkte)",
                     "purpose": "Analyse; Optimierung; Verbesserung des Dienstes; Personalisierung; Tag-Verwaltung; Cloud Computing; Bot-Schutz; Website-Sicherheit; Conversion Tracking; Online Audio-Verteilung; Aktivieren von Downloads; Webhosting; Web-Analytik; Bereitstellen eines Marktes für gekennzeichnete Daten"
                 },
                 "en": {
                     "title": "Matomo (self-hosted)",
-                    "description": "It is a self-hosted web analytics platform.",
+                    "description": "It is a self-hosted web analytics platform. Purchases in the shop are recorded as an ecommerce order, with the IP address and user agent of the order.",
                     "provider": "Website operator",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
                     "privacyPolicyUrl": null,
-                    "collectedData": "IP address; Usage data; Device operating system; Referrer URL; Browser type; Geographic location; Browser language; Screen resolution; Device type; Number of visits; Subpages visited",
+                    "collectedData": "IP address; Usage data; Device operating system; Referrer URL; Browser type; Geographic location; Browser language; Screen resolution; Device type; Number of visits; Subpages visited; User agent; Order data (order number, order value, tax, shipping, products)",
                     "purpose": "Analytics; Optimisation; Improving the service; Personalisation; Tag management; Cloud computing; Bot protection; Website security; Conversion tracking; Online audio distribution; Enabling downloads; Web hosting; Web analytics; Providing a marketplace for labelled data"
                 },
                 "fr": {
                     "title": "Matomo (auto-hébergé)",
-                    "description": "Il s'agit d'une plateforme d'analyse web auto-hébergée.",
+                    "description": "Il s'agit d'une plateforme d'analyse web auto-hébergée. Les achats dans la boutique sont enregistrés comme commande e-commerce, avec l'adresse IP et le User-Agent de la commande.",
                     "provider": "Exploitant du site web",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
                     "privacyPolicyUrl": null,
-                    "collectedData": "Adresse IP; Données d'utilisation; Système d'exploitation de l'appareil; URL de provenance (referrer); Type de navigateur; Localisation géographique; Langue du navigateur; Résolution d'écran; Type d'appareil; Nombre de visites; Sous-pages visitées",
+                    "collectedData": "Adresse IP; Données d'utilisation; Système d'exploitation de l'appareil; URL de provenance (referrer); Type de navigateur; Localisation géographique; Langue du navigateur; Résolution d'écran; Type d'appareil; Nombre de visites; Sous-pages visitées; User-Agent; Données de commande (numéro de commande, valeur, taxes, livraison, produits)",
                     "purpose": "Analyse; Optimisation; Amélioration du service; Personnalisation; Gestion des balises; Cloud computing; Protection contre les robots; Sécurité du site web; Suivi des conversions; Distribution audio en ligne; Activation des téléchargements; Hébergement web; Analyse web; Mise à disposition d'une place de marché pour des données étiquetées"
                 }
             },
@@ -781,33 +781,33 @@
             "translations": {
                 "de": {
                     "title": "walkerOS (self-hosted)",
-                    "description": "walkerOS erfasst Seitenaufrufe und Interaktionen auf dieser Website und sendet sie an einen selbst gehosteten Collector des Website-Betreibers. Die Geräte-Kennung liegt als Cookie, die Sitzungs-Kennung im lokalen Speicher Ihres Browsers; beide werden nur mit Ihrer Einwilligung angelegt. Wenn Sie „Marketing“ zustimmen, wird walkerOS auch geladen, wenn Sie den Dienst hier unter „Analyse“ abwählen. Die Ereignisse gehen dann nur an Marketing-Dienste, nicht an Analyse-Dienste.",
+                    "description": "walkerOS erfasst Seitenaufrufe und Interaktionen auf dieser Website und sendet sie an einen selbst gehosteten Collector des Website-Betreibers. Die Geräte-Kennung liegt als Cookie, die Sitzungs-Kennung im lokalen Speicher Ihres Browsers; beide werden nur mit Ihrer Einwilligung angelegt. Wenn Sie „Marketing“ zustimmen, wird walkerOS auch geladen, wenn Sie den Dienst hier unter „Analyse“ abwählen. Die Ereignisse gehen dann nur an Marketing-Dienste, nicht an Analyse-Dienste. Kaufen Sie im Shop ein, sendet der Server des Shops den Kauf (Bestellnummer, Warenwert, Produkte) mit der IP-Adresse und dem User-Agent Ihrer Bestellung an diesen Collector, sofern Sie zugestimmt haben.",
                     "provider": "Webseiten Betreiber",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
                     "privacyPolicyUrl": null,
-                    "collectedData": "Geräte-Kennung; Sitzungs-Kennung; IP-Adresse; Seitenaufrufe; Interaktionen (z. B. Klicks, Downloads, abgesendete Formulare ohne Inhalte); Seiten-URL; Referrer URL; Browser-Sprache; Bildschirmauflösung",
-                    "purpose": "Analyse; Web-Analytik; Optimierung; Verbesserung des Dienstes; Weitergabe an die vom Betreiber angebundenen Analyse- und Marketing-Dienste"
+                    "collectedData": "Geräte-Kennung; Sitzungs-Kennung; IP-Adresse; Seitenaufrufe; Interaktionen (z. B. Klicks, Downloads, abgesendete Formulare ohne Inhalte); Seiten-URL; Referrer URL; Browser-Sprache; Bildschirmauflösung; User-Agent; Bestelldaten (Bestellnummer, Warenwert, Steuer, Versand, Produkte)",
+                    "purpose": "Analyse; Web-Analytik; Optimierung; Verbesserung des Dienstes; Weitergabe an die vom Betreiber angebundenen Analyse- und Marketing-Dienste; Conversion Tracking"
                 },
                 "en": {
                     "title": "walkerOS (self-hosted)",
-                    "description": "walkerOS records page views and interactions on this website and sends them to a collector self-hosted by the website operator. The device identifier is kept as a cookie and the session identifier in your browser's local storage; both are only created with your consent. If you consent to “Marketing”, walkerOS is also loaded when you deselect the service here under “Analytics”. The events then only go to marketing services, not to analytics services.",
+                    "description": "walkerOS records page views and interactions on this website and sends them to a collector self-hosted by the website operator. The device identifier is kept as a cookie and the session identifier in your browser's local storage; both are only created with your consent. If you consent to “Marketing”, walkerOS is also loaded when you deselect the service here under “Analytics”. The events then only go to marketing services, not to analytics services. If you buy in the shop, the shop server sends the purchase (order number, order value, products) with the IP address and user agent of your order to this collector, provided you have consented.",
                     "provider": "Website operator",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
                     "privacyPolicyUrl": null,
-                    "collectedData": "Device identifier; Session identifier; IP address; Page views; Interactions (e.g. clicks, downloads, submitted forms without their content); Page URL; Referrer URL; Browser language; Screen resolution",
-                    "purpose": "Analytics; Web analytics; Optimisation; Improving the service; Forwarding to the analytics and marketing services connected by the operator"
+                    "collectedData": "Device identifier; Session identifier; IP address; Page views; Interactions (e.g. clicks, downloads, submitted forms without their content); Page URL; Referrer URL; Browser language; Screen resolution; User agent; Order data (order number, order value, tax, shipping, products)",
+                    "purpose": "Analytics; Web analytics; Optimisation; Improving the service; Forwarding to the analytics and marketing services connected by the operator; Conversion tracking"
                 },
                 "fr": {
                     "title": "walkerOS (auto-hébergé)",
-                    "description": "walkerOS enregistre les pages vues et les interactions sur ce site web et les envoie à un collecteur auto-hébergé par l'exploitant du site. L'identifiant de l'appareil est conservé dans un cookie et l'identifiant de session dans le stockage local de votre navigateur ; tous deux ne sont créés qu'avec votre consentement. Si vous acceptez « Marketing », walkerOS est également chargé lorsque vous désélectionnez le service ici sous « Analyse ». Les événements ne sont alors transmis qu'aux services marketing, pas aux services d'analyse.",
+                    "description": "walkerOS enregistre les pages vues et les interactions sur ce site web et les envoie à un collecteur auto-hébergé par l'exploitant du site. L'identifiant de l'appareil est conservé dans un cookie et l'identifiant de session dans le stockage local de votre navigateur ; tous deux ne sont créés qu'avec votre consentement. Si vous acceptez « Marketing », walkerOS est également chargé lorsque vous désélectionnez le service ici sous « Analyse ». Les événements ne sont alors transmis qu'aux services marketing, pas aux services d'analyse. Si vous achetez dans la boutique, le serveur de la boutique envoie l'achat (numéro de commande, valeur, produits) avec l'adresse IP et le User-Agent de votre commande à ce collecteur, si vous y avez consenti.",
                     "provider": "Exploitant du site web",
                     "legalBasis": "consent",
                     "processingLocation": "germany",
                     "privacyPolicyUrl": null,
-                    "collectedData": "Identifiant de l'appareil; Identifiant de session; Adresse IP; Pages vues; Interactions (p. ex. clics, téléchargements, formulaires envoyés sans leur contenu); URL de la page; URL de provenance (referrer); Langue du navigateur; Résolution d'écran",
-                    "purpose": "Analyse; Analyse web; Optimisation; Amélioration du service; Transmission aux services d'analyse et de marketing connectés par l'exploitant"
+                    "collectedData": "Identifiant de l'appareil; Identifiant de session; Adresse IP; Pages vues; Interactions (p. ex. clics, téléchargements, formulaires envoyés sans leur contenu); URL de la page; URL de provenance (referrer); Langue du navigateur; Résolution d'écran; User-Agent; Données de commande (numéro de commande, valeur, taxes, livraison, produits)",
+                    "purpose": "Analyse; Analyse web; Optimisation; Amélioration du service; Transmission aux services d'analyse et de marketing connectés par l'exploitant; Suivi des conversions"
                 }
             },
             "items": [
@@ -861,32 +861,32 @@
             "translations": {
                 "de": {
                     "title": "Meta Pixel",
-                    "description": "Dies ist eine Tracking-Technologie, die von Facebook bereitgestellt und auch von anderen Facebook-Diensten verwendet wird. Es wird verwendet, um die Interaktionen der Besucher mit der Website („Ereignisse“) zu verfolgen, nachdem sie auf Werbeanzeigen geklickt haben, die auf Facebook oder anderen von Meta angebotenen Diensten („Conversions“) angeboten werden.",
+                    "description": "Dies ist eine Tracking-Technologie, die von Facebook bereitgestellt und auch von anderen Facebook-Diensten verwendet wird. Es wird verwendet, um die Interaktionen der Besucher mit der Website („Ereignisse“) zu verfolgen, nachdem sie auf Werbeanzeigen geklickt haben, die auf Facebook oder anderen von Meta angebotenen Diensten („Conversions“) angeboten werden. Zusätzlich kann der Server des Shops einen Kauf über die Conversions API an Meta übermitteln, mit Bestelldaten, IP-Adresse, User-Agent und den Kennungen _fbp und _fbc (nur mit Ihrer Marketing-Einwilligung).",
                     "provider": "Meta Platforms Ireland Ltd.",
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://www.facebook.com/privacy/explanation",
-                    "collectedData": "Browser-Informationen; Standort-Informationen; IP-Adresse; Nutzungsdaten; Gerätebetriebssystem; Geräteinformationen; Referrer URL; Browser-Typ; User Agent; Geografischer Standort; Facebook-Nutzer-ID; HTTP-Header; Besuchte Seiten; Interaktionen mit Werbung, Diensten und Produkten; Nutzerverhalten; Angesehene Werbeanzeigen; Angesehener Inhalt; Angeklickte Elemente; Marketinginformationen; Pixel-ID; Pixelspezifische Daten; Facebook-Cookie-Informationen; Nutzungs-/Klickverhalten; Geräte-ID; Nicht vertrauliche benutzerdefinierte Daten; Erfolg von Marketingkampagnen; Konversionsziele; Besucher-ID",
+                    "collectedData": "Browser-Informationen; Standort-Informationen; IP-Adresse; Nutzungsdaten; Gerätebetriebssystem; Geräteinformationen; Referrer URL; Browser-Typ; User Agent; Geografischer Standort; Facebook-Nutzer-ID; HTTP-Header; Besuchte Seiten; Interaktionen mit Werbung, Diensten und Produkten; Nutzerverhalten; Angesehene Werbeanzeigen; Angesehener Inhalt; Angeklickte Elemente; Marketinginformationen; Pixel-ID; Pixelspezifische Daten; Facebook-Cookie-Informationen; Nutzungs-/Klickverhalten; Geräte-ID; Nicht vertrauliche benutzerdefinierte Daten; Erfolg von Marketingkampagnen; Konversionsziele; Besucher-ID; Bestelldaten (Bestellnummer, Warenwert, Produkte)",
                     "purpose": "Werbung; Analyse; Bereitstellung von Schriftarten; Verbesserung des Dienstes; Marketing; Personalisierung; Tag-Verwaltung; Bezahlung; Cloud Computing; Bot-Schutz; Funktionalität; Retargeting; Website-Sicherheit; Conversion Tracking; Empfehlungen; Käuferschutz; Feedback; Tracking; Geolokalisierung; Tracking akzeptieren; Kundenverhaltensanalyse; Analytik; Verfolgen; Suchergebnissen; Erfolgsmessung; Zugriffsmessung; Reichweitenmessung; Tags und Skripte auf dieser Webseite verwalten; Forschung; Standort-Identifikation; Lead-Generierung; Verwaltung von Kundenbewertungen; Website-Überwachung; Bereitstellung von Online-Chats; Tracking-ID; Zahlungen erleichtern; Service verbessern; Bereitstellen eines Marktes für gekennzeichnete Daten; Trendanalysen; Werbung anzeigen; Verarbeitung von Bewerbungen; Bereitstellung von Software-Lösungen; Digitale Werbung; Produktneuheiten; Unternehmens Nachrichten; Sponsoring-Nachrichten; Website design; Erstellung zielgruppenspezifischer Werbegrafiken;"
                 },
                 "en": {
                     "title": "Meta Pixel",
-                    "description": "This is a tracking technology provided by Facebook and also used by other Facebook services. It is used to track visitors' interactions with the website (\"events\") after they have clicked on advertisements offered on Facebook or other services provided by Meta (\"conversions\").",
+                    "description": "This is a tracking technology provided by Facebook and also used by other Facebook services. It is used to track visitors' interactions with the website (\"events\") after they have clicked on advertisements offered on Facebook or other services provided by Meta (\"conversions\"). In addition, the shop server can send a purchase to Meta via the Conversions API, with order data, IP address, user agent and the identifiers _fbp and _fbc (only with your marketing consent).",
                     "provider": "Meta Platforms Ireland Ltd.",
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://www.facebook.com/privacy/explanation",
-                    "collectedData": "Browser information; Location information; IP address; Usage data; Device operating system; Device information; Referrer URL; Browser type; User agent; Geographic location; Facebook user ID; HTTP headers; Pages visited; Interactions with advertising, services and products; User behaviour; Ads viewed; Content viewed; Elements clicked; Marketing information; Pixel ID; Pixel-specific data; Facebook cookie information; Usage and click behaviour; Device ID; Non-confidential custom data; Success of marketing campaigns; Conversion goals; Visitor ID",
+                    "collectedData": "Browser information; Location information; IP address; Usage data; Device operating system; Device information; Referrer URL; Browser type; User agent; Geographic location; Facebook user ID; HTTP headers; Pages visited; Interactions with advertising, services and products; User behaviour; Ads viewed; Content viewed; Elements clicked; Marketing information; Pixel ID; Pixel-specific data; Facebook cookie information; Usage and click behaviour; Device ID; Non-confidential custom data; Success of marketing campaigns; Conversion goals; Visitor ID; Order data (order number, order value, products)",
                     "purpose": "Advertising; Analytics; Providing fonts; Improving the service; Marketing; Personalisation; Tag management; Payment; Cloud computing; Bot protection; Functionality; Retargeting; Website security; Conversion tracking; Recommendations; Buyer protection; Feedback; Tracking; Geolocation; Accepting tracking; Customer behaviour analysis; Search results; Success measurement; Access measurement; Reach measurement; Managing tags and scripts on this website; Research; Location identification; Lead generation; Managing customer reviews; Website monitoring; Providing online chats; Tracking ID; Facilitating payments; Providing a marketplace for labelled data; Trend analysis; Displaying advertising; Processing applications; Providing software solutions; Digital advertising; New products; Company news; Sponsorship messages; Website design; Creating audience-specific advertising graphics"
                 },
                 "fr": {
                     "title": "Meta Pixel",
-                    "description": "Il s'agit d'une technologie de suivi fournie par Facebook et également utilisée par d'autres services Facebook. Elle est utilisée pour suivre les interactions des visiteurs avec le site web (« événements ») après qu'ils ont cliqué sur des publicités proposées sur Facebook ou d'autres services proposés par Meta (« conversions »).",
+                    "description": "Il s'agit d'une technologie de suivi fournie par Facebook et également utilisée par d'autres services Facebook. Elle est utilisée pour suivre les interactions des visiteurs avec le site web (« événements ») après qu'ils ont cliqué sur des publicités proposées sur Facebook ou d'autres services proposés par Meta (« conversions »). En outre, le serveur de la boutique peut transmettre un achat à Meta via l'API Conversions, avec les données de commande, l'adresse IP, le User-Agent et les identifiants _fbp et _fbc (uniquement avec votre consentement marketing).",
                     "provider": "Meta Platforms Ireland Ltd.",
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://www.facebook.com/privacy/explanation",
-                    "collectedData": "Informations sur le navigateur; Informations de localisation; Adresse IP; Données d'utilisation; Système d'exploitation de l'appareil; Informations sur l'appareil; URL de provenance (referrer); Type de navigateur; User-Agent; Localisation géographique; Identifiant d'utilisateur Facebook; En-têtes HTTP; Pages visitées; Interactions avec la publicité, les services et les produits; Comportement de l'utilisateur; Annonces consultées; Contenu consulté; Éléments cliqués; Informations marketing; Identifiant du pixel; Données spécifiques au pixel; Informations sur les cookies Facebook; Comportement d'utilisation et de clic; Identifiant de l'appareil; Données personnalisées non confidentielles; Succès des campagnes marketing; Objectifs de conversion; Identifiant du visiteur",
+                    "collectedData": "Informations sur le navigateur; Informations de localisation; Adresse IP; Données d'utilisation; Système d'exploitation de l'appareil; Informations sur l'appareil; URL de provenance (referrer); Type de navigateur; User-Agent; Localisation géographique; Identifiant d'utilisateur Facebook; En-têtes HTTP; Pages visitées; Interactions avec la publicité, les services et les produits; Comportement de l'utilisateur; Annonces consultées; Contenu consulté; Éléments cliqués; Informations marketing; Identifiant du pixel; Données spécifiques au pixel; Informations sur les cookies Facebook; Comportement d'utilisation et de clic; Identifiant de l'appareil; Données personnalisées non confidentielles; Succès des campagnes marketing; Objectifs de conversion; Identifiant du visiteur; Données de commande (numéro de commande, valeur, produits)",
                     "purpose": "Publicité; Analyse; Mise à disposition de polices; Amélioration du service; Marketing; Personnalisation; Gestion des balises; Paiement; Cloud computing; Protection contre les robots; Fonctionnalité; Retargeting; Sécurité du site web; Suivi des conversions; Recommandations; Protection des acheteurs; Retours d'information; Suivi; Géolocalisation; Acceptation du suivi; Analyse du comportement des clients; Analytique; Résultats de recherche; Mesure du succès; Mesure des accès; Mesure de la portée; Gestion des balises et scripts de ce site web; Recherche; Identification de la localisation; Génération de leads; Gestion des avis clients; Surveillance du site web; Mise à disposition de chats en ligne; Identifiant de suivi; Facilitation des paiements; Mise à disposition d'une place de marché pour des données étiquetées; Analyse des tendances; Affichage de publicités; Traitement des candidatures; Mise à disposition de solutions logicielles; Publicité numérique; Nouveautés produits; Actualités de l'entreprise; Messages de parrainage; Conception du site web; Création de visuels publicitaires ciblés"
                 }
             },
@@ -1157,32 +1157,32 @@
             "translations": {
                 "de": {
                     "title": "Pinterest",
-                    "description": "_pinterest_ct_rt wird erstellt, wenn ein Benutzer die Website eines Werbetreibenden mit installiertem Pinterest-Tag besucht. Dieses Cookie ist das einzige bedingte Cookie. Um „ct.pinterest.com“ anzuweisen, das „_pinterest_ct_rt“-Cookie zu generieren, muss das „_pinterest_sess“-Cookie vorhanden sein.",
+                    "description": "_pinterest_ct_rt wird erstellt, wenn ein Benutzer die Website eines Werbetreibenden mit installiertem Pinterest-Tag besucht. Dieses Cookie ist das einzige bedingte Cookie. Um „ct.pinterest.com“ anzuweisen, das „_pinterest_ct_rt“-Cookie zu generieren, muss das „_pinterest_sess“-Cookie vorhanden sein. Zusätzlich kann der Server des Shops einen Kauf über die Conversions API an Pinterest übermitteln, mit Bestelldaten, IP-Adresse, User-Agent und der Klick-Kennung _epik (nur mit Ihrer Marketing-Einwilligung).",
                     "provider": "Pinterest Inc.",
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://policy.pinterest.com/en/privacy-policy",
-                    "collectedData": "Browser-Informationen; Klickpfad; Cookie-Informationen; Datum und Uhrzeit des Besuchs; IP-Adresse; Nutzungsdaten; Geräteinformationen; Suchbegriffe; Geografischer Standort; Besuchte Websites",
+                    "collectedData": "Browser-Informationen; Klickpfad; Cookie-Informationen; Datum und Uhrzeit des Besuchs; IP-Adresse; Nutzungsdaten; Geräteinformationen; Suchbegriffe; Geografischer Standort; Besuchte Websites; User-Agent; Klick-Kennung (_epik); Bestelldaten (Bestellnummer, Warenwert, Produkte)",
                     "purpose": "Werbung; Analyse; Optimierung; Inhalte ausliefern; Verbesserung des Dienstes; Marketing; Personalisierung; Bezahlung; Retargeting; Social Media; Website-Sicherheit; Konvertierungs-Tracking"
                 },
                 "en": {
                     "title": "Pinterest",
-                    "description": "_pinterest_ct_rt is created when a user visits an advertiser's website with the Pinterest tag installed. This cookie is the only conditional cookie. To instruct \"ct.pinterest.com\" to generate the \"_pinterest_ct_rt\" cookie, the \"_pinterest_sess\" cookie must be present.",
+                    "description": "_pinterest_ct_rt is created when a user visits an advertiser's website with the Pinterest tag installed. This cookie is the only conditional cookie. To instruct \"ct.pinterest.com\" to generate the \"_pinterest_ct_rt\" cookie, the \"_pinterest_sess\" cookie must be present. In addition, the shop server can send a purchase to Pinterest via the Conversions API, with order data, IP address, user agent and the click identifier _epik (only with your marketing consent).",
                     "provider": "Pinterest Inc.",
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://policy.pinterest.com/en/privacy-policy",
-                    "collectedData": "Browser information; Click path; Cookie information; Date and time of the visit; IP address; Usage data; Device information; Search terms; Geographic location; Websites visited",
+                    "collectedData": "Browser information; Click path; Cookie information; Date and time of the visit; IP address; Usage data; Device information; Search terms; Geographic location; Websites visited; User agent; Click identifier (_epik); Order data (order number, order value, products)",
                     "purpose": "Advertising; Analytics; Optimisation; Delivering content; Improving the service; Marketing; Personalisation; Payment; Retargeting; Social media; Website security; Conversion tracking"
                 },
                 "fr": {
                     "title": "Pinterest",
-                    "description": "_pinterest_ct_rt est créé lorsqu'un utilisateur visite le site d'un annonceur sur lequel le tag Pinterest est installé. Ce cookie est le seul cookie conditionnel. Pour demander à « ct.pinterest.com » de générer le cookie « _pinterest_ct_rt », le cookie « _pinterest_sess » doit être présent.",
+                    "description": "_pinterest_ct_rt est créé lorsqu'un utilisateur visite le site d'un annonceur sur lequel le tag Pinterest est installé. Ce cookie est le seul cookie conditionnel. Pour demander à « ct.pinterest.com » de générer le cookie « _pinterest_ct_rt », le cookie « _pinterest_sess » doit être présent. En outre, le serveur de la boutique peut transmettre un achat à Pinterest via l'API Conversions, avec les données de commande, l'adresse IP, le User-Agent et l'identifiant de clic _epik (uniquement avec votre consentement marketing).",
                     "provider": "Pinterest Inc.",
                     "legalBasis": "consent",
                     "processingLocation": "eu",
                     "privacyPolicyUrl": "https://policy.pinterest.com/en/privacy-policy",
-                    "collectedData": "Informations sur le navigateur; Parcours de clics; Informations sur les cookies; Date et heure de la visite; Adresse IP; Données d'utilisation; Informations sur l'appareil; Termes de recherche; Localisation géographique; Sites web visités",
+                    "collectedData": "Informations sur le navigateur; Parcours de clics; Informations sur les cookies; Date et heure de la visite; Adresse IP; Données d'utilisation; Informations sur l'appareil; Termes de recherche; Localisation géographique; Sites web visités; User-Agent; Identifiant de clic (_epik); Données de commande (numéro de commande, valeur, produits)",
                     "purpose": "Publicité; Analyse; Optimisation; Diffusion de contenus; Amélioration du service; Marketing; Personnalisation; Paiement; Retargeting; Réseaux sociaux; Sécurité du site web; Suivi des conversions"
                 }
             },

@@ -86,6 +86,25 @@ final class DefaultCookieImporterTest extends OrmTestCase
         }
     }
 
+    public function testShopPurchaseTransferIsDisclosedForTheServicesThatReceiveIt(): void
+    {
+        $this->createConsentCategories();
+
+        (new DefaultCookieImporter($this->entityManager))->import();
+
+        $this->entityManager->clear();
+        // the shop server sends purchases with IP address and user agent (wsc_syliusbundle_walkeros #19)
+        foreach (['walkeros', 'matomoselfhosted', 'metapixel', 'pinterest'] as $name) {
+            $cookie = $this->entityManager->getRepository(Cookie::class)->findOneBy(['technicalName' => $name]);
+            self::assertInstanceOf(Cookie::class, $cookie, $name);
+            foreach (['de', 'en', 'fr'] as $locale) {
+                $translation = $cookie->findTranslationByLocale($locale);
+                self::assertStringContainsStringIgnoringCase('user', (string) $translation?->getCollectedData(), $name . ' ' . $locale);
+                self::assertStringContainsStringIgnoringCase('IP', (string) $translation?->getCollectedData(), $name . ' ' . $locale);
+            }
+        }
+    }
+
     public function testImportedCookiesAreAssignedToNoWebspace(): void
     {
         $this->createConsentCategories();

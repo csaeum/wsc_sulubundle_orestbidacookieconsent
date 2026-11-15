@@ -160,6 +160,11 @@ ddev exec bin/console wsc:cookie-consent:import-defaults
   (`deviceStorage`, `deviceAge`, `sessionStorage`, `length`), die Angaben im Admin nachziehen. Bestehende
   Installationen pflegen `elbDeviceId` im Admin nach (Beschreibung „Cookie“), der Standard-Import läuft nur auf
   leere Tabellen.
+  **Käufe aus dem Shop-Backend (`wsc_syliusbundle_walkeros` #19):** Der Shop-Server sendet einen Kauf mit
+  IP-Adresse und User-Agent der Bestellung an den Stack (Matomo mit Analyse-Einwilligung, Meta und Pinterest mit
+  Marketing-Einwilligung und Serverweg). Die Einträge `walkeros`, `matomoselfhosted`, `metapixel` und `pinterest`
+  nennen das in Beschreibung und „Erhobene Daten“. Bestehende Installationen übernehmen die Texte im Admin von
+  Hand (keine Rechtsberatung, Datenschutzerklärung des Betreibers ebenfalls anpassen).
   **Bei reiner Marketing-Zustimmung (#73):** Das walkerOS-Bundle lädt `walker.js` bei „Analyse“
   **oder** „Marketing“ (Entscheidung in `wsc_sulubundle_walkeros` #27). Wer nur „Marketing“
   erteilt, wird von walkerOS erfasst, die Ereignisse gehen dann nur an Marketing-Ziele. Wer
