@@ -1,0 +1,13 @@
+includes:
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+
+parameters:
+    level: 8
+    paths:
+        - src
+        - tests
+    ignoreErrors:
+        # Doctrine assigns entity ids via reflection, PHPStan cannot see the assignment
+        - identifier: property.unusedType
+          path: src/Entity/*

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="WSC\SuluOrestbidaCookieConsentBundle\Tests\Fixtures\TestCategory" table="ca_categories">
+        <id name="id" type="integer" column="id">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <field name="key" column="category_key" type="string" length="191" nullable="true" unique="true"/>
+        <field name="defaultLocale" column="default_locale" type="string" length="15" nullable="false"/>
+        <field name="lft" type="integer" column="lft"/>
+        <field name="rgt" type="integer" column="rgt"/>
+        <field name="depth" type="integer" column="depth"/>
+
+        <one-to-many field="translations"
+                     target-entity="WSC\SuluOrestbidaCookieConsentBundle\Tests\Fixtures\TestCategoryTranslation"
+                     mapped-by="category">
+            <cascade>
+                <cascade-persist/>
+            </cascade>
+        </one-to-many>
+    </entity>
+</doctrine-mapping>
