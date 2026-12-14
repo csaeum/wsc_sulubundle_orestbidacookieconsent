@@ -4,8 +4,8 @@ Zwei Stufen, wie in den globalen Git-Regeln festgelegt:
 
 | Stufe | Wo | Datei | Wann |
 |---|---|---|---|
-| 1 | Forgejo (self-hosted Runner) | `.forgejo/workflows/ci.yml` | jeder Push (alle Branches) und Tags `v*` |
-| 2 | GitHub (Push-Mirror) | `.github/workflows/release.yml` | nur Tags `v*` |
+| 1 | Forgejo (self-hosted Runner) | `.forgejo/workflows/ci.yml` | jeder Push (alle Branches) und Tags `vJJJJ-MM-X` |
+| 2 | GitHub (Push-Mirror) | `.github/workflows/release.yml` | nur Tags `vJJJJ-MM-X` (oder von Hand mit Eingabe `tag`) |
 
 Der Mirror nach GitHub ist **kein CI-Job**, sondern ein Push-Mirror in den
 Forgejo-Repo-Einstellungen (Einrichtung siehe globale `git.md`). Codeberg wird nicht genutzt.
@@ -18,7 +18,7 @@ Forgejo-Repo-Einstellungen (Einrichtung siehe globale `git.md`). Codeberg wird n
 |---|---|---|
 | `php` | jeder Push | `composer audit`, php-cs-fixer Dry-Run (`@PSR12` **und AGPL-Header**), PHPStan **Level 8**, PHPUnit |
 | `sicherheit` | jeder Push | Gitleaks (komplette Historie), Trivy, Semgrep |
-| `build-release` | nur Tags `v*`, nur wenn beide Gates grün | Paket per `git archive` bauen, Inhalt prüfen, Forgejo-Release anlegen und das ZIP als Asset anhängen |
+| `build-release` | nur Release-Tags, nur wenn beide Gates grün | Paket per `git archive` bauen, Inhalt prüfen, Forgejo-Release anlegen und das ZIP als Asset anhängen |
 
 `php` läuft im Container `php:8.4-cli` und löst die Abhängigkeiten **einmal** auf; jeder
 Prüfschritt hat `if: ${{ !cancelled() }}`, damit alle Befunde in einem Lauf sichtbar sind.
@@ -107,7 +107,11 @@ gemeinsam nachziehen.
 
 ## Stufe 2: GitHub-Release-Prüfung
 
-- `.github/workflows/release.yml` läuft **nur bei Tags `v*`**, nicht bei jedem Push — das
+- **GitHub-Release:** Der Push-Mirror überträgt Code und Tags, aber keine Releases. Der Job `release`
+  prüft das Tag-Format, baut das Paket per `git archive` und legt das GitHub-Release an oder
+  aktualisiert es (idempotent, `contents: write` nur in diesem Job). Für einen schon vorhandenen Tag
+  lässt sich der Lauf in GitHub unter Actions mit der Eingabe `tag` von Hand starten.
+- `.github/workflows/release.yml` läuft **nur bei Tags `vJJJJ-MM-X`**, nicht bei jedem Push — das
   schont die Actions-Minuten.
 - **CodeQL für JavaScript** (Admin-React-Modul, `wsc-cookie-consent.js`,
   `wsc-consent-mode.js`). PHP wird von CodeQL nicht unterstützt und ist durch Stufe 1
@@ -127,7 +131,7 @@ gemeinsam nachziehen.
 ## Versionierung und Tags
 
 - Format **`vYYYY-MM-X`**, `X` zählt pro Monat ab `1` (z. B. `v2026-11-1`).
-- Der Trigger `v*` greift für dieses Format ohne Anpassung.
+- Der Trigger ist auf dieses Format begrenzt (`v[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9]*`).
 - Composer akzeptiert das Format als Tag-Version (geprüft mit `composer validate` im DDEV).
 - **Kein `version`-Feld in der `composer.json`** — die Version kommt ausschliesslich aus dem
   Git-Tag.

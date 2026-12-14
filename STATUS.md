@@ -3,25 +3,24 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-11-13 (Release v2026-11-5)
+## Aktueller Stand — 2026-12-14
 
-**Aktives Issue:** #74 (Eintrag `elbDeviceId` als Cookie, Branch `feat/walkeros-device-cookie`, cs-check, PHPStan und 204 Tests im DDEV grün). Der Stack liefert das Cookie seit `Docker-Stacks/analytics-walkeros` #11 aus.
-#73 (Hinweis auf walkerOS bei reiner Marketing-Zustimmung) ist als `v2026-11-5` veröffentlicht. #71 (Dienst `walkeros` im Standard-Datensatz, angefragt aus
-`wsc_sulubundle_walkeros` #23) ist umgesetzt, im DDEV geprüft und als `v2026-11-4` veröffentlicht. Die CI nutzt seit #67/#69
-den apt-Cache und den Werkzeug-Cache am Runner (`CICD-Actions.md`).
-**Nächster Schritt:** Das WalkerOS-Bundle arbeitet seine Issues ab (dort #25 fasst die Änderungen von hier zusammen),
-**erst danach** `SuluProjekt_Vorlage` aktualisieren. Aus diesem Bundle heraus nichts in der Vorlage testen oder ändern.
-Neueste Version `v2026-11-5`.
-Die Dependabot-Läufe `composer` enden auf GitHub mit
-„Internal server error“ (Fehler auf GitHub-Seite); falls das bleibt, gezielt untersuchen.
-Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt und am 2026-11-10 von Claude gegengelesen (die 10 alten
-Cookies). Die Texte von `openstreetmap`, `carto` (#65) und `walkeros` (#71, alle drei Sprachen) hat noch niemand gegengelesen.
+**Umzug (2026-12-14):** Das Repo liegt jetzt auf der neuen Forgejo-Instanz (`Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent`) mit frischer
+Historie (kein Tag, keine alten PRs). Es gab keine offenen Issues; die 38 geschlossenen der alten Instanz stehen in `docs/changelog.md`.
+Push-Mirror nach GitHub und Dependabot alerts richtet Christian ein. **Nummern ohne Vermerk weiter unten in dieser Datei sind alte Nummern.**
+**Aktives Issue:** keines. Stand des Codes auf `main`: Consent Manager mit Kategorien, Consent Mode v2, Sulu-Analytics, Adapter für das Tailwind-Theme
+(`window.iwConsent`), Standard-Datensatz mit Dienst `walkeros` samt `elbDeviceId` (alt #71, #73, #74), Offenlegung des Shop-Kaufs in den Diensttexten (alt #77),
+Library `orestbida/cookieconsent` auf 3.3.1. Einzelheiten: `docs/`.
+**Nächster Schritt:** Erst Christians Tests, dann der erste Release-Tag nur auf ausdrückliche Anforderung (Format `vJJJJ-MM-X`; der neue Stand hat noch
+keinen Tag, vorher `git fetch --tags`). Die Sulu-Projekte danach an die neue Vorlage anschließen (siehe Memory „Sulu-Projekte neu anschließen“).
+Die en/fr-Übersetzungen im Standard-Datensatz sind von Claude erstellt; die Texte von `openstreetmap`, `carto` (alt #65) und `walkeros` (alt #71, alle drei
+Sprachen) hat noch niemand gegengelesen.
 **Blocker / Offene Fragen:** keine. Beim ersten Prod-Deployment einmal prüfen: Admin-Speichern entwertet den
 HTTP-Cache wirklich (Listener `ConsentCacheInvalidator`, im DDEV nur per `PURGETAGS` belegt).
 Nicht per Klick getestet: die React-Formulare (Webspace-Tab, Kategorie-Modul), geprüft nur über die Admin-API.
 Bekannt, nicht im Bundle behebbar: `/admin/api/wsc/webspace-consent?webspace=<unbekannt>` liefert 500
 ("getLocalization() on null"), der Fehler entsteht in Sulus Webspace-Behandlung vor dem Controller.
-Möglicher Folge-Issue: Option `respectGpc` der Library wird noch nicht angeboten.
+Möglicher Folge-Issue (noch nicht angelegt): Option `respectGpc` der Library wird noch nicht angeboten.
 **Stolperfallen:**
 - Fehlen in der DDEV-Kopie `packages/wsc_sulubundle_orestbidacookieconsent` plötzlich `vendor/` und `composer.lock` (am 2026-11-13
   zwischen zwei Läufen passiert, `rsync` nimmt beide aus), dort `composer install` ausführen. Nichts am DDEV-Projekt selbst ändern.
