@@ -111,7 +111,11 @@ final class WSCSuluOrestbidaCookieConsentExtension extends Extension implements 
         $container->addResource(new DirectoryResource($directory, '/\.(js|css)$/'));
 
         $versions = [];
-        $files = \glob($directory . '/*.{js,css}', \GLOB_BRACE) ?: [];
+        // Two plain globs instead of GLOB_BRACE: that flag does not exist on musl (Alpine) builds of PHP
+        $files = \array_merge(
+            \glob($directory . '/*.js') ?: [],
+            \glob($directory . '/*.css') ?: [],
+        );
         \sort($files);
         foreach ($files as $file) {
             $hash = \hash_file('sha256', $file);
